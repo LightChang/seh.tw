@@ -1,23 +1,25 @@
 {
-  "at": "2026-11-29T04:10:03+08:00",
-  "attempted": 27,
+  "at": "2026-11-30T04:10:02+08:00",
+  "attempted": 26,
   "changed": [
+    "arte-events",
+    "moca-taipei-events",
     "kmfa-events",
-    "nstm-activities",
+    "ncl-events",
+    "ncfta-activities",
     "moc-emap-poi",
+    "ntpc-culture-events",
     "ntt-programs",
-    "ntmofa-events",
-    "taipei-culture-events",
-    "taipei-gov-hot-events",
     "taoyuan-tourism-events",
-    "ntm-activities",
-    "tpac-programs",
+    "tnam-events",
     "weiwuying-programs",
-    "twtourism-events"
+    "ntmofa-events",
+    "ntm-activities"
   ],
   "failed": [
     "npm-events",
-    "moc-events"
+    "moc-events",
+    "twtourism-events"
   ],
   "alerting": [
     "moc-events",

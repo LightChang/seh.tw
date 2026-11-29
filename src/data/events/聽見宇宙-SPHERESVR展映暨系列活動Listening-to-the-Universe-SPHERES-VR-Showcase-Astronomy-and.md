@@ -9,7 +9,7 @@ sessions:
   - startAt: "2026-11-06"
     granularity: "date"
     endAt: "2026-11-29"
-    venueNameRaw: "國立臺灣美術館2F VR藝廊 VR gallery"
+    venueNameRaw: "國立臺灣美術館"
     lat: 24.141223
     lng: 120.662619
     city: "臺中市"
