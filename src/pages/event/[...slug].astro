@@ -89,7 +89,9 @@ const decodeEntities = (s) => String(s ?? '').replace(/&(?:#(\d+)|#x([0-9a-f]+)|
 const venue = primary.venueSlug ? (await venueBySlug()).get(primary.venueSlug) : undefined;
 const { ld, description: rawDesc, location: loc } = eventLd(e, { venue });
 // 低 CTR、Jev 判定主因 title_snippet：補上日期／地點事實句到 meta description 開頭
-const SNIPPET_FACT_SLUGS = new Set(['2026桃園萬聖城', 'OPEN-夢想音樂節']);
+// 2026富岡鐵道藝術生活節（Google Trends 竄升，查詢「富岡鐵道藝術節」近 7 天曝光 220、第 6.7 名，
+// 「富岡鐵道藝術節2026」曝光 158、第 7.2 名）：來源說明開頭是文化局電話，日期與地點要翻到第二句才看到。
+const SNIPPET_FACT_SLUGS = new Set(['2026桃園萬聖城', 'OPEN-夢想音樂節', '2026富岡鐵道藝術生活節']);
 const snippetFact = SNIPPET_FACT_SLUGS.has(e.slug) ? `${e.title}：${whenText(sessions)}在${placeLabel(primary)}。` : '';
 const metaDesc = decodeEntities(snippetFact ? `${snippetFact}${rawDesc}` : rawDesc);
 // ld 為 null：資料裡沒有實體地點或地址，這頁不輸出 Event（理由見 eventLd）
