@@ -91,7 +91,10 @@ const { ld, description: rawDesc, location: loc } = eventLd(e, { venue });
 // 低 CTR、Jev 判定主因 title_snippet：補上日期／地點事實句到 meta description 開頭
 // 2026富岡鐵道藝術生活節（Google Trends 竄升，查詢「富岡鐵道藝術節」近 7 天曝光 220、第 6.7 名，
 // 「富岡鐵道藝術節2026」曝光 158、第 7.2 名）：來源說明開頭是文化局電話，日期與地點要翻到第二句才看到。
-const SNIPPET_FACT_SLUGS = new Set(['2026桃園萬聖城', 'OPEN-夢想音樂節', '2026富岡鐵道藝術生活節']);
+// Mundo Pixar Experience皮克斯世界巡迴展-台灣站（GSC 竄升，查詢「皮克斯展」近 7 天曝光 87、
+// 第 10.5 名）：來源說明是逐展間介紹，展期與地點寫在文末「展覽及售票資訊」段，超過
+// description 截斷的 500 字，meta description 完全看不到日期地點。
+const SNIPPET_FACT_SLUGS = new Set(['2026桃園萬聖城', 'OPEN-夢想音樂節', '2026富岡鐵道藝術生活節', 'Mundo-Pixar-Experience皮克斯世界巡迴展-台灣站']);
 const snippetFact = SNIPPET_FACT_SLUGS.has(e.slug) ? `${e.title}：${whenText(sessions)}在${placeLabel(primary)}。` : '';
 const metaDesc = decodeEntities(snippetFact ? `${snippetFact}${rawDesc}` : rawDesc);
 // ld 為 null：資料裡沒有實體地點或地址，這頁不輸出 Event（理由見 eventLd）
