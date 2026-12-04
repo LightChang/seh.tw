@@ -67,7 +67,8 @@ for (const r of weekendAll) {
 const picks = editorPicks(live, pickConfig, buildNow);
 const ending = endingSoon(live, buildNow, { limit: 4 });
 const hubs = await builtHubs();
-const yearPages = hubs.year.filter((p) => !p.city && p.year === hubs.thisYear);
+// 頁尾年度時間表：今年＋明年（明年有頁才出現，建頁門檻見 build-data.mjs builtHubs）
+const yearPages = hubs.year.filter((p) => !p.city && (p.year === hubs.thisYear || p.year === hubs.thisYear + 1));
 const ym = new Date(buildNow + 8 * 3600e3).toISOString().slice(0, 7);
 const tw0 = new Date(t0 + 12 * 3600e3);
 const dayText = `${tw0.getUTCMonth() + 1} 月 ${tw0.getUTCDate()} 日・週${WD[tw0.getUTCDay()]}`;

@@ -51,6 +51,9 @@ const ld = eventItemList(upcoming.slice(0, 100), `${year} ${city || '台灣'}${g
 const noindex = year < hubs.thisYear;
 const cityPages = city ? [] : hubs.year.filter((p) => p.year === year && p.group.key === group.key && p.city);
 const siblings = hubs.year.filter((p) => p.year === year && p.group.key !== group.key && p.city === city);
+// 同類型的其他年度（只連今年起、會收錄的年）；縣市版沒有該年頁就改連全國版。2026-12 起 2027 頁要有入口。
+const otherYears = hubs.year.filter((p) => p.year !== year && p.year >= hubs.thisYear && p.group.key === group.key
+  && (p.city === city || (!p.city && city && !hubs.year.some((q) => q.year === p.year && q.group.key === group.key && q.city === city))));
 const monthName = (ym) => `${+ym.slice(5)} 月`;
 ---
 <Base title={title} description={description} breadcrumbs={trail} jsonld={ld} noindex={noindex}>
@@ -126,6 +129,7 @@ const monthName = (ym) => `${+ym.slice(5)} 月`;
     )}
 
     <nav class="also" aria-label="相關頁面">
+      {otherYears.map((p) => <a href={`/year/${p.year}/${p.group.key}${p.city ? `/${p.city}` : ''}`}>{p.year} {p.city ? place : '全台'}{p.group.label}</a>)}
       {siblings.map((p) => <a href={`/year/${year}/${p.group.key}${city ? `/${city}` : ''}`}>{year} {place}{p.group.label}</a>)}
       {city && <a href={`/year/${year}/${group.key}`}>{year} 全台{group.label}</a>}
       {city && <a href={`/weekend/${city}`}>{place}這週末</a>}
