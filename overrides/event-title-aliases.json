@@ -3,13 +3,21 @@
     "活動頁 <title> 的搜尋別名：官方名稱跟大家實際搜的叫法不一樣時，標題接上別名（「海宴美食嘉年華（成功海宴）｜…」），",
     "JSON-LD 帶 alternateName。H1 與網址不動。key 是活動 slug。",
     "只收 GSC 實際有曝光的查詢字，evidence 寫出處與量測區間。候選清單：node scripts/title-alias-candidates.mjs",
-    "站主 2026-10-02 同意。"
+    "站主 2026-10-02 同意。",
+    "選填 from（YYYY-MM-DD）：從這天起才生效，頁面還在 seo-ops 實驗中時先登記；選填 front：true 時別名放標題最前面（官方名稱太長、別名會被擠出搜尋結果時用）。"
   ],
   "aliases": {
     "海宴美食嘉年華": {
       "alias": "成功海宴",
       "evidence": "GSC 2026-09-21..09-28：查詢「成功海宴」83 曝光、0 點擊、平均名次 10.8",
       "addedAt": "2026-10-02"
+    },
+    "Mundo-Pixar-Experience皮克斯世界巡迴展-台灣站": {
+      "alias": "皮克斯展",
+      "front": true,
+      "from": "2026-12-16",
+      "evidence": "GSC 2026-09-03..12-02：查詢「皮克斯展」213 曝光；12-04 日檔 88 曝光、平均名次 10.5。官方名稱《Mundo Pixar Experience》皮克斯世界巡迴展 台灣站，標題裡沒有「皮克斯展」這個字面。from：本頁是 seo-ops 實驗 exp-opp-duty-trend-2026-12-04 的處理頁，占用到 12-15。",
+      "addedAt": "2026-12-05"
     }
   }
 }

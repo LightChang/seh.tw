@@ -91,13 +91,16 @@ export const LEGACY_TITLE_SLUGS = new Set(['2026桃園萬聖城']);
  * alias：大家實際搜的叫法（overrides/event-title-aliases.json），接在名稱後面括號裡：
  * 「海宴美食嘉年華（成功海宴）｜…」。名稱已經包含它就不加。
  */
-export function eventTitle(e, { alias } = {}) {
+export function eventTitle(e, { alias, aliasFront = false, frozen = false } = {}) {
   if (LEGACY_TITLE_SLUGS.has(e.slug)) return `${e.title}｜seh`;
-  const name = alias && !e.title.includes(alias) ? `${e.title}（${alias}）` : e.title;
+  // aliasFront：官方名稱很長、別名被擠到 SERP 截斷處之後時，別名放最前面（「皮克斯展｜《Mundo Pixar…》…」）
+  const name = !alias || e.title.includes(alias) ? e.title : aliasFront ? `${alias}｜${e.title}` : `${e.title}（${alias}）`;
   const sessions = e.sessions ?? [];
   // 搜尋主力是「活動名＋年份」，名稱沒有年份的就讓日期帶年份（「海宴美食嘉年華｜2026/9/26 …」）
   const date = titleDate(sessions, !HAS_YEAR.test(name));
-  const tails = [...titlePlaces(sessions).map((p) => [date, p].filter(Boolean).join(' ')), date].filter(Boolean);
+  const base = [...titlePlaces(sessions).map((p) => [date, p].filter(Boolean).join(' ')), date].filter(Boolean);
+  // 2026-12-05：免費的活動在標題就講（放得下才放）。frozen＝進行中實驗的頁，維持舊標題。
+  const tails = !frozen && e.isFree === true ? [...base.map((t) => `${t} 免費`), ...base] : base;
   let t = name;
   for (const tail of tails) {
     t = `${name}｜${tail}`;
@@ -111,29 +114,31 @@ export function eventTitle(e, { alias } = {}) {
  * 「2026/09/21（一）19:30–21:30，國家音樂廳（臺北市中正區）。OPENTIX 購票。主辦：…。」
  * ticket 是 ticketLink() 的結果（沒有就 null）。
  */
-export function eventFacts(e, ticket) {
-  const sessions = e.sessions ?? [];
+function whereText(sessions) {
   const p = primarySession(sessions);
-  const n = sessions.length;
-  const when = whenText(sessions) + (n > 1 ? `，共 ${n} 場` : '');
-
   const venues = uniq(sessions.map((s) => s.venueNameRaw));
   const area = [p.city, p.district].filter(Boolean).join('');
-  let where;
-  if (venues.length > 1) {
-    where = venues.slice(0, 3).join('、') + (venues.length > 3 ? ` 等 ${venues.length} 處` : '');
-  } else {
-    const place = placeLabel(p);
-    where = place
-      ? (area && !place.startsWith(area) ? `${place}（${area}）` : place)
-      : area;
-  }
+  if (venues.length > 1) return venues.slice(0, 3).join('、') + (venues.length > 3 ? ` 等 ${venues.length} 處` : '');
+  const place = placeLabel(p);
+  return place ? (area && !place.startsWith(area) ? `${place}（${area}）` : place) : area;
+}
 
+function priceParts(e, ticket, max = 40) {
   const price = [];
   if (e.isFree === true) price.push('免費');
-  else if (e.priceText) price.push(`票價 ${clip(String(e.priceText).replace(/\s+/g, ' ').trim(), 40)}`);
+  else if (e.priceText) price.push(`票價 ${clip(String(e.priceText).replace(/\s+/g, ' ').trim(), max)}`);
   else if (e.isFree === false) price.push('售票');
   if (ticket) price.push(`${ticket.platform} ${ticket.label}`);
+  return price;
+}
+
+export function eventFacts(e, ticket) {
+  const sessions = e.sessions ?? [];
+  const n = sessions.length;
+  const when = whenText(sessions) + (n > 1 ? `，共 ${n} 場` : '');
+  const where = whereText(sessions);
+  const price = priceParts(e, ticket);
+  const p = primarySession(sessions);
 
   const master = (e.organizers ?? []).filter((o) => o.role === 'master');
   const orgs = uniq((master.length ? master : (e.organizers ?? [])).map((o) => o.nameRaw));
@@ -145,6 +150,23 @@ export function eventFacts(e, ticket) {
     orgs.length ? `主辦：${orgs.slice(0, 2).join('、')}${orgs.length > 2 ? '等' : ''}` : '',
     perfs.length ? `演出：${perfs.slice(0, 3).join('、')}${perfs.length > 3 ? '等' : ''}` : '',
   ].filter(Boolean).map((s) => `${s}。`).join('');
+}
+
+/**
+ * meta description 開頭的事實句（有來源說明的活動頁用；沒有說明的頁本來就是 eventFacts）：
+ * 「OPEN!夢想音樂節：2026/12/04（五）– 2026/12/05（六），高雄夢時代。票價 1200。」
+ * 搜尋結果摘要第一眼就看到日期、場館、票價；票價沒資料就不寫，不猜。
+ */
+export function snippetLead(e, ticket) {
+  const sessions = e.sessions ?? [];
+  const when = whenText(sessions);
+  const where = whereText(sessions);
+  // 票價欄沒有數字的（「如上資訊」「詳見官網」）等於沒講，不放進摘要；尾端標點去掉避免「。。」
+  const pt = String(e.priceText ?? '').replace(/[。．.，,；;\s]+$/, '');
+  const price = priceParts({ ...e, priceText: /\d/.test(pt) ? pt : undefined }, ticket, 30).join('，');
+  const head = [when, where].filter(Boolean).join('，');
+  if (!head) return '';
+  return `${e.title}：${head}。${price ? `${price}。` : ''}`;
 }
 
 // 首屏白話答案句：只給「搜尋這個活動名的人要先知道的事」且還沒有專屬說明的活動頁用，

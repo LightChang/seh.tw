@@ -13,7 +13,8 @@ import { daysLeftText, isCancelled, isPostponed } from '../../lib/home-picks.mjs
 import { tsOf, tsEndOf, leadText } from '../../lib/day-lists.mjs';
 import { midnight, dayGap } from '../../lib/format.mjs';
 import { eventLd, crumbTrail } from '../../lib/jsonld/index.mjs';
-import { eventTitle, whenText, primarySession, placeLabel, eventLead, LEAD_SLUGS } from '../../lib/event-meta.mjs';
+import { eventTitle, whenText, primarySession, placeLabel, eventLead, LEAD_SLUGS, snippetLead } from '../../lib/event-meta.mjs';
+import { isFrozen, twToday } from '../../lib/serp-freeze.mjs';
 import { ticketLink } from '../../lib/ticket.mjs';
 import titleAliases from '../../../overrides/event-title-aliases.json';
 import { hasClockTime } from '../../lib/session-time.mjs';
@@ -96,7 +97,12 @@ const { ld, description: rawDesc, location: loc } = eventLd(e, { venue });
 // description 截斷的 500 字，meta description 完全看不到日期地點。
 const SNIPPET_FACT_SLUGS = new Set(['2026桃園萬聖城', 'OPEN-夢想音樂節', '2026富岡鐵道藝術生活節', 'Mundo-Pixar-Experience皮克斯世界巡迴展-台灣站']);
 const snippetFact = SNIPPET_FACT_SLUGS.has(e.slug) ? `${e.title}：${whenText(sessions)}在${placeLabel(primary)}。` : '';
-const metaDesc = decodeEntities(snippetFact ? `${snippetFact}${rawDesc}` : rawDesc);
+// 2026-12-05 起全站：有來源說明的活動頁，description 開頭一律先放日期、場館、票價（snippetLead；票價沒資料就不放）。
+// 進行中實驗的處理頁／對照頁（overrides/serp-freeze.json）到期前維持舊做法。
+const todayTW = twToday();
+const frozen = isFrozen(`/event/${e.slug}`, todayTW);
+const lead = frozen ? snippetFact : e.description ? snippetLead(e, ticketLink(e.ticketUrl, e.isFree)) : '';
+const metaDesc = decodeEntities(lead ? `${lead}${rawDesc}` : rawDesc);
 // ld 為 null：資料裡沒有實體地點或地址，這頁不輸出 Event（理由見 eventLd）
 if (ld) ld.description = metaDesc;
 // 沒有場館名時，比縣市更具體的地址也算地點（「臺東縣成功鎮海濱公園」）
@@ -146,9 +152,11 @@ const stripPipePrefix = (t) => {
   return m ? m[1] : t;
 };
 // 搜尋用的別名（overrides/event-title-aliases.json）：放進 <title> 與 JSON-LD alternateName，H1 不動
-const alias = titleAliases.aliases?.[e.slug]?.alias;
+// from：別名從哪天起生效（頁面還在實驗中時先登記、到期後下一次建置自動套用）；front：別名放標題最前面。
+const aliasRow = titleAliases.aliases?.[e.slug];
+const alias = aliasRow && (!aliasRow.from || todayTW >= aliasRow.from) ? aliasRow.alias : undefined;
 if (ld && alias) ld.alternateName = alias;
-const metaTitle = eventTitle({ ...e, title: unwrapTitle(stripSeriesPrefix(stripPipePrefix(e.title))) }, { alias });
+const metaTitle = eventTitle({ ...e, title: unwrapTitle(stripSeriesPrefix(stripPipePrefix(e.title))) }, { alias, aliasFront: aliasRow?.front === true, frozen });
 const srcNames = [...new Set(e.sources.map((x) => sourceLabel(x)))];
 const shown = sessions.slice(0, 20);
 // 已結束或內容太少的活動退回 noindex，網址仍然存在、站內仍然連得到

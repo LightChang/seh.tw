@@ -34,8 +34,10 @@ const tw = new Date(t0 + 12 * 3600e3);
 const dayLabel = `${tw.getUTCMonth() + 1}/${tw.getUTCDate()} 週${WD[tw.getUTCDay()]}`;
 const lead = (e) => (e.running ? '展期中' : e.times.length ? hhmm(e.times[0]) : '整天');
 
-const title = `${place}今天有什麼活動（${dayLabel}）｜${(words.length ? words : ['展覽', '演出']).join('、')}`;
-const description = `${dayLabel} ${city}今天有 ${list.length} 個活動`
+// 2026-12-05：查詢原文是「花蓮今天有什麼活動」這種問句，title、H1、描述開頭都用同一句問法，後面接日期與數量。
+const ask = `${place}今天有什麼活動`;
+const title = `${ask}？${dayLabel}${list.length ? ` ${list.length} 個` : ''}｜${(words.length ? words : ['展覽', '演出']).join('、')}`;
+const description = `${ask}？${dayLabel} ${city}有 ${list.length} 個活動`
   + (groups.length ? `：${groups.slice(0, 4).map(([c, l]) => `${c} ${l.length}`).join('、')}` : '')
   + (freeN ? `，其中 ${freeN} 個免費` : '') + '。依類型分組，附時間與場地，每天更新。';
 const trail = crumbTrail([{ name: '今天', href: '/today' }], `${place}今天`);
@@ -47,7 +49,7 @@ const ld = eventItemList(shown.slice(0, 100), `${dayLabel} ${city}的文化活�
     <Nav current="today" />
     <PageHero kicker="今天想出門" icon={'sun'} tone="sun">
       <Breadcrumb slot="top" trail={trail} />
-      <Fragment slot="title">{place}今天</Fragment>
+      <Fragment slot="title">{ask}</Fragment>
       
       <p class="sub">{dayLabel}　<strong class="tabular">{fmtNum(list.length)}</strong> 個活動</p>
       <p class="lead">
