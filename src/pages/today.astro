@@ -41,6 +41,9 @@ const dayLabel = `${tw0.getUTCMonth() + 1}/${tw0.getUTCDate()} 週${WD[tw0.getUT
         { icon: 'frame', n: fmtNum(running.length), label: '展期中，今天也看得到', id: 'running', href: '#running' },
         { icon: 'gift', n: fmtNum(merged.filter((d) => d.isFree === true).length), label: '免費', id: 'free', href: '/free' },
       ]}>
+      {merged[0] && (
+        <p class="answer" id="answer">現在可以去看「{merged[0].title}」，{merged[0].dateOnly ? '今天全天' : `今天 ${hhmm(merged[0].ts)}`}在{merged[0].venue || merged[0].city}登場。</p>
+      )}
       <nav class="chips" id="chips" aria-label="類型篩選"></nav>
     </PageHero>
     <ol class="ev-list" id="list">
