@@ -26,10 +26,10 @@
     "test:pipeline": "node --test \"test/pipeline-*.test.mjs\""
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.2",
-    "d3-geo": "^3.1.1",
-    "d3-selection": "^3.0.0",
-    "d3-timer": "^3.0.1"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "d3-geo": "^3.1.2",
+    "d3-selection": "^3.0.1",
+    "d3-timer": "^3.0.2"
   }
 }
