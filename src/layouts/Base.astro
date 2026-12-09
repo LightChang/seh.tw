@@ -56,6 +56,15 @@ const url = canonical ?? `${site}${pathname}`;
     <slot name="head" />
   </head>
   <body>
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <nav aria-label="breadcrumb" class="breadcrumb-trail">
+        <ol>
+          {breadcrumbs.map((b, i) => (
+            <li>{i < breadcrumbs.length - 1 && b.href ? <a href={b.href}>{b.name}</a> : b.name}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
     <slot />
     {GA_MEASUREMENT_ID && (
       <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID, gaHosts: GA_HOSTS }}>
