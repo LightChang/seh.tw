@@ -3,7 +3,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { eventTitle, eventFacts, whenText, titleDate, placeLabel, eventSpan, eventLead, snippetLead } from '../src/lib/event-meta.mjs';
-import { isFrozen } from '../src/lib/serp-freeze.mjs';
 import { ticketLink } from '../src/lib/ticket.mjs';
 
 const hall = { venueNameRaw: '國家音樂廳', city: '臺北市', district: '中正區' };
@@ -95,9 +94,8 @@ test('首屏答案句：逐場次日期與地點，沒有的資訊不編', () =>
   assert.match(t, /沒有提供/);
 });
 
-test('標題：免費放得下才放；凍結中的頁不加', () => {
+test('標題：免費放得下才放', () => {
   assert.equal(eventTitle(ev({ title: '秋季講座', isFree: true })), '秋季講座｜2026/9/21 國家音樂廳 免費｜seh');
-  assert.equal(eventTitle(ev({ title: '秋季講座', isFree: true }), { frozen: true }), '秋季講座｜2026/9/21 國家音樂廳｜seh');
 });
 
 test('標題：別名 front 放最前面', () => {
@@ -109,13 +107,6 @@ test('description 開頭事實句：日期、場館、票價；票價沒資料�
   assert.equal(snippetLead(ev(), null), '福爾摩沙醇釀史冊：2026/09/21（一） 19:30–21:30，國家音樂廳（臺北市中正區）。');
   assert.match(snippetLead(ev({ isFree: true }), null), /。免費。$/);
   assert.equal(snippetLead({ title: 'x', sessions: [] }, null), '');
-});
-
-test('serp-freeze：到期日當天仍凍結，隔天解除', () => {
-  const pages = { '/venue/甲': '2026-12-10' };
-  assert.equal(isFrozen('/venue/甲', '2026-12-10', pages), true);
-  assert.equal(isFrozen('/venue/甲', '2026-12-11', pages), false);
-  assert.equal(isFrozen('/venue/乙', '2026-12-05', pages), false);
 });
 
 test('description 事實句：票價欄沒有數字就不放', () => {

@@ -14,7 +14,6 @@ import { tsOf, tsEndOf, leadText } from '../../lib/day-lists.mjs';
 import { midnight, dayGap } from '../../lib/format.mjs';
 import { eventLd, crumbTrail } from '../../lib/jsonld/index.mjs';
 import { eventTitle, whenText, primarySession, placeLabel, eventLead, LEAD_SLUGS, snippetLead } from '../../lib/event-meta.mjs';
-import { isFrozen, twToday } from '../../lib/serp-freeze.mjs';
 import { ticketLink } from '../../lib/ticket.mjs';
 import titleAliases from '../../../overrides/event-title-aliases.json';
 import { hasClockTime } from '../../lib/session-time.mjs';
@@ -89,19 +88,9 @@ const decodeEntities = (s) => String(s ?? '').replace(/&(?:#(\d+)|#x([0-9a-f]+)|
 // 場次沒有縣市時，地點退回「地點」欄連過去的場館頁的縣市與地址（eventLocation）。
 const venue = primary.venueSlug ? (await venueBySlug()).get(primary.venueSlug) : undefined;
 const { ld, description: rawDesc, location: loc } = eventLd(e, { venue });
-// 低 CTR、Jev 判定主因 title_snippet：補上日期／地點事實句到 meta description 開頭
-// 2026富岡鐵道藝術生活節（Google Trends 竄升，查詢「富岡鐵道藝術節」近 7 天曝光 220、第 6.7 名，
-// 「富岡鐵道藝術節2026」曝光 158、第 7.2 名）：來源說明開頭是文化局電話，日期與地點要翻到第二句才看到。
-// Mundo Pixar Experience皮克斯世界巡迴展-台灣站（GSC 竄升，查詢「皮克斯展」近 7 天曝光 87、
-// 第 10.5 名）：來源說明是逐展間介紹，展期與地點寫在文末「展覽及售票資訊」段，超過
-// description 截斷的 500 字，meta description 完全看不到日期地點。
-const SNIPPET_FACT_SLUGS = new Set(['2026桃園萬聖城', 'OPEN-夢想音樂節', '2026富岡鐵道藝術生活節', 'Mundo-Pixar-Experience皮克斯世界巡迴展-台灣站']);
-const snippetFact = SNIPPET_FACT_SLUGS.has(e.slug) ? `${e.title}：${whenText(sessions)}在${placeLabel(primary)}。` : '';
 // 2026-12-05 起全站：有來源說明的活動頁，description 開頭一律先放日期、場館、票價（snippetLead；票價沒資料就不放）。
-// 進行中實驗的處理頁／對照頁（overrides/serp-freeze.json）到期前維持舊做法。
-const todayTW = twToday();
-const frozen = isFrozen(`/event/${e.slug}`, todayTW);
-const lead = frozen ? snippetFact : e.description ? snippetLead(e, ticketLink(e.ticketUrl, e.isFree)) : '';
+const todayTW = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const lead = e.description ? snippetLead(e, ticketLink(e.ticketUrl, e.isFree)) : '';
 const metaDesc = decodeEntities(lead ? `${lead}${rawDesc}` : rawDesc);
 // ld 為 null：資料裡沒有實體地點或地址，這頁不輸出 Event（理由見 eventLd）
 if (ld) ld.description = metaDesc;
@@ -156,7 +145,7 @@ const stripPipePrefix = (t) => {
 const aliasRow = titleAliases.aliases?.[e.slug];
 const alias = aliasRow && (!aliasRow.from || todayTW >= aliasRow.from) ? aliasRow.alias : undefined;
 if (ld && alias) ld.alternateName = alias;
-const metaTitle = eventTitle({ ...e, title: unwrapTitle(stripSeriesPrefix(stripPipePrefix(e.title))) }, { alias, aliasFront: aliasRow?.front === true, frozen });
+const metaTitle = eventTitle({ ...e, title: unwrapTitle(stripSeriesPrefix(stripPipePrefix(e.title))) }, { alias, aliasFront: aliasRow?.front === true });
 const srcNames = [...new Set(e.sources.map((x) => sourceLabel(x)))];
 const shown = sessions.slice(0, 20);
 // 已結束或內容太少的活動退回 noindex，網址仍然存在、站內仍然連得到

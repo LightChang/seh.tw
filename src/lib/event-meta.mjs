@@ -91,7 +91,7 @@ export const LEGACY_TITLE_SLUGS = new Set(['2026桃園萬聖城']);
  * alias：大家實際搜的叫法（overrides/event-title-aliases.json），接在名稱後面括號裡：
  * 「海宴美食嘉年華（成功海宴）｜…」。名稱已經包含它就不加。
  */
-export function eventTitle(e, { alias, aliasFront = false, frozen = false } = {}) {
+export function eventTitle(e, { alias, aliasFront = false } = {}) {
   if (LEGACY_TITLE_SLUGS.has(e.slug)) return `${e.title}｜seh`;
   // aliasFront：官方名稱很長、別名被擠到 SERP 截斷處之後時，別名放最前面（「皮克斯展｜《Mundo Pixar…》…」）
   const name = !alias || e.title.includes(alias) ? e.title : aliasFront ? `${alias}｜${e.title}` : `${e.title}（${alias}）`;
@@ -99,8 +99,8 @@ export function eventTitle(e, { alias, aliasFront = false, frozen = false } = {}
   // 搜尋主力是「活動名＋年份」，名稱沒有年份的就讓日期帶年份（「海宴美食嘉年華｜2026/9/26 …」）
   const date = titleDate(sessions, !HAS_YEAR.test(name));
   const base = [...titlePlaces(sessions).map((p) => [date, p].filter(Boolean).join(' ')), date].filter(Boolean);
-  // 2026-12-05：免費的活動在標題就講（放得下才放）。frozen＝進行中實驗的頁，維持舊標題。
-  const tails = !frozen && e.isFree === true ? [...base.map((t) => `${t} 免費`), ...base] : base;
+  // 2026-12-05：免費的活動在標題就講（放得下才放）。
+  const tails = e.isFree === true ? [...base.map((t) => `${t} 免費`), ...base] : base;
   let t = name;
   for (const tail of tails) {
     t = `${name}｜${tail}`;
