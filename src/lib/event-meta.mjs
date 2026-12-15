@@ -172,7 +172,7 @@ export function snippetLead(e, ticket) {
 // 首屏白話答案句：只給「搜尋這個活動名的人要先知道的事」且還沒有專屬說明的活動頁用，
 // 逐場次講日期與地點，全部取自場次資料，沒有的（開放時段、交通）不編，改指向官方活動頁。
 // 2026-10-02 起只用在清單內的活動（GSC 查詢以日期、地點為意圖、排名 10–11），不全站套用。
-export const LEAD_SLUGS = new Set(['2026桃園萬聖城']);
+export const LEAD_SLUGS = new Set(['2026桃園萬聖城', '北部院區2026-故宮之夜—百駿奔騰・嗨翻故宮活動']);
 
 export function eventLead(e) {
   const sessions = e.sessions ?? [];
