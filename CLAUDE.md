@@ -108,6 +108,10 @@ repo `LightChang/seh.tw`，GitHub Pages。**GitHub 不抓資料、沒有排程**
 
 `.github/workflows/deploy.yml` 只做建置、連結檢查、部署，不跑 normalize（需要 `ingest/raw/`，那不進版控）。
 
+**IndexNow**（Bing 等；2026-12-19 起）：`deploy.yml` 部署前用 `scripts/indexnow-submit.mjs --plan` 比對 dist 與線上 sitemap，
+只留新網址與 lastmod 有變的，部署後 `--send` 送出。只在 push 觸發時送，每天 00:20 的排程重建不送。
+金鑰檔在 `public/<key>.txt`（公開，值同 workflow 的 `INDEXNOW_KEY`）；送出結果看該次 workflow log 的「IndexNow 回應」。
+
 `readRaw` 會擋掉比 `schedule-state` 記錄的最後抓取還舊的 raw（跳過並列出 id），別繞過它
 ——舊 raw 會把新記錄標成 disappeared。要重跑某支就 `node transform/scheduler.mjs --force <id>` 重抓。
 

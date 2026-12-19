@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 30
     env:
       TZ: Asia/Taipei   # 與本機一致；顯示用的時間已在 format.mjs 固定台灣時間，這是保險
+      # IndexNow 的金鑰本來就公開託管在 https://seh.tw/<key>.txt（public/ 底下），不是機密
+      INDEXNOW_KEY: d7733880485e96144fa683d2d1e928bd
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -61,9 +63,31 @@ jobs:
           pnpm run build
           pnpm run links
 
+      # IndexNow（Bing／Yandex／Seznam／Naver；Google 不吃這個協定）。清單一定要在部署之前算：
+      # 比對 dist 與線上 sitemap，只送新網址與 lastmod 有變的；部署後兩邊一樣就算不出來了。這一步只寫檔。
+      # 只在 push 時送：每天 00:20 的排程重建不帶新資料，不該每天通知搜尋引擎。
+      - name: 算出要送 IndexNow 的網址
+        if: github.event_name == 'push'
+        env:
+          SITE_URL: https://seh.tw
+          INDEXNOW_KEY: ${{ env.INDEXNOW_KEY }}
+        run: node scripts/indexnow-submit.mjs --plan indexnow-urls.txt
+
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       - uses: actions/deploy-pages@v5
         id: deploy
+
+      # 上線後才送。金鑰檔隨站台一起上線，剛部署完可能還沒 propagate，先等 20 秒；
+      # 失敗不擋產線（腳本自己 exit 0）。
+      - name: 送 IndexNow
+        if: github.event_name == 'push'
+        env:
+          SITE_URL: https://seh.tw
+          INDEXNOW_KEY: ${{ env.INDEXNOW_KEY }}
+        run: |
+          sleep 20
+          node scripts/indexnow-submit.mjs --send indexnow-urls.txt
+          rm -f indexnow-urls.txt
