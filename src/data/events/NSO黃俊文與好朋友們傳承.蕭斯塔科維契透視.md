@@ -1,11 +1,11 @@
 ---
 clusterId: "evt_moc-events_6a5125ed26b32427d0604192"
 slug: "NSO黃俊文與好朋友們傳承.蕭斯塔科維契透視"
-title: "NSO黃俊文與好朋友們《傳承．蕭斯塔科維契透視》"
+title: "力晶2027藝文饗宴－NSO黃俊文與好朋友們《傳承．蕭斯塔科維契透視》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 1
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2074384200694501377"
 sessions: 
   - startAt: "2027-01-09T19:30:00+08:00"

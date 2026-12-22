@@ -5,7 +5,7 @@ title: "LEARPRINT 內惟聲響實驗 65聲道的交響體驗"
 category: "其他"
 categoryRaw: "15"
 status: "scheduled"
-popularity: 2
+popularity: 36
 performers: 
   - nameRaw: "ALAIN FRANÇAIS"
     country: "法國"

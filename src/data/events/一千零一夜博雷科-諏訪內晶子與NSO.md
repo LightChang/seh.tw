@@ -5,7 +5,7 @@ title: "《一千零一夜》博雷科、諏訪內晶子與NSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 1
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2072957490703167489"
 sessions: 
   - startAt: "2027-02-25T19:30:00+08:00"

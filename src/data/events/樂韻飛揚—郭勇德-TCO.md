@@ -5,7 +5,7 @@ title: "TCO【名家系列】樂韻飛揚－郭勇德 & TCO"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 0
+popularity: 18
 isFree: false
 priceText: "$300、500、800、1000"
 ticketUrl: "https://www.opentix.life/program/2077605060833861633"

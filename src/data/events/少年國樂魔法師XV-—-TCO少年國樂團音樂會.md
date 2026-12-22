@@ -5,7 +5,7 @@ title: "TCO【溫馨飛魔力系列】少年國樂魔法師XV－TCO 少年國樂
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 0
+popularity: 25
 isFree: false
 priceText: "$300、500"
 ticketUrl: "https://www.opentix.life/program/2087479254200844289"

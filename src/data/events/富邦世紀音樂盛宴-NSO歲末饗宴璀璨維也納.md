@@ -5,7 +5,7 @@ title: "富邦世紀音樂盛宴：NSO歲末饗宴《璀璨維也納》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 1
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2074101653195931649"
 sessions: 
   - startAt: "2026-12-31T19:30:00+08:00"

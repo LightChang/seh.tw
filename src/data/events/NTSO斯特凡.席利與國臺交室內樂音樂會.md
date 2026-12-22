@@ -5,7 +5,7 @@ title: "NTSO斯特凡．席利與國臺交室內樂音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2079214053353934848"
 sessions: 
   - startAt: "2027-03-31T19:30:00+08:00"

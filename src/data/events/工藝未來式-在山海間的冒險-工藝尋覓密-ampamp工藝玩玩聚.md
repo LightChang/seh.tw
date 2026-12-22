@@ -22,15 +22,15 @@ sessions:
 sources: 
   - id: "nantou-arts-events"
     recordId: "44~2"
-    provides: []
-  - id: "nantou-arts-events"
-    recordId: "47"
-    provides: []
-  - id: "nantou-arts-events"
-    recordId: "51~3"
     provides: 
       - "title"
       - "categoryRaw"
       - "organizers"
       - "sessions"
+  - id: "nantou-arts-events"
+    recordId: "47"
+    provides: []
+  - id: "nantou-arts-events"
+    recordId: "51~3"
+    provides: []
 ---

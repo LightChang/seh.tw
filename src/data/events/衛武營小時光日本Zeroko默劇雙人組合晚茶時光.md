@@ -1,10 +1,13 @@
 ---
 clusterId: "evt_weiwuying-programs_6abe05dd7a63f600076e37ac"
 slug: "衛武營小時光日本Zeroko默劇雙人組合晚茶時光"
-title: "【衛武營小時光】日本Zeroko默劇雙人組合《晚茶時光》"
+title: "【2027衛武營小時光】日本Zeroko默劇雙人組合《晚茶時光》"
+category: "戲劇"
+categoryRaw: "2"
 status: "scheduled"
+popularity: 1
 priceText: "NT$ 300、600"
-ticketUrl: "https://www.opentix.life/event/2117518212990480385"
+ticketUrl: "https://www.opentix.life/program/2117518212990480385"
 description: |-
   2019年愛丁堡藝穗節亞洲藝術獎的「最佳喜劇獎」
   
@@ -26,26 +29,50 @@ description: |-
 sessions: 
   - startAt: "2027-04-21T20:00:00+08:00"
     granularity: "datetime"
+    endAt: "2027-04-21T21:00:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心表演廳"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心表演廳"
     venueSlug: "衛武營國家藝術文化中心表演廳"
 sources: 
+  - id: "moc-events"
+    recordId: "6afc8a4a26b3245efc75381b"
+    sourceName: "OPENTIX兩廳院文化生活"
+    url: "https://www.opentix.life/program/2117518212990480385"
+    provides: 
+      - "title"
+      - "categoryRaw"
+      - "popularity"
+      - "ticketUrl"
+      - "sessions"
+    rejected: 
+      sourceUrl: "https://www.opentix.life/program/2117518212990480385"
   - id: "weiwuying-programs"
     recordId: "6abe05dd7a63f600076e37ac"
     sourceName: "衛武營國家藝術文化中心 節目資料"
     url: "https://www.npac-weiwuying.org/programs/6abe05dd7a63f600076e37ac"
     provides: 
-      - "title"
       - "description"
       - "priceText"
-      - "ticketUrl"
-      - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"
+    rejected: 
+      title: "【衛武營小時光】日本Zeroko默劇雙人組合《晚茶時光》"
+      ticketUrl: "https://www.opentix.life/event/2117518212990480385"
+      sessions: 
+        - startAt: "2027-04-21T20:00:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心表演廳"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
 ---

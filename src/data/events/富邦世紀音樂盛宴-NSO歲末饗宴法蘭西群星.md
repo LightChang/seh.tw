@@ -5,7 +5,7 @@ title: "富邦世紀音樂盛宴：NSO歲末饗宴《法蘭西群星》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2072648619043909632"
 sessions: 
   - startAt: "2026-12-30T19:30:00+08:00"

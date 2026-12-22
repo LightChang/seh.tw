@@ -5,7 +5,7 @@ title: "NTSO 榮光與信念—水藍，蔣啟真與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 14
 isFree: false
 priceText: "100/300/500/800/1000/1500/2000"
 ticketUrl: "https://www.opentix.life/program/2079143354259632129"

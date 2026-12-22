@@ -15,9 +15,10 @@ openingHoursSource:
   name: "文化部 iCulture 文化地圖 POI（場館/景點/文化資產）"
   url: "https://cloud.culture.tw/"
 buildingId: "bld_25.0355_121.5645"
-eventCount: 3
+eventCount: 4
 eventClusterIds: 
   - "evt_moc-events_6a14816326b3243414cccb52"
   - "evt_moc-events_6ab7fdbd26b324165c32e540"
+  - "evt_moc-events_6b22c5cf26b3246558cc5125"
   - "evt_taipei-culture-events_1e528051f096b604"
 ---

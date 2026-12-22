@@ -2,9 +2,12 @@
 clusterId: "evt_weiwuying-programs_6ad7194d86975700089a4a7b"
 slug: "英國Emma-Rice劇團崔斯坦與伊索德"
 title: "英國Emma Rice劇團《崔斯坦與伊索德》"
+category: "戲劇"
+categoryRaw: "2"
 status: "scheduled"
+popularity: 1
 priceText: "NT$ 800、1200、1800、2400、3000"
-ticketUrl: "https://www.opentix.life/event/2120010986401112065"
+ticketUrl: "https://www.opentix.life/program/2120010986401112065"
 description: |-
   「無法自拔地熱愛這齣作品！」——《衛報》★★★★★
   
@@ -17,6 +20,18 @@ description: |-
   《崔斯坦與伊索德》以感動西方人的十二世紀愛情浪漫傳說為基礎，演出結合民謠、搖滾與華格納等多種音樂。導演艾瑪・萊斯巧妙運用肢體劇場與舞台空間，在現場樂團的演奏下，以黑道喜劇的風格，敘述這個傳世經典。現場演員默契極佳，特別是一群「失戀者俱樂部」（Club of the Unloved）的歌隊，象徵著「從未獲得或體會過浪漫愛情」的大眾，他們的行動帶來特有的英式幽默，讓這齣戲區隔傳統的悲傷視角。這個歌隊的存在，也會在結局時，賦予整齣戲關鍵性的驚奇意義。另外，現場還有互動段落，驚喜連連，過程讓觀眾又哭又笑。這齣戲充分展現了對禁忌的渴望、熾熱的激情與動人的真情，傳達愛的真諦在於我們曾經愛過。
   
   （撰文／耿一偉）
+  
+   文章閱讀
+  
+  ►《崔斯坦與伊索德》：當華格納遇上尼克・凱夫 (Nick CAVE)，音樂劇場的敘事手法
+  
+   周邊活動
+  
+  2027/1/9(六)14:00 衛武營演講廳
+  
+  2027/1/16(六)14:00 臺中國家歌劇院 角落沙龍
+  
+  ►【講座】愛的集體創作技巧：Emma RICE《崔斯坦與伊索德》的導演美學
   
    演前導聆
   
@@ -66,48 +81,93 @@ description: |-
 sessions: 
   - startAt: "2027-05-28T19:30:00+08:00"
     granularity: "datetime"
+    endAt: "2027-05-28T21:40:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
     venueSlug: "衛武營國家藝術文化中心戲劇院"
   - startAt: "2027-05-29T14:30:00+08:00"
     granularity: "datetime"
+    endAt: "2027-05-29T16:40:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
     venueSlug: "衛武營國家藝術文化中心戲劇院"
   - startAt: "2027-05-30T14:30:00+08:00"
     granularity: "datetime"
+    endAt: "2027-05-30T16:40:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
     venueSlug: "衛武營國家藝術文化中心戲劇院"
 sources: 
+  - id: "moc-events"
+    recordId: "6afc8a4a26b3245efc75381d"
+    sourceName: "OPENTIX兩廳院文化生活"
+    url: "https://www.opentix.life/program/2120010986401112065"
+    provides: 
+      - "title"
+      - "categoryRaw"
+      - "popularity"
+      - "ticketUrl"
+      - "sessions"
+    rejected: 
+      sourceUrl: "https://www.opentix.life/program/2120010986401112065"
   - id: "weiwuying-programs"
     recordId: "6ad7194d86975700089a4a7b"
     sourceName: "衛武營國家藝術文化中心 節目資料"
     url: "https://www.npac-weiwuying.org/programs/6ad7194d86975700089a4a7b"
     provides: 
-      - "title"
       - "description"
       - "priceText"
-      - "ticketUrl"
-      - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"
+    rejected: 
+      ticketUrl: "https://www.opentix.life/event/2120010986401112065"
+      sessions: 
+        - startAt: "2027-05-28T19:30:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心戲劇院"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
+        - startAt: "2027-05-29T14:30:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心戲劇院"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
+        - startAt: "2027-05-30T14:30:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心戲劇院"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
 ---

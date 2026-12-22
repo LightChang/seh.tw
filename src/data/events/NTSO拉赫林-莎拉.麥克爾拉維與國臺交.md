@@ -5,7 +5,7 @@ title: "NTSO拉赫林，莎拉．麥克爾拉維與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2079217766700015617"
 sessions: 
   - startAt: "2027-04-17T14:30:00+08:00"

@@ -2,9 +2,12 @@
 clusterId: "evt_weiwuying-programs_6ae2ad24555c1b000867c869"
 slug: "四十週年系列呂紹嘉-葛里戈里恩與NSO高雄場"
 title: "四十週年系列《呂紹嘉、葛里戈里恩與NSO》（高雄場）"
+category: "音樂"
+categoryRaw: "1"
 status: "scheduled"
+popularity: 3
 priceText: "NT$ 500、1200、1600、2000、2800、3500、4200、4800"
-ticketUrl: "https://www.opentix.life/event/2105220410034397185"
+ticketUrl: "https://www.opentix.life/program/2105220410034397185"
 description: |-
   西貝流士取材自芬蘭民族史詩《卡列瓦拉》寫成《傳說》交響詩組曲，其中以騎士雷敏凱能的冒險和愛情為主軸，透過寫意的手法，展現了作曲家特有的冷冽、卻迷人的音樂魅力。相較之下，理查．史特勞斯則是以華麗的管絃樂色彩、以及纖細的音樂氣質而著稱，他的藝術歌曲更是融合了敏銳的心思，蘊含回味無窮的神韻。
   
@@ -68,26 +71,49 @@ description: |-
 sessions: 
   - startAt: "2027-06-06T15:00:00+08:00"
     granularity: "datetime"
+    endAt: "2027-06-06T17:00:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心音樂廳"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心音樂廳"
     venueSlug: "衛武營國家藝術文化中心音樂廳"
 sources: 
+  - id: "moc-events"
+    recordId: "6ac137fe26b324165c32e58c"
+    sourceName: "OPENTIX兩廳院文化生活"
+    url: "https://www.opentix.life/program/2105220410034397185"
+    provides: 
+      - "title"
+      - "categoryRaw"
+      - "popularity"
+      - "ticketUrl"
+      - "sessions"
+    rejected: 
+      sourceUrl: "https://www.opentix.life/program/2105220410034397185"
   - id: "weiwuying-programs"
     recordId: "6ae2ad24555c1b000867c869"
     sourceName: "衛武營國家藝術文化中心 節目資料"
     url: "https://www.npac-weiwuying.org/programs/6ae2ad24555c1b000867c869"
     provides: 
-      - "title"
       - "description"
       - "priceText"
-      - "ticketUrl"
-      - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"
+    rejected: 
+      ticketUrl: "https://www.opentix.life/event/2105220410034397185"
+      sessions: 
+        - startAt: "2027-06-06T15:00:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心音樂廳"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
 ---

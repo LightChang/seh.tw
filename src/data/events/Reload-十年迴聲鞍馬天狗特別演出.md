@@ -1,10 +1,13 @@
 ---
 clusterId: "evt_weiwuying-programs_6abf0f417a63f600076e676e"
 slug: "Reload-十年迴聲鞍馬天狗特別演出"
-title: "Reload：十年迴聲《鞍馬天狗》特別演出"
+title: "奇巧劇團Reload：十年迴聲《鞍馬天狗》特別演出"
+category: "戲劇"
+categoryRaw: "2"
 status: "scheduled"
+popularity: 2
 priceText: "NT$ 900、1200、1500、1800、2500"
-ticketUrl: "https://www.opentix.life/event/2123221098614030337"
+ticketUrl: "https://www.opentix.life/program/2123221098614030337"
 description: |-
   《鞍馬天狗》正是巧妙地運用了「莫比烏斯環」這樣的結構，表彰了宗房是永恆奮戰的意志，如此不為形式而形式，而是「以形式完成故事、完成角色」，甚至可以說「無此形式則此故事無以完成」，讓人忍不住讚嘆。——官容任
   
@@ -90,48 +93,94 @@ description: |-
 sessions: 
   - startAt: "2027-03-13T14:30:00+08:00"
     granularity: "datetime"
+    endAt: "2027-03-13T16:40:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心音樂廳"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心音樂廳"
     venueSlug: "衛武營國家藝術文化中心音樂廳"
   - startAt: "2027-03-13T19:30:00+08:00"
     granularity: "datetime"
+    endAt: "2027-03-13T21:40:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心音樂廳"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心音樂廳"
     venueSlug: "衛武營國家藝術文化中心音樂廳"
   - startAt: "2027-03-14T14:30:00+08:00"
     granularity: "datetime"
+    endAt: "2027-03-14T16:40:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心音樂廳"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心音樂廳"
     venueSlug: "衛武營國家藝術文化中心音樂廳"
 sources: 
+  - id: "moc-events"
+    recordId: "6b05c4cf26b3245efc753875"
+    sourceName: "OPENTIX兩廳院文化生活"
+    url: "https://www.opentix.life/program/2123221098614030337"
+    provides: 
+      - "title"
+      - "categoryRaw"
+      - "popularity"
+      - "ticketUrl"
+      - "sessions"
+    rejected: 
+      sourceUrl: "https://www.opentix.life/program/2123221098614030337"
   - id: "weiwuying-programs"
     recordId: "6abf0f417a63f600076e676e"
     sourceName: "衛武營國家藝術文化中心 節目資料"
     url: "https://www.npac-weiwuying.org/programs/6abf0f417a63f600076e676e"
     provides: 
-      - "title"
       - "description"
       - "priceText"
-      - "ticketUrl"
-      - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"
+    rejected: 
+      title: "Reload：十年迴聲《鞍馬天狗》特別演出"
+      ticketUrl: "https://www.opentix.life/event/2123221098614030337"
+      sessions: 
+        - startAt: "2027-03-13T14:30:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心音樂廳"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
+        - startAt: "2027-03-13T19:30:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心音樂廳"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
+        - startAt: "2027-03-14T14:30:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心音樂廳"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
 ---

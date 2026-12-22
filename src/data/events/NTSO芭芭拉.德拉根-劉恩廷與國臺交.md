@@ -5,7 +5,7 @@ title: "NTSO芭芭拉．德拉根，劉恩廷與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2079221127184650241"
 sessions: 
   - startAt: "2027-04-24T14:30:00+08:00"

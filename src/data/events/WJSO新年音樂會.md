@@ -5,7 +5,7 @@ title: "WJSO新年音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 11
 ticketUrl: "https://www.opentix.life/program/2078394381216837633"
 sessions: 
   - startAt: "2026-12-28T19:30:00+08:00"

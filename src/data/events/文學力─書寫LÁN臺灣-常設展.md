@@ -5,7 +5,7 @@ title: "文學力─書寫LÁN臺灣 常設展"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 3
+popularity: 95
 performers: 
   - nameRaw: "國立臺灣文學館"
     country: "中華民國"

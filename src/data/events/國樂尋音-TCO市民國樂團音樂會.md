@@ -5,12 +5,12 @@ title: "國樂尋音－TCO市民國樂團音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2087113618239275009"
 sessions: 
-  - startAt: "2026-10-24T19:30:00+08:00"
+  - startAt: "2027-01-30T19:30:00+08:00"
     granularity: "datetime"
-    endAt: "2026-10-24T21:30:00+08:00"
+    endAt: "2027-01-30T21:30:00+08:00"
     onSales: true
     venueNameRaw: "臺北市中山堂中正廳"
     city: "臺北市"

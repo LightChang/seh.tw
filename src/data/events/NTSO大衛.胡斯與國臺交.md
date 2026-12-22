@@ -5,7 +5,7 @@ title: "NTSO大衛．胡斯與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2079200061178986497"
 sessions: 
   - startAt: "2027-03-13T19:30:00+08:00"

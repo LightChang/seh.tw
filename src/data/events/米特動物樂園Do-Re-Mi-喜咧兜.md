@@ -5,9 +5,8 @@ title: "米特動物樂園《Do Re Mi 喜咧兜？》"
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 0
-isFree: false
-priceText: "600/900/1200/1600/2000"
+popularity: 16
+priceText: "NT$ 600、900、1200、1600、2000"
 ticketUrl: "https://www.opentix.life/program/2083124898860347393"
 images: 
   - url: "https://backstage.tpac-taipei.org/storage/uploads/program/images/630644b3b1bbdeceb1f49e8e565e3d91.jpg"
@@ -68,84 +67,6 @@ description: |-
   
   台語指導顧問｜李江却台語文教基金會 陳豐惠
 sessions: 
-  - startAt: "2026-12-05T10:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-05T11:30:00+08:00"
-    onSales: true
-    venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    city: "高雄市"
-    district: "鳳山區"
-    address: "高雄市鳳山區三多一路1號"
-    addressPrecision: "street"
-    lat: 22.6230179
-    lng: 120.3424341
-    venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
-    venueSlug: "衛武營國家藝術文化中心戲劇院"
-  - startAt: "2026-12-05T15:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-05T16:00:00+08:00"
-    onSales: true
-    venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    city: "高雄市"
-    district: "鳳山區"
-    address: "高雄市鳳山區三多一路1號"
-    addressPrecision: "street"
-    lat: 22.6230179
-    lng: 120.3424341
-    venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
-    venueSlug: "衛武營國家藝術文化中心戲劇院"
-  - startAt: "2026-12-06T10:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-06T11:30:00+08:00"
-    onSales: true
-    venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    city: "高雄市"
-    district: "鳳山區"
-    address: "高雄市鳳山區三多一路1號"
-    addressPrecision: "street"
-    lat: 22.6230179
-    lng: 120.3424341
-    venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
-    venueSlug: "衛武營國家藝術文化中心戲劇院"
-  - startAt: "2026-12-17T19:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-17T20:30:00+08:00"
-    onSales: true
-    venueNameRaw: "臺中國家歌劇院中劇院"
-    city: "臺中市"
-    district: "西屯區"
-    address: "臺中市西屯區惠來路二段101號"
-    addressPrecision: "street"
-    lat: 24.1626492
-    lng: 120.6403028
-    venueId: "ven_derived_臺中國家歌劇院中劇院"
-    venueSlug: "臺中國家歌劇院中劇院"
-  - startAt: "2026-12-18T15:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-18T16:00:00+08:00"
-    onSales: true
-    venueNameRaw: "臺中國家歌劇院中劇院"
-    city: "臺中市"
-    district: "西屯區"
-    address: "臺中市西屯區惠來路二段101號"
-    addressPrecision: "street"
-    lat: 24.1626492
-    lng: 120.6403028
-    venueId: "ven_derived_臺中國家歌劇院中劇院"
-    venueSlug: "臺中國家歌劇院中劇院"
-  - startAt: "2026-12-18T19:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-18T20:30:00+08:00"
-    onSales: true
-    venueNameRaw: "臺中國家歌劇院中劇院"
-    city: "臺中市"
-    district: "西屯區"
-    address: "臺中市西屯區惠來路二段101號"
-    addressPrecision: "street"
-    lat: 24.1626492
-    lng: 120.6403028
-    venueId: "ven_derived_臺中國家歌劇院中劇院"
-    venueSlug: "臺中國家歌劇院中劇院"
   - startAt: "2026-12-27T10:30:00+08:00"
     granularity: "datetime"
     endAt: "2026-12-27T11:30:00+08:00"
@@ -172,6 +93,19 @@ sessions:
     lng: 121.7527402
     venueId: "ent_moc-perform-place_627"
     venueSlug: "宜蘭演藝廳戶外舞台暨週邊廣場"
+  - startAt: "2027-01-08T19:30:00+08:00"
+    granularity: "datetime"
+    endAt: "2027-01-08T20:30:00+08:00"
+    onSales: true
+    venueNameRaw: "臺北表演藝術中心 球劇場"
+    city: "臺北市"
+    district: "士林區"
+    address: "臺北市士林區劍潭路1號"
+    addressPrecision: "street"
+    lat: 25.0847069
+    lng: 121.5243993
+    venueId: "ven_derived_臺北表演藝術中心-球劇場"
+    venueSlug: "臺北表演藝術中心-球劇場"
   - startAt: "2027-01-09T10:30:00+08:00"
     granularity: "datetime"
     endAt: "2027-01-09T11:30:00+08:00"
@@ -188,6 +122,19 @@ sessions:
   - startAt: "2027-01-09T15:00:00+08:00"
     granularity: "datetime"
     endAt: "2027-01-09T16:00:00+08:00"
+    onSales: true
+    venueNameRaw: "臺北表演藝術中心 球劇場"
+    city: "臺北市"
+    district: "士林區"
+    address: "臺北市士林區劍潭路1號"
+    addressPrecision: "street"
+    lat: 25.0847069
+    lng: 121.5243993
+    venueId: "ven_derived_臺北表演藝術中心-球劇場"
+    venueSlug: "臺北表演藝術中心-球劇場"
+  - startAt: "2027-01-09T19:00:00+08:00"
+    granularity: "datetime"
+    endAt: "2027-01-09T20:00:00+08:00"
     onSales: true
     venueNameRaw: "臺北表演藝術中心 球劇場"
     city: "臺北市"
@@ -237,26 +184,6 @@ sources:
       - "sessions"
     rejected: 
       sourceUrl: "https://www.opentix.life/program/2083124898860347393"
-  - id: "ntt-programs"
-    recordId: "c-kY06HvRaDrN"
-    sourceName: "臺中國家歌劇院 節目資料"
-    url: "https://www.npac-ntt.org/program/events/c-kY06HvRaDrN"
-    provides: 
-      - "isFree"
-      - "priceText"
-    rejected: 
-      sessions: 
-        - startAt: "2026-12-17"
-          granularity: "date"
-          endAt: "2026-12-18"
-          venueNameRaw: "臺中國家歌劇院中劇院"
-          lat: 24.162649
-          lng: 120.640302
-          city: "臺中市"
-          district: "西屯區"
-          address: "臺中市西屯區惠來路二段101號"
-          addressPrecision: "street"
-      sourceUrl: "https://www.npac-ntt.org/program/events/c-kY06HvRaDrN"
   - id: "tpac-programs"
     recordId: "2074"
     sourceName: "臺北表演藝術中心 節目資料"
@@ -282,10 +209,10 @@ sources:
     url: "https://www.npac-weiwuying.org/programs/6a8cee609199ab0008a1c84e"
     provides: 
       - "description"
+      - "priceText"
       - "sourceUrl"
       - "sourceUpdatedAt"
     rejected: 
-      priceText: "NT$ 600、900、1200、1600、2000"
       ticketUrl: "https://www.opentix.life/event/2083124898860347393"
       sessions: 
         - startAt: "2026-12-05T10:30:00+08:00"

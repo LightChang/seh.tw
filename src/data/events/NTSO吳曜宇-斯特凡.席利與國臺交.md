@@ -5,7 +5,7 @@ title: "《NTSO吳曜宇，斯特凡．席利與國臺交》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 1
 priceText: "NT$ 100、300、500、800、1000、1500"
 ticketUrl: "https://www.opentix.life/program/2078508164126580737"
 description: |-

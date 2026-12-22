@@ -5,7 +5,7 @@ title: "NTSO馬勒第五—水藍與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 33
 ticketUrl: "https://www.opentix.life/program/2079146935256879105"
 sessions: 
   - startAt: "2027-06-26T14:30:00+08:00"

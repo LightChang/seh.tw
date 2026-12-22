@@ -5,7 +5,7 @@ title: "《瘋迷24蕭邦》PLUS橫山幸雄加碼場"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 1
 priceText: "NT$ 800"
 ticketUrl: "https://www.opentix.life/program/2092545579254595585"
 description: |-

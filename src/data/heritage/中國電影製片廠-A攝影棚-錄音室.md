@@ -18,8 +18,8 @@ isOpenVisit: false
 openVisitText: "不開放參觀"
 isCharge: false
 nearbyVenues: 
-  - slug: "行天宮北投分館"
-    name: "行天宮北投分館"
+  - slug: "行天宮附設玄空圖書館-北投分館"
+    name: "行天宮附設玄空圖書館 北投分館"
     distanceM: 950
 images: 
   - url: "https://data.boch.gov.tw/upload/sync/108251eb-d2a1-4027-a4e0-57af2bb9d406/中國電影製片廠照片.png"

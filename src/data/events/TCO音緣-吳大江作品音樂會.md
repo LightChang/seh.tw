@@ -5,7 +5,7 @@ title: "TCO【名家系列】音緣－吳大江作品音樂會"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 0
+popularity: 14
 isFree: false
 priceText: "$300、500、800、1000"
 ticketUrl: "https://www.opentix.life/program/2077603220684337153"

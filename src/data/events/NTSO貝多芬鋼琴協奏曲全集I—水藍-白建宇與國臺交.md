@@ -5,7 +5,7 @@ title: "《NTSO貝多芬鋼琴協奏曲全集I—水藍，白建宇與國臺交�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 2
 priceText: "NT$ 100、300、500、800、1000、1500、2000、2500"
 ticketUrl: "https://www.opentix.life/program/2078514533891313664"
 description: |-

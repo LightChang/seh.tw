@@ -5,7 +5,7 @@ title: "生活工藝館-陶藝DIY手作體驗"
 category: "講座"
 categoryRaw: "演講／講座／研討會"
 status: "scheduled"
-popularity: 152
+popularity: 188
 priceText: "手捏動物小盆栽︰400 手捏毛小孩陶盤︰500 植物油彩系列課程︰1200 小幽靈線香座︰500 瓷盤彩繪︰500 〔燒製〕手拉坯-杯子成型︰500 〔不燒製〕手拉坯-杯子成型︰200"
 performers: 
   - nameRaw: "蘿倫美學空間"
@@ -94,7 +94,7 @@ sources:
         - startAt: "2026-01-01T09:30:00+08:00"
           granularity: "datetime"
           endAt: "2026-12-31T16:00:00+08:00"
-          venueNameRaw: "國立臺灣工藝研究發展中心"
+          venueNameRaw: "國立臺灣工藝研究發展中心（臺灣工藝文化園區）生活工藝館3樓蘿倫美學空間"
           city: "南投縣"
           addressPrecision: "city"
 ---

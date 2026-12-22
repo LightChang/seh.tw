@@ -1,11 +1,11 @@
 ---
 clusterId: "evt_moc-events_6a5125ed26b32427d0604193"
 slug: "NSO黃俊文與好朋友們浪漫迴廊"
-title: "NSO黃俊文與好朋友們《浪漫迴廊》"
+title: "力晶2027藝文饗宴－NSO黃俊文與好朋友們《浪漫迴廊》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 1
+popularity: 5
 ticketUrl: "https://www.opentix.life/program/2074385131019624448"
 sessions: 
   - startAt: "2027-01-10T15:00:00+08:00"

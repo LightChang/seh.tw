@@ -1,7 +1,7 @@
 ---
 clusterId: "evt_weiwuying-programs_6ae2b6b8555c1b000867c9e9"
 slug: "一粒萬倍製作一粒萬倍-A-SEED-愛媛的女神與五穀豐穰的物語"
-title: "一粒萬倍製作《一粒萬倍 A SEED 愛媛的女神與五穀豐穰的物語》"
+title: "一粒萬倍製作《一粒萬倍 A SEED ～五穀豐收與女神的故事～》"
 status: "scheduled"
 description: |-
   由有 (Yuu) 作曲的主題曲《一粒萬倍》榮獲「中島勝幸創作獎」。

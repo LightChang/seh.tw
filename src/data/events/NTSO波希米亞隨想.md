@@ -5,7 +5,7 @@ title: "NTSO波希米亞隨想"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 1
 ticketUrl: "https://www.opentix.life/program/2079207431066738689"
 sessions: 
   - startAt: "2027-03-20T14:30:00+08:00"

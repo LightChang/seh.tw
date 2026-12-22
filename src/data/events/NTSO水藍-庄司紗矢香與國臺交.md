@@ -5,7 +5,7 @@ title: "《NTSO水藍，庄司紗矢香與國臺交》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 6
 priceText: "NT$ 100、300、500、800、1000、1500、2000"
 ticketUrl: "https://www.opentix.life/program/2078482062961602561"
 description: |-

@@ -5,7 +5,7 @@ title: "NTSO貝多芬鋼琴協奏曲全集II—水藍，白建宇與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2079098559173386241"
 sessions: 
   - startAt: "2027-06-20T14:30:00+08:00"

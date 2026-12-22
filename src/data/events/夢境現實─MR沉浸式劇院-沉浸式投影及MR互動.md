@@ -5,7 +5,7 @@ title: "「夢境現實─MR沉浸式劇院」-沉浸式投影及MR互動"
 category: "其他"
 categoryRaw: "15"
 status: "scheduled"
-popularity: 0
+popularity: 29
 priceText: "至夢境現實社群或富邦文教基金會查詢"
 performers: 
   - nameRaw: "夢想動畫等"

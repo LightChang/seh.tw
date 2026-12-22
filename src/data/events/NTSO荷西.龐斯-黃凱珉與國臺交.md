@@ -5,7 +5,7 @@ title: "NTSO荷西．龐斯，黃凱珉與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2079465898175578113"
 sessions: 
   - startAt: "2027-05-22T14:30:00+08:00"

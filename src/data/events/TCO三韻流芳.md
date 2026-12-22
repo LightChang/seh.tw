@@ -5,7 +5,7 @@ title: "TCO【溫馨飛魔力系列】三韻流芳"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 0
+popularity: 17
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2085553373130006529"

@@ -3,8 +3,11 @@ clusterId: "evt_weiwuying-programs_6aa26ed28979e70007eb2544"
 slug: "大師講座林懷民-X-阿喀郎.汗—談身體-文化與創作"
 title: "【大師講座】林懷民 X 阿喀郎．汗—談身體、文化與創作"
 category: "講座"
+categoryRaw: "7"
 status: "scheduled"
+popularity: 2
 isFree: true
+ticketUrl: "https://www.opentix.life/program/2100194148093235200"
 description: |-
   2027年2月，衛武營將推出阿喀郎．汗舞團的收團之作《祭憶：重生之夜》。這是阿喀郎在臺灣發表的第十一齣作品，也是阿喀郎舞團在亞洲巡演的終章。
   
@@ -72,25 +75,48 @@ description: |-
 sessions: 
   - startAt: "2027-02-20T17:00:00+08:00"
     granularity: "datetime"
+    endAt: "2027-02-20T18:30:00+08:00"
+    onSales: true
     venueNameRaw: "衛武營國家藝術文化中心戲劇院"
-    lat: 22.6230179
-    lng: 120.3424341
     city: "高雄市"
     district: "鳳山區"
     address: "高雄市鳳山區三多一路1號"
     addressPrecision: "street"
+    lat: 22.6230179
+    lng: 120.3424341
     venueId: "ven_derived_衛武營國家藝術文化中心戲劇院"
     venueSlug: "衛武營國家藝術文化中心戲劇院"
 sources: 
+  - id: "moc-events"
+    recordId: "6ac67e0626b324165c32e5b9"
+    sourceName: "OPENTIX兩廳院文化生活"
+    url: "https://www.opentix.life/program/2100194148093235200"
+    provides: 
+      - "title"
+      - "categoryRaw"
+      - "popularity"
+      - "ticketUrl"
+      - "sessions"
+    rejected: 
+      sourceUrl: "https://www.opentix.life/program/2100194148093235200"
   - id: "weiwuying-programs"
     recordId: "6aa26ed28979e70007eb2544"
     sourceName: "衛武營國家藝術文化中心 節目資料"
     url: "https://www.npac-weiwuying.org/programs/6aa26ed28979e70007eb2544"
     provides: 
-      - "title"
       - "description"
       - "isFree"
-      - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"
+    rejected: 
+      sessions: 
+        - startAt: "2027-02-20T17:00:00+08:00"
+          granularity: "datetime"
+          venueNameRaw: "衛武營國家藝術文化中心戲劇院"
+          lat: 22.6230179238508
+          lng: 120.342434118507
+          city: "高雄市"
+          district: "鳳山區"
+          address: "高雄市鳳山區三多一路1號"
+          addressPrecision: "street"
 ---

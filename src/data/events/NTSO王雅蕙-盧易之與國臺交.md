@@ -5,7 +5,7 @@ title: "NTSO王雅蕙，盧易之與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 5
 ticketUrl: "https://www.opentix.life/program/2079445395087454209"
 sessions: 
   - startAt: "2027-05-15T14:30:00+08:00"

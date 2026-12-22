@@ -5,7 +5,7 @@ title: "生活工藝館-樹藝DIY手作體驗"
 category: "講座"
 categoryRaw: "演講／講座／研討會"
 status: "scheduled"
-popularity: 102
+popularity: 146
 priceText: "〔樹皮〕蝴蝶萬用夾︰200 〔果實〕五色鳥︰100 〔果實〕早安︰200 〔果實〕鴨子︰150 〔果實〕開心果串︰200 〔果實〕歡樂兔︰200 〔竹、果實〕存錢筒︰500 〔果實〕羊羊得意︰100 〔果實〕烏龜︰200 〔果實〕甜蜜花園︰800 〔果實〕驚滔駭浪︰150 〔果實〕貓頭鷹博士︰200 〔果實〕歡喜豬︰150 〔果實〕陀螺︰100 〔果實〕蟬︰150 〔果實〕企鵝搖搖樂︰200"
 performers: 
   - nameRaw: "樹藝工坊"
@@ -126,7 +126,7 @@ sources:
         - startAt: "2026-01-01T09:30:00+08:00"
           granularity: "datetime"
           endAt: "2026-12-31T16:00:00+08:00"
-          venueNameRaw: "國立臺灣工藝研究發展中心"
+          venueNameRaw: "國立臺灣工藝研究發展中心（臺灣工藝文化園區）生活工藝館2樓 樹藝工坊"
           city: "南投縣"
           addressPrecision: "city"
 ---
