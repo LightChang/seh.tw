@@ -1,7 +1,7 @@
 // transform/normalize/nantou-arts-events.mjs
 // 南投縣政府文化局 南投縣藝文活動。實測 168 筆，起訖日 100% 帶時刻。
 import { readRaw, writeStaged, compact, parseDateTime, parseAddress,
-         fetchedAtOf } from './_lib.mjs';
+         fetchedAtOf, assignStableIds, legacyIds } from './_lib.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -52,13 +52,12 @@ function place(raw) {
 
 export async function normalize(fetchedAt) {
   const raw = await readRaw(SOURCE);
-  return raw.map((r) => {
+  const records = raw.map((r) => {
     const start = parseDateTime(r['活動展演起日']);
     if (!start) return null;
     const end = parseDateTime(r['活動展演迄日']);
     return compact({
       _source: SOURCE,
-      _sourceRecordId: r['序號'],
       _fetchedAt: fetchedAt,
 
       title: r['活動名稱'],
@@ -75,7 +74,15 @@ export async function normalize(fetchedAt) {
       })],
     });
   }).filter(Boolean);
+  // 2026-12 起 CSV 拿掉了「序號」欄，整支 132 筆因此全被丟棄。序號本來也只是當月的列號，
+  // 每個月重編、同一個號碼會換成別的活動，不能當識別碼。改用內容鍵；
+  // 已發出的舊 ID 由 legacy-ids/nantou-arts-events.json 接住，cluster 與網址不變。
+  return assignStableIds(records, nantouKey, await legacyIds(SOURCE));
 }
+
+/** 活動名稱＋起日。地點寫法每個月會改（補館名、補樓層），不放進來。 */
+export const nantouKey = (r) => [r.title, r.sessions[0].startAt.slice(0, 10)]
+  .map((v) => String(v ?? '').replace(/\s+/g, '')).join('|');
 
 export async function run() {
   return writeStaged(SOURCE, await normalize(await fetchedAtOf(SOURCE)), { entity: 'event' });

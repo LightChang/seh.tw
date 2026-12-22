@@ -35,6 +35,10 @@ export const meta = {
   format: 'json',
   entity: 'event',
   endpoints: [ENDPOINT],
+  // 看板只掛還沒過期的預告，平常就是 2～7 筆，活動提前下架又會累積成「未結束就消失」，
+  // 累積比例必然往下掉。改看單輪筆數（check-health.mjs），整支空掉才算異常。
+  // 2026-11-30 起就是這支只剩 2 筆，讓全站每日更新停了三週。
+  rollingWindow: 2,
   recordCount: 7, // 實測 2026-09-13，單次請求即全量（無分頁）
   verifiedAt: '2026-09-13',
 };
