@@ -1,0 +1,28 @@
+---
+// 檔期活動清單（src/lib/season.mjs）：日期、活動名、縣市與場地，一個活動一列。首頁與月曆頁共用。
+import { mdShort } from '../lib/format.mjs';
+import { tsOf, tsEndOf } from '../lib/day-lists.mjs';
+interface Props { items: any[]; entry: string }
+const { items, entry } = Astro.props;
+const when = (d: any) => {
+  const a = mdShort(tsOf(d)), end = tsEndOf(d);
+  const b = end === null ? a : mdShort(end);
+  // 跨年晚會收在隔天凌晨，仍寫 12/31 一天
+  return a === b || end! - tsOf(d) < 2 * 86400000 ? a : `${a}–${b}`;
+};
+---
+<ul class="season">
+  {items.map((d) => (
+    <li>
+      <span class="when tabular">{when(d)}</span>
+      <a href={`/event/${encodeURIComponent(d.slug)}`} data-goal="event_open" data-method={entry}>{d.title}</a>
+      <span class="where">{[d.city, d.venue, d.isFree === true ? '免費' : ''].filter(Boolean).join('・')}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .season { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .season li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+  .when { min-width: 6.5rem; font-weight: 700; }
+  .where { color: var(--text-secondary); font-size: var(--text-sm); }
+</style>

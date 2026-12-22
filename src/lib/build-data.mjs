@@ -6,7 +6,7 @@ import { newlyListed } from './new-listings.mjs';
 import { nearbyIndex } from './nearby-events.mjs';
 import { getCollection } from 'astro:content';
 import { hasClockTime } from './session-time.mjs';
-import { YEAR_GROUPS, YEAR_MIN, YEAR_FIRST, FREE_MIN, yearCount } from './hubs.mjs';
+import { YEAR_GROUPS, YEAR_MIN, YEAR_FIRST, YEAR_KEEP, FREE_MIN, yearCount } from './hubs.mjs';
 import { resolveGroups, parentOf, aliasesOf } from './venue-names.mjs';
 import { moodsOf, HERITAGE_MOODS, blurbOf } from './inspire.mjs';
 import { tsOf, tsEndOf } from './day-lists.mjs';
@@ -222,7 +222,11 @@ export async function cityMonthPages() {
     }
   }
   for (const v of m.values()) v.ongoing ??= [];
-  CITY_MONTHS = new Map([...m].filter(([, v]) => v.past || v.rows.length + v.ongoing.length >= CITY_MONTH_MIN));
+  // 這個月與下個月：場次不到門檻也建（noindex），不再 404。月份走到月底剩不到 5 場時，
+  // 已經有人在搜的網址會突然消失（2026-12 新竹市月份頁 11 次點擊後變 404）。
+  for (const v of m.values()) v.thin = !v.past && v.rows.length + v.ongoing.length < CITY_MONTH_MIN;
+  const near = (k) => [thisMonth, nextMonth].includes(k.slice(-7));
+  CITY_MONTHS = new Map([...m].filter(([k, v]) => !v.thin || near(k)));
   return CITY_MONTHS;
 }
 
@@ -274,7 +278,8 @@ export async function builtCatCities() {
     const k = `${d.cat}|${d.city}`;
     n.set(k, (n.get(k) ?? 0) + 1);
   }
-  CATCITY = new Set([...n].filter(([, c]) => c >= CAT_CITY_MIN).map(([k]) => k));
+  // 發過的網址不能消失：親子新北市上線後因活動改分類掉到門檻下
+  CATCITY = new Set([...n].filter(([k, c]) => c >= CAT_CITY_MIN || k === '親子|新北市').map(([k]) => k));
   return CATCITY;
 }
 
@@ -313,7 +318,7 @@ export async function builtHubs(now = Date.now()) {
     for (const g of YEAR_GROUPS) {
       if (yearCount(all, g, y) < YEAR_MIN) continue;
       year.push({ year: y, group: g });
-      for (const c of cities) if (yearCount(byCity.get(c), g, y) >= YEAR_MIN) year.push({ year: y, group: g, city: c });
+      for (const c of cities) if (yearCount(byCity.get(c), g, y) >= YEAR_MIN || YEAR_KEEP.has(`${y}|${g.key}|${c}`)) year.push({ year: y, group: g, city: c });
     }
   }
   HUBS = { weekend: cities, free: new Set(free), year, thisYear };

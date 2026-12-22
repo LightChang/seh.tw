@@ -15,6 +15,7 @@ import { midnight, dayGap } from '../../lib/format.mjs';
 import { eventLd, crumbTrail } from '../../lib/jsonld/index.mjs';
 import { eventTitle, whenText, primarySession, placeLabel, eventLead, LEAD_SLUGS, snippetLead } from '../../lib/event-meta.mjs';
 import { ticketLink } from '../../lib/ticket.mjs';
+import { officialPage } from '../../lib/official-page.mjs';
 import titleAliases from '../../../overrides/event-title-aliases.json';
 import { hasClockTime } from '../../lib/session-time.mjs';
 import { allEvents, venueBySlug, isIndexable, builtCategories, verifiedState, eventSeries, nearbyEvents, cityMonthPages, heritageGrid, liveEventList, categoryMap } from '../../lib/build-data.mjs';
@@ -111,7 +112,7 @@ const orderLead = orderMatch ? `演出順序：${orderMatch[1].replace(/\n+/g, '
 // Trip.com 購買，現場售票機僅售當日票，另有「快速入場預約」服務。
 const TICKET_CHANNEL_LEAD_SLUGS = new Set(['大英博物館鉅獻埃及之王-法老']);
 const ticketChannelLead = TICKET_CHANNEL_LEAD_SLUGS.has(e.slug);
-const srcUrl = e.sources.find((x) => x.url)?.url;
+const givenUrl = e.sources.find((x) => x.url)?.url;
 // 來源給的購票／報名連結（JSON-LD 的 offers.url 用同一個），沒有就不顯示，不自己找
 const ticket = ticketLink(e.ticketUrl, e.isFree);
 // 官方名稱常整個包一層書名號（「《卡普松與傑洛米二重奏》」），但使用者搜尋時不會打這兩個符號，
@@ -165,6 +166,10 @@ const editions = (await eventSeries()).get(e.slug) ?? [];
 // 進行中的放在頁尾之前。
 const nearby = await nearbyEvents();
 const ended = !nearby.live.has(e.slug);
+// 來源沒給網址時，用主管機關觀光網的活動頁（official-page.mjs）。已結束的不補：舊活動頁對方可能已下架
+// 這兩頁的實驗 2026-12-27 判定，隔天起才補，不動到實驗中的頁
+const OFFICIAL_FROM = { '2026大鵬灣暖冬派對': '2026-12-28', 'Mundo-Pixar-Experience皮克斯世界巡迴展-台灣站': '2026-12-28' };
+const srcUrl = givenUrl ?? (ended || todayTW < (OFFICIAL_FROM[e.slug] ?? '') ? undefined : officialPage(e.sources));
 const near = nearby.pick({ venueSlug: primary.venueSlug, city: loc.city, exclude: [e.slug, ...editions.map((x) => x.slug)] });
 const nearProps = { items: near, city: loc.city, venueName: nearby.groupName(primary.venueSlug) ?? primary.venueNameRaw, now: Date.now() };
 // ── 延伸探索（2026-11-11 活動頁改版）─────────────────────────────
@@ -416,7 +421,7 @@ const trail = crumbTrail([
           {((ticket && !ended) || srcUrl) && (
             <p class="cta">
               {ticket && !ended && <a class="btn" href={ticket.href} target="_blank" rel="nofollow noopener" data-goal="event_detail_click" data-method="ticket">{ticket.label}（{ticket.platform}）</a>}
-              {srcUrl && (ended || srcUrl !== ticket?.href) && <a class={ticket && !ended ? 'btn2' : 'btn'} href={srcUrl} target="_blank" rel="noopener" data-goal="event_detail_click" data-method="source">前往官方活動頁</a>}
+              {srcUrl && (ended || srcUrl !== ticket?.href) && <a class={ticket && !ended ? 'btn2' : 'btn'} href={srcUrl} target="_blank" rel="noopener" data-goal="event_detail_click" data-method={givenUrl ? 'source' : 'official'}>前往官方活動頁</a>}
               {srcUrl && <span class="src">出處：{srcNames[0]}</span>}
             </p>
           )}

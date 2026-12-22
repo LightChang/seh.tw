@@ -6,6 +6,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { crumbTrail } from '../../lib/jsonld/index.mjs';
 import { catVar } from '../../lib/format.mjs';
 import { flatSessions, countBy, builtCategories, builtCatCities, newListings, builtHubs, cityMonthPages } from '../../lib/build-data.mjs';
+import { isEve } from '../../lib/season.mjs';
 import { upcomingSessions, leadText } from '../../lib/day-lists.mjs';
 
 export async function getStaticPaths() {
@@ -37,9 +38,13 @@ const venues = [...rows.reduce((m, d) => {
   m.set(key, cur);
   return m;
 }, new Map())].map(([, v]) => v).sort((a, b) => b.n - a.n).slice(0, 8);
+// 搜「<縣市>跨年」：只在收錄到真的跨年夜活動時才回答，不是每個縣市都有
+// （宜蘭、臺東各有兩場，全部列出）
+const newYearEve = [...new Map(rows.filter(isEve).map((d) => [d.slug, d])).values()];
 // 摘要帶上頁面列出的類型與場地，搜「某地＋音樂會」「某館 活動」的人看得出這頁有沒有
 const shownCats = cats.filter(([c]) => c && catPages.has(c)).slice(0, 3);
-const description = `${city}正在發生的文化活動、展覽與演出，共 ${n} 個活動。`
+const eveText = newYearEve.length ? `跨年：${newYearEve.map((d) => d.title).join('、')}。` : '';
+const description = eveText + `${city}正在發生的文化活動、展覽與演出，共 ${n} 個活動。`
   + (shownCats.length ? `${shownCats.map(([c, k]) => `${c} ${k} 場`).join('、')}。` : '')
   + (venues.length ? `場地：${venues.slice(0, 3).map((v) => v.name).join('、')}。` : '');
 // 麵包屑：畫面與 BreadcrumbList 同一份（src/lib/jsonld/pages.mjs）
@@ -48,18 +53,17 @@ const trail = crumbTrail([{ name: '全部縣市', href: '/city' }], city);
 const hubs = await builtHubs();
 // 縣市 × 月份頁：這個月起有建的前三個月（build-data.mjs cityMonthPages），月份往前走自動換
 const monthLinks = [...(await cityMonthPages())]
-  .filter(([k, v]) => !v.past && k.startsWith(`${city} `)).map(([k]) => k.slice(city.length + 1)).sort().slice(0, 3)
+  .filter(([k, v]) => !v.past && !v.thin && k.startsWith(`${city} `)).map(([k]) => k.slice(city.length + 1)).sort().slice(0, 3)
   .map((ym) => ({ href: `/city/${city}/${ym}`, label: `${+ym.slice(5)} 月活動` }));
 const hubLinks = [
   ...monthLinks,
   { href: `/today/${city}`, label: '今天' },
   { href: `/weekend/${city}`, label: '這週末' },
   ...(hubs.free.has(city) ? [{ href: `/free/${city}`, label: '免費活動' }] : []),
-  ...hubs.year.filter((p) => p.city === city && p.year === hubs.thisYear)
+  ...hubs.year.filter((p) => p.city === city && (p.year === hubs.thisYear || p.year === hubs.thisYear + 1))
+    .sort((a, b) => b.year - a.year)
     .map((p) => ({ href: `/year/${p.year}/${p.group.key}/${city}`, label: `${p.year} ${p.group.label}時間表` })),
 ];
-// 搜「<縣市>跨年」：只在收錄到真的跨年夜活動時才回答，不是每個縣市都有
-const newYearEve = rows.find((d) => /跨年(晚會|夜|演唱會)/.test(d.title));
 ---
 <Base title={`${city}有什麼文化活動｜seh`} description={description} breadcrumbs={trail}>
   <div class="shell">
@@ -70,10 +74,10 @@ const newYearEve = rows.find((d) => /跨年(晚會|夜|演唱會)/.test(d.title)
       
       <p class="sub"><strong class="tabular">{n}</strong> 個活動正在或即將發生</p>
       <p class="pills hub-links">{hubLinks.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-      {newYearEve && (
-        <p class="nye">{city}跨年夜：<a href={`/event/${newYearEve.slug}`}>{newYearEve.title}</a>
-          {newYearEve.venue && `，${newYearEve.venue}`}，{leadText(newYearEve, buildNow)}。</p>
-      )}
+      {newYearEve.map((d) => (
+        <p class="nye">{city}跨年夜：<a href={`/event/${encodeURIComponent(d.slug)}`}>{d.title}</a>
+          {d.venue && `，${d.venue}`}，{leadText(d, buildNow)}。</p>
+      ))}
     </PageHero>
 
     <div class="cols">

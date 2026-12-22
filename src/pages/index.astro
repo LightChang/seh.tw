@@ -21,6 +21,8 @@ import { todaySessions, mergeRuns, runningToday } from '../lib/day-lists.mjs';
 import { homeGraph } from '../lib/jsonld/index.mjs';
 import { editorPicks, endingSoon, daysLeftText } from '../lib/home-picks.mjs';
 import { match, cardHtml, MOODS, whenLabel } from '../lib/inspire.mjs';
+import { homeSeason } from '../lib/season.mjs';
+import SeasonList from '../components/SeasonList.astro';
 import { iconSvg, catIcon, MOOD_ICON } from '../lib/icons.mjs';
 import { weekendOf, cityShort } from '../lib/hubs.mjs';
 import { fmtNum, midnight, WD, mdShort } from '../lib/format.mjs';
@@ -75,6 +77,7 @@ const dayText = `${tw0.getUTCMonth() + 1} 月 ${tw0.getUTCDate()} 日・週${WD[
 // 「今天有幾個活動」與 /today 頁首同一套算法（day-lists.mjs）：今天開始的＋展期跨過今天的。
 // 數字連到 /today，點進去看到的總數就是這兩個加起來。
 const allSessions = await flatSessions();
+const season = homeSeason(allSessions, buildNow);
 const todayCount = mergeRuns(todaySessions(allSessions, buildNow)).length + runningToday(allSessions, buildNow).length;
 
 const cards = (list, entry) => list.map((r) => cardHtml(r, { entry, now: snap })).join('');
@@ -137,6 +140,17 @@ const themes = [
       </div>
       <InspirePicker ssr={cards(match(pool, { time: 'soon', mood: 'now', now: snap }).slice(0, 8), 'home_picker_soon_now')} limit={8} time="soon" mood="now" weekendHint={wk.label} />
     </section>
+
+    <!-- 檔期：跨年、春節燈會（過了自動換、沒有就不出現） -->
+    {season && (
+      <section class="sec" aria-labelledby="season-h">
+        <div class="sec-hd row">
+          <div><p class="kicker">{season.kicker}</p><h2 id="season-h">{season.heading}</h2></div>
+          <a class="sec-more" href={season.href}>看全部 {season.items.length} 個 →</a>
+        </div>
+        <SeasonList items={season.items.slice(0, 10)} entry="home_season" />
+      </section>
+    )}
 
     <!-- 今晚去哪裡？ -->
     <section class="sec" aria-labelledby="tonight-h">

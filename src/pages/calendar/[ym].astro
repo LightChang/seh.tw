@@ -4,7 +4,9 @@ import Nav from '../../components/Nav.astro';
 import PageHero from '../../components/PageHero.astro';
 import { catVar } from '../../lib/format.mjs';
 import { flatSessions } from '../../lib/build-data.mjs';
-import { isCancelled } from '../../lib/home-picks.mjs';
+import { monthSeason } from '../../lib/season.mjs';
+import { cityShort } from '../../lib/hubs.mjs';
+import SeasonList from '../../components/SeasonList.astro';
 
 export async function getStaticPaths() {
   const all = await flatSessions();
@@ -38,19 +40,14 @@ const cells = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i)
 const maxN = Math.max(1, ...[...byDay.values()].map((v) => v.length));
 const WD = ['一', '二', '三', '四', '五', '六', '日'];
 
-// 年底與年初兩個月：把名稱就寫著「跨年」「元旦」的活動（12/20 起、1/5 止）列在月曆上方，
-// 只用場次資料裡既有的欄位，不補寫任何活動事實。
-const NYE_RE = /跨年|元旦/;
-const nye = (m === 12 || m === 1)
-  ? [...new Map(rows
-      .filter((d) => NYE_RE.test(d.title) && !isCancelled(d)
-        && (m === 12 ? Number(d.at.slice(8, 10)) >= 20 : Number(d.at.slice(8, 10)) <= 5))
-      .map((d) => [d.slug, d])).values()]
-  : [];
-const nyeMd = (d) => `${Number(d.at.slice(5, 7))}/${Number(d.at.slice(8, 10))}`;
-const pageTitle = nye.length ? `${y} 年 ${m} 月活動行事曆（含跨年、元旦活動）｜seh` : `${y} 年 ${m} 月活動行事曆｜seh`;
-const pageDesc = `${y} 年 ${m} 月台灣的文化活動行事曆，共 ${rows.length} 場次。`
-  + (nye.length ? `其中跨年、元旦活動 ${nye.length} 場，列出日期與縣市。` : '');
+// 檔期活動列在月曆上方：12、1 月是跨年元旦，2 月是春節燈會（src/lib/season.mjs）。
+// 標題把檔期放最前面：搜「2027 跨年活動」的人要的是一份清單，不是月曆。
+const season = old ? null : monthSeason(await flatSessions(), y, m, Date.now());
+const pageTitle = season ? `${season.titleWord}｜${y} 年 ${m} 月活動行事曆｜seh` : `${y} 年 ${m} 月活動行事曆｜seh`;
+const cityNames = season ? [...new Set(season.items.map((d) => d.city).filter(Boolean).map(cityShort))] : [];
+const pageDesc = (season
+  ? `${season.word}活動 ${season.items.length} 個，列出日期、地點與是否免費${cityNames.length ? `：${cityNames.slice(0, 8).join('、')}` : ''}。` : '')
+  + `${y} 年 ${m} 月台灣的文化活動行事曆，共 ${rows.length} 場次。`;
 ---
 <Base title={pageTitle} description={pageDesc} noindex={old}>
   <div class="shell">
@@ -61,18 +58,10 @@ const pageDesc = `${y} 年 ${m} 月台灣的文化活動行事曆，共 ${rows.l
       <p class="sub"><strong class="tabular">{rows.length}</strong> 場次</p>
     </PageHero>
 
-    {nye.length > 0 && (
-      <section class="nye" aria-label="跨年與元旦活動">
-        <h2>跨年與元旦活動</h2>
-        <ul>
-          {nye.map((d) => (
-            <li>
-              <span class="tabular">{nyeMd(d)}</span>
-              <a href={`/event/${d.slug}`}>{d.title}</a>
-              <span class="where">{[d.city, d.isFree === true ? '免費' : ''].filter(Boolean).join('・')}</span>
-            </li>
-          ))}
-        </ul>
+    {season && (
+      <section class="nye" aria-label={season.heading}>
+        <h2>{season.heading}</h2>
+        <SeasonList items={season.items} entry="calendar_season" />
       </section>
     )}
 
@@ -101,9 +90,6 @@ const pageDesc = `${y} 年 ${m} 月台灣的文化活動行事曆，共 ${rows.l
 <style>
   .nye { margin: var(--space-5) 0 0; padding: var(--space-4) var(--space-5); background: var(--seh-card); border-radius: var(--seh-radius); box-shadow: var(--seh-shadow); }
   .nye h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
-  .nye ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-  .nye li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
-  .nye .where { color: var(--text-secondary); font-size: var(--text-sm); }
   .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin: var(--space-5) 0 var(--space-9);
          background: var(--border-subtle); border-radius: var(--seh-radius); overflow: hidden; box-shadow: var(--seh-shadow); }
   .wd { background: var(--seh-forest); color: var(--seh-card); padding: 0.6rem; text-align: center; font-size: var(--text-xs); font-weight: 700; }

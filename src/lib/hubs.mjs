@@ -118,6 +118,8 @@ export const YEAR_GROUPS = [
 export const YEAR_MIN = 10;
 /** 第一個有年度頁的年份。上線前的年份不回頭補頁。 */
 export const YEAR_FIRST = 2026;
+/** 發過、有搜尋點擊、後來活動改分類掉到門檻下的頁：網址不能消失，照建 */
+export const YEAR_KEEP = new Set(['2026|親子|高雄市']);
 
 /**
  * 場次算在 year 年：在該年開始；或前一年開始、展期跨進該年且不超過一年（跨年展覽）。

@@ -5,6 +5,7 @@ import PageHero from '../../../components/PageHero.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { crumbTrail } from '../../../lib/jsonld/index.mjs';
 import { catVar } from '../../../lib/format.mjs';
+import { titleWords } from '../../../lib/hubs.mjs';
 import { flatSessions, builtCategories, cityMonthPages } from '../../../lib/build-data.mjs';
 
 // 一個路由涵蓋兩種子頁：/city/臺北市/中正區 與 /city/臺北市/2026-10。
@@ -55,9 +56,9 @@ export async function getStaticPaths() {
     const [city, sub] = k.split(' ');
     paths.push({ params: { city, sub }, props: { city, sub, rows, mode: 'district', built: [...built], past: false, thin, ended: !liveRows.length } });
   }
-  for (const [k, { rows, past, ongoing }] of months) {
+  for (const [k, { rows, past, ongoing, thin }] of months) {
     const [city, sub] = k.split(' ');
-    paths.push({ params: { city, sub }, props: { city, sub, rows, ongoing, mode: 'month', built: [...built], past } });
+    paths.push({ params: { city, sub }, props: { city, sub, rows, ongoing, mode: 'month', built: [...built], past, thin } });
   }
   return paths;
 }
@@ -72,6 +73,8 @@ const title = isMonth ? `${city} ${sub.slice(0, 4)} 年 ${+sub.slice(5)} 月` : 
 const count = (key) => [...rows.reduce((m, d) => (d[key] ? m.set(d[key], (m.get(d[key]) ?? 0) + 1) : m), new Map())]
   .sort((a, b) => b[1] - a[1]).slice(0, 8);
 const cats = count('cat');
+// 標題用的類型以活動數排，不以場次數（電影一天十幾場會永遠第一）
+const titleCats = titleWords([...new Map([...rows, ...ongoing].map((d) => [d.slug, d])).values()]);
 const venues = count('venue');
 const venueSlugOf = new Map();
 for (const d of rows) if (d.venue && d.venueSlug && !venueSlugOf.has(d.venue)) venueSlugOf.set(d.venue, d.venueSlug);
@@ -86,7 +89,12 @@ const others = (isMonth
       .map((m) => ({ label: `${m.slice(0, 4)} / ${m.slice(5)}`, href: `/city/${city}/${m}`,
                      n: rows.filter((d) => d.at.slice(0, 7) === m).length })));
 
-const sorted = rows.slice().sort((a, b) => a.at.localeCompare(b.at));
+// 月份頁一個活動一列：高雄 1 月 1,214 場裡同一部片一天排十幾場，原本照場次列 40 列，
+// 全被元旦當天的 VR 場次占滿，其餘一百多個活動從這頁連不到。
+const byDate = rows.slice().sort((a, b) => a.at.localeCompare(b.at));
+const times = byDate.reduce((m, d) => m.set(d.slug, (m.get(d.slug) ?? 0) + 1), new Map());
+const sorted = isMonth ? byDate.filter((d, i) => byDate.findIndex((x) => x.slug === d.slug) === i) : byDate;
+const LIST_MAX = isMonth ? 200 : 40;
 // 更早開始、這個月還在展的（build-data.mjs cityMonthPages 的 ongoing），一個活動列一次，先結束的排前面
 const longRun = [...new Map(ongoing.map((d) => [d.slug, d])).values()].sort((a, b) => a.end.localeCompare(b.end));
 // 上個月／下個月：只連有建、還沒過去的月份頁，月份往前走就自動換成下一組
@@ -98,7 +106,7 @@ const md = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
 const trail = crumbTrail([{ name: '全部縣市', href: '/city' }, { name: city, href: `/city/${city}` }], title);
 ---
 <Base
-  title={`${title}有什麼文化活動｜seh`}
+  title={isMonth && !past && titleCats.length ? `${title}活動一覽：${titleCats.join('、')}｜seh` : `${title}有什麼文化活動｜seh`}
   description={past
     ? `${title}的文化活動、展覽與演出，共 ${events} 個活動。這個月份已經過去。`
     : ended
@@ -129,20 +137,20 @@ const trail = crumbTrail([{ name: '全部縣市', href: '/city' }, { name: city,
       <section>
         <h2 class="sec-h">活動</h2>
         <ol class="ev-list">
-          {sorted.slice(0, 40).map((d) => (
+          {sorted.slice(0, LIST_MAX).map((d) => (
             <li><a href={`/event/${d.slug}`}>
               <time class="ev-lead tabular" datetime={d.at}>
                 {d.at.slice(5, 10).replace('-', '/')}{d.dateOnly ? '' : ` ${d.at.slice(11, 16)}`}
               </time>
               <span class="ev-body">
                 <span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
-                <span class="ev-m">{isMonth ? [d.district, d.venue].filter(Boolean).join('　') : d.venue}</span>
+                <span class="ev-m">{isMonth ? [d.district, d.venue, times.get(d.slug) > 1 && `共 ${times.get(d.slug)} 場`].filter(Boolean).join('　') : d.venue}</span>
               </span>
               <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat || ''}</span>
             </a></li>
           ))}
         </ol>
-        {sorted.length > 40 && <p class="more">另有 {sorted.length - 40} 場次</p>}
+        {sorted.length > LIST_MAX && <p class="more">另有 {sorted.length - LIST_MAX} {isMonth ? '個活動' : '場次'}</p>}
         {sorted.length === 0 && longRun.length > 0 && <p class="more">這個月開始的活動還沒有收錄，下面是更早開始、這個月仍在進行的。</p>}
 
         {longRun.length > 0 && <>
