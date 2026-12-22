@@ -39,7 +39,7 @@ export function monthSeason(rows, y, m, now) {
   const ny = m === 12 ? y + 1 : m === 1 ? y : 0;
   if (ny) {
     const items = newYearEvents(rows, ny, now);
-    if (items.length) return { heading: `${ny} 跨年與元旦活動`, titleWord: `${ny} 跨年晚會、元旦活動一覽`, word: '跨年、元旦', items };
+    if (items.length) return { heading: `${ny} 跨年與元旦活動`, titleWord: m === 12 ? `${ny} 跨年晚會、元旦活動一覽` : `${ny} 元旦、新年活動一覽`, word: '跨年、元旦', items };
   }
   if (m === 1 || m === 2) {
     const items = springEvents(rows, y, now);

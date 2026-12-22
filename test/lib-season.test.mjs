@@ -21,7 +21,7 @@ test('跨年：晚會排最前，早就開始的長期活動不算', () => {
 test('月曆：12、1 月是跨年，過了元旦檔期的 1 月換成春節；2 月收得到 1 月開始的燈會；其他月份沒有', () => {
   const now = at('2026-12-22T12:00');
   assert.match(monthSeason(rows, 2026, 12, now).titleWord, /^2027 跨年/);
-  assert.match(monthSeason(rows, 2027, 1, now).titleWord, /^2027 跨年/);
+  assert.match(monthSeason(rows, 2027, 1, now).titleWord, /^2027 元旦/);
   assert.match(monthSeason(rows, 2027, 1, at('2027-01-10T12:00')).titleWord, /春節/);
   assert.equal(monthSeason(rows, 2027, 2, now).items.length, 3);
   assert.equal(monthSeason(rows, 2027, 5, now), null);
