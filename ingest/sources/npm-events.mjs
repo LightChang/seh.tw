@@ -14,6 +14,7 @@
 // 而非停用憑證驗證。
 
 import https from 'node:https';
+import tls from 'node:tls';
 
 const UA = 'seh.tw-ingest/0.1 (+https://seh.tw)';
 const BASE = 'https://www.npm.gov.tw';
@@ -87,7 +88,8 @@ a5dQ9wayB6OohBK7+ZU2V3sZwE2xwHdDzfhbdzmI++TxtOurDHbkfkED
 -----END CERTIFICATE-----
 `;
 
-const npmAgent = new https.Agent({ ca: TWCA_CA_BUNDLE });
+// 2026-10 底故宮改用 Let's Encrypt。`ca` 會整個取代預設信任清單，只給 TWCA 就驗不過，所以兩邊都放。
+const npmAgent = new https.Agent({ ca: [...tls.rootCertificates, TWCA_CA_BUNDLE] });
 
 export const meta = {
   id: 'npm-events',

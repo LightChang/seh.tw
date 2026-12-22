@@ -9,7 +9,7 @@
 #      驗 sha256／meta 後收進 ingest/raw，再由那邊的 run-update.sh 跑 pipeline、測試、建置、push。
 # 不碰 git 寫入、不跑 pipeline、不 build。
 #
-# 【schedule-state 的 interval 對這 17 支只是紀錄】這裡每天 --force 全抓，不看 nextDueAt；
+# 【schedule-state 的 interval 對這幾支只是紀錄】這裡每天 --force 全抓，不看 nextDueAt；
 #   境外那台則整支跳過它們。兩邊的 interval／nextDueAt 看起來「不合理」不是 bug。
 # 【moc-community 常態不在 inbox】它的分頁只要有一頁失敗，這輪就不寫 raw（見該來源註解），
 #   所以大多數日子沒有東西可送。那不是故障；境外那邊保留上一份。
@@ -79,6 +79,14 @@ START=$(date +%s)
 "$NODE" "$SCHEDULER" --force $IDS
 code=$?
 if [ $code -ne 0 ]; then log "scheduler 失敗（退出碼 $code），這輪有寫出的 raw 照送"; rc=1; fi
+# 這輪每支的結果送給境外（沒變與失敗都不會有 raw，境外看不出差別）；要在還原 data/ 之前取
+"$NODE" -e '
+  const fs = require("fs"); const [start, out] = [Number(process.argv[1]) * 1000, process.argv[2]];
+  const rows = fs.readFileSync("data/fetch-log.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l)).filter((r) => Date.parse(r.at) >= start - 1000);
+  const st = JSON.parse(fs.readFileSync("data/schedule-state.json", "utf8"));
+  const results = rows.map((r) => ({ id: r.id, outcome: r.outcome, count: r.count, error: r.error, shrink: r.outcome === "shrank" ? st[r.id]?.shrink : undefined }));
+  if (results.length) fs.writeFileSync(out, JSON.stringify({ at: rows[0].at, results }) + "\n");
+' "$START" "$OUTBOX/_taiwan-status.json" 2>/dev/null || log "寫不出 _taiwan-status.json"
 # scheduler 會改 data/schedule-state.json 等檔；這台不回寫，抓完就還原，工作樹保持乾淨
 git checkout -q -- data/ 2>/dev/null
 
@@ -115,6 +123,9 @@ for meta in "$OUTBOX"/*.json.meta.json; do
   done
   if [ $ok -eq 1 ]; then rm -f "$OUTBOX/$id".json*; SENT=$((SENT + 1)); log "$id：已投遞"; fi
 done
+if [ -f "$OUTBOX/_taiwan-status.json" ]; then
+  $RSYNC -e "$RSH" --partial --ignore-times "$OUTBOX/_taiwan-status.json" "$TARGET" || { log "_taiwan-status.json 投遞失敗"; rc=1; }
+fi
 PENDING=$(ls "$OUTBOX"/*.json.meta.json 2>/dev/null | wc -l)
 
 STAGE="done"

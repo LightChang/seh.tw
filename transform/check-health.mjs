@@ -8,8 +8,11 @@
 //
 //   node transform/check-health.mjs          有問題就 exit 1
 //   node transform/check-health.mjs --warn   只回報不中止
+//   node transform/check-health.mjs --isolate <dir>   有問題的來源換回 <dir> 裡的上一版 observation，
+//       記進 data/source-quarantine.json，其他來源照常往下跑（2026-12-22 起；之前一支 5 筆的小看板
+//       讓全站停更三週）。只有大範圍異常才 exit 1，判準見 MASS_NEW／MASS_DROP。
 
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +25,12 @@ const OBS_DIR = path.join(ROOT, 'data', 'observation');
 const SHRINK_FAIL = 0.5;    // 活著的筆數掉到歷史高點的一半以下 → 中止
 const SHRINK_WARN = 0.8;    // 掉到八成以下 → 警告
 const STALE_DAYS = 90;      // 這麼久沒有任何一筆變動 → 警告（可能來源停更）
+// 大範圍異常（--isolate 也整條擋）：
+//   同一輪「新」壞掉 5 支以上——各機關不會同一天一起壞，多半是我們的共用程式或主機網路出事。
+//   平常一輪 0～1 支（2026-09～12 的 log），隔離中的舊案不計，才不會越積越多又把全站擋住。
+const MASS_NEW = 5;
+//   隔離之後，未結束的活動仍比上一版少兩成以上——平常一天的變化在 ±5% 內，兩成代表壞資料漏過了單支檢查。
+const MASS_DROP = 0.2;
 
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400e3);
@@ -98,7 +107,52 @@ for (const [, id, msg] of warns) console.log(`  ⚠ ${id}　${msg}`);
 for (const [, id, msg] of fails) console.log(`  ✗ ${id}　${msg}`);
 if (!problems.length) console.log('  沒有異常。');
 
-if (fails.length && !process.argv.includes('--warn')) {
+const prevDir = process.argv.includes('--isolate') ? process.argv[process.argv.indexOf('--isolate') + 1] : null;
+if (prevDir) await isolate(prevDir);
+else if (fails.length && !process.argv.includes('--warn')) {
   console.error(`\n${fails.length} 支來源筆數異常，中止流程。確認過沒問題就加 --warn 繼續。`);
   process.exit(1);
+}
+
+/** 還沒結束的活動筆數（observation 目錄裡全部來源）。 */
+async function ongoingEvents(dir) {
+  let n = 0;
+  for (const f of (await readdir(dir)).filter((x) => x.endsWith('.ndjson'))) {
+    for (const line of (await readFile(path.join(dir, f), 'utf-8')).split('\n')) {
+      if (!line.trim()) continue;
+      const o = JSON.parse(line);
+      if (o.entityKind === 'event' && !o.disappearedAt && !endedBefore(o, today)) n += 1;
+    }
+  }
+  return n;
+}
+
+async function isolate(dir) {
+  const Q_PATH = path.join(ROOT, 'data', 'source-quarantine.json');
+  let old = {};
+  try { old = JSON.parse(await readFile(Q_PATH, 'utf-8')); } catch { /* 沒有隔離中的 */ }
+  let bad = {};
+  try { bad = JSON.parse(await readFile(path.join(dir, '_failed.json'), 'utf-8')); } catch { /* run-all 沒留 */ }
+  for (const [, id, msg] of fails) bad[id] ??= msg;
+
+  const next = {};
+  for (const [id, reason] of Object.entries(bad).sort()) {
+    next[id] = { since: old[id]?.since ?? today, reason };
+    // 第一次出現就壞的來源沒有上一版可換，留著現況並列入隔離
+    await copyFile(path.join(dir, `${id}.ndjson`), path.join(OBS_DIR, `${id}.ndjson`)).catch(() => {});
+    console.log(`  ⏸ 隔離 ${id}　${reason}；沿用上一版，已停更 ${daysBetween(next[id].since, today)} 天`);
+  }
+  for (const id of Object.keys(old)) if (!next[id]) console.log(`  ▶ 恢復 ${id}（隔離自 ${old[id].since}）`);
+
+  const added = Object.keys(next).filter((id) => !old[id]);
+  const [was, now] = [await ongoingEvents(dir), await ongoingEvents(OBS_DIR)];
+  if (added.length >= MASS_NEW) {
+    console.error(`\n大範圍異常：這一輪新壞掉 ${added.length} 支（門檻 ${MASS_NEW}），中止流程：${added.join('、')}`);
+    process.exit(1);
+  }
+  if (was && now < was * (1 - MASS_DROP)) {
+    console.error(`\n大範圍異常：未結束活動 ${was} → ${now}，少了 ${((1 - now / was) * 100).toFixed(0)}%（門檻 ${MASS_DROP * 100}%），中止流程。`);
+    process.exit(1);
+  }
+  await writeFile(Q_PATH, `${JSON.stringify(next, null, 2)}\n`, 'utf-8');
 }

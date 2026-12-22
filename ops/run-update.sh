@@ -3,14 +3,15 @@
 # seh.tw 每日自動更新（2026-09-27 起）：抓這台主機抓得到、而且到期的來源 → pipeline →
 # 測試／建置／連結檢查 → 有變更才 commit 並 push main（GitHub Actions 的 deploy.yml 再建置部署）。
 #
-# 這台主機是海外 IP，17 支政府來源擋掉（ops/host-skip.json），scheduler 用 --skip-file 整支跳過，
+# 這台主機是海外 IP，有些政府來源擋掉（ops/host-skip.json），scheduler 用 --skip-file 整支跳過，
 # 不去撞、也不記失敗；那幾支由台灣主機的 ops/fetch-taiwan-only.sh 抓，raw 投遞到這台的
 # write-only inbox（/root/.config/seh-tw/intake/inbox），這裡先用 ops/import-inbox.mjs 收進來。
 #
 # 排程：/etc/cron.d/seh-tw-update（來源檔 ops/seh-tw-update.cron），UTC 20:10＝台北 04:10。
 # 鎖：與 seo-ops 的 collect／reflect／brain 及 venue-hours 共用 /tmp/seo-claude-seh.tw.lock。
 #     一天只跑一次，搶不到就等（最多 65 分，與 venue-hours 相同），不直接跳過一整天。
-# 健康檢查（筆數驟降）照舊擋：沒過就還原工作樹、不 push，等人看過再用 --force 手動跑。
+# 健康檢查（筆數驟降）只隔離出問題的那支來源（沿用上一版資料，記在 data/source-quarantine.json），
+# 其他照常更新；大範圍異常才整輪還原、不 push（門檻在 transform/check-health.mjs）。
 # build（只有 pnpm run build 那一步）走全機 build 輪流（2026-10-14 起）：
 #     `site-build-run seh.tw -- pnpm run -s build`，與本機其他站共用 /var/lock/site-build.lock，
 #     最久沒建置的先；查表 site-build-turns，協定在 /usr/local/lib/site-build-turn.sh 檔頭。
@@ -36,8 +37,8 @@ RESULT=""
 finish() {
   local code=$?
   [ "$code" -ne 0 ] && log "這輪失敗（退出碼 ${code}，階段：${STAGE}）"
-  printf '{"finishedAt":"%s","exitCode":%s,"stage":"%s","result":"%s"}\n' \
-    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "$code" "$STAGE" "$RESULT" > "$STATUS"
+  # 連續失敗幾輪、哪些來源被隔離／擋下，都寫進狀態檔，主機每日巡檢會讀
+  "$NODE" "$ROOT/ops/source-alerts.mjs" "$STATUS" "$code" "$STAGE" "$RESULT"
 }
 trap finish EXIT
 
@@ -66,7 +67,7 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; log "git pull 失敗，中止"; exit 1; }
 
-# 台灣端投遞的 raw（host-skip 那 17 支）先收進來。有變動就等同有來源變動，要跑 pipeline。
+# 台灣端投遞的 raw（host-skip 那幾支）先收進來。有變動就等同有來源變動，要跑 pipeline。
 STAGE="import"
 imp=$("$NODE" ops/import-inbox.mjs 2>&1)
 code=$?
@@ -94,7 +95,7 @@ if ! grep -q '^PIPELINE=1' <<<"$out" && [ "${IMPORTED:-0}" -eq 0 ]; then
 fi
 
 STAGE="pipeline"
-"$NODE" transform/pipeline.mjs --no-build || { log "pipeline 失敗（含健康檢查），還原、不 push"; revert; exit 1; }
+"$NODE" transform/pipeline.mjs --no-build --isolate || { log "pipeline 失敗（含健康檢查），還原、不 push"; revert; exit 1; }
 
 STAGE="test"
 "$NODE" --test "test/**/*.test.mjs" > /dev/null 2>&1 || { log "測試沒過，還原、不 push"; revert; exit 1; }

@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flagValues } from './cli-args.mjs';
+import { diagnoseShrink } from './shrink.mjs';
 
 // SEH_ROOT 讓這一層可以在隔離的資料夾跑（test/pipeline.test.mjs 用）。
 // 各階段都讀寫檔案，不能在正式資料上測——測試會改到 data/ 與 src/data/。
@@ -194,9 +195,15 @@ async function fetchOne(src, st, now) {
 
     // 來源端逾時／限流時，script 可能回傳不完整的結果（moc-community 深分頁失敗只拿到 60/8306）。
     // 那不是「資料變少了」，是這次沒抓完，直接覆蓋會把好的快照弄不見。
-    const prev = st.recordCount;
+    // 滾動清單（meta.rollingWindow）本來就會起伏，跟「平常幾筆」比，不跟上一次比
+    // （ncl-events 年底從 15 筆自然降到 4 筆，2026-12-11 起被擋）。
+    const prev = meta.rollingWindow ?? st.recordCount;
     if (prev != null && records.length < prev * SHRINK_RATIO && !acceptShrink.has(meta.id)) {
       st.lastError = `筆數異常縮水 ${prev} → ${records.length}，未覆蓋 raw`;
+      let old = [];
+      try { old = JSON.parse(await readFile(path.join(RAW_DIR, `${meta.id}.json`), 'utf-8')); } catch { /* 沒有舊 raw 可比 */ }
+      const today = tzIso(now).slice(0, 10);
+      st.shrink = { since: st.shrink?.since ?? today, ...diagnoseShrink(old, records, today), prev };
       applyOutcome(st, 'failed', now);
       return { id: meta.id, outcome: 'shrank', prev, count: records.length, error: st.lastError, ms: Date.now() - t0 };
     }
@@ -210,6 +217,7 @@ async function fetchOne(src, st, now) {
       st.contentHash = hash;
     }
     st.recordCount = records.length;
+    delete st.shrink;
     applyOutcome(st, changed ? 'changed' : 'unchanged', now);
     st.lastError = null;
     return { id: meta.id, outcome: changed ? 'changed' : 'unchanged', via: 'fetch', count: records.length, ms: Date.now() - t0 };

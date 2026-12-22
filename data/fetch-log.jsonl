@@ -157,3 +157,5 @@
 {"at":"2026-12-22T12:38:32+08:00","id":"boch-heritage-preservers","outcome":"changed","via":"fetch","count":1061,"ms":267607}
 {"at":"2026-12-22T12:38:32+08:00","id":"boch-heritage","outcome":"failed","error":"This operation was aborted","ms":487505}
 {"at":"2026-12-22T12:51:44+08:00","id":"moc-events","outcome":"changed","via":"fetch","count":1081,"ms":2405}
+{"at":"2026-12-22T13:20:59+08:00","id":"ncl-events","outcome":"changed","via":"fetch","count":4,"ms":664}
+{"at":"2026-12-22T13:20:59+08:00","id":"npm-events","outcome":"failed","error":"HTTP 403","ms":1635}

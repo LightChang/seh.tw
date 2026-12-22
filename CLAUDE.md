@@ -84,11 +84,11 @@ JSON-LD 的網站名稱一律寫「seh」——句子裡寫「seh.」會和中�
 
 ## 上線後（2026-09-15 起）
 
-repo `LightChang/seh.tw`，GitHub Pages。**GitHub 不抓資料、沒有排程**——17 支政府來源擋海外 IP。
+repo `LightChang/seh.tw`，GitHub Pages。**GitHub 不抓資料、沒有排程**——部分政府來源擋海外 IP（`ops/host-skip.json`）。
 
 兩台主機分工（2026-09-27 起）：
 
-- **台灣主機（tw8）是純抓取器**：每天 `ops/fetch-taiwan-only.sh` 只 `--force` 抓 `ops/host-skip.json` 那 17 支，
+- **台灣主機（tw8）是純抓取器**：每天 `ops/fetch-taiwan-only.sh` 只 `--force` 抓 `ops/host-skip.json` 列的來源，
   每個 raw 配 `.sha256`、`.meta.json`，rsync 投遞到這台的 write-only inbox
   `/root/.config/seh-tw/intake/inbox`（rrsync -wo -no-del）。**不碰 git、不跑 pipeline**。
   舊的 `ops/run-taiwan-only.sh`（台灣端自己 push）已淘汰。
@@ -98,8 +98,11 @@ repo `LightChang/seh.tw`，GitHub Pages。**GitHub 不抓資料、沒有排程**
 主機排程（這台是海外 IP）：
 
 - `/etc/cron.d/seh-tw-update`（來源檔 `ops/seh-tw-update.cron`），每天台北 04:10 跑 `ops/run-update.sh`：
-  收台灣端投遞 → 抓**這台抓得到**且到期的來源（`ops/host-skip.json` 列的 17 支整支跳過）→ pipeline →
-  test／build／links → 有變更才 commit＋push main。健康檢查沒過就還原、不 push，不自動 `--force`。
+  收台灣端投遞 → 抓**這台抓得到**且到期的來源（`ops/host-skip.json` 列的整支跳過）→ pipeline →
+  test／build／links → 有變更才 commit＋push main。單一來源異常只隔離那支（沿用上一版，
+  `data/source-quarantine.json` 記起始日與原因），大範圍異常才整輪還原、不 push；判準在 `transform/check-health.mjs`。
+  隔離、縮水被擋滿 2 天、連續抓取失敗都寫進 last.json 的 `alerts`，主機每日巡檢會報。
+  查過修不了的來源登記在 `overrides/source-known-issues.json`。
   log 在 `/mnt/yao-care/seo-ops/logs/seh.tw-update.log`，最後一輪結果在同目錄 `seh.tw-update.last.json`。
   build 那一步走全機輪流（`site-build-run seh.tw -- …`，查表 `site-build-turns`）；等超過一小時就今天跳過
   （還原、不 push，result 記 `build-lock-timeout`）。

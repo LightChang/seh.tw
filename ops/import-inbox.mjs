@@ -22,6 +22,7 @@ import { readdir, readFile, writeFile, mkdir, rename, appendFile, stat } from 'n
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { diagnoseShrink } from '../transform/shrink.mjs';
 
 const ROOT = process.env.SEH_ROOT ?? path.resolve(fileURLToPath(import.meta.url), '..', '..');
 const INTAKE = process.env.SEH_INTAKE_DIR ?? '/root/.config/seh-tw/intake';
@@ -37,7 +38,7 @@ const readJson = async (p, fallback) => { try { return JSON.parse(await readFile
  * 檢查一組投遞。回傳 { ok: true, ... } 或 { ok: false, reason, stale? }。
  * @param {{dataPath: string, shaPath: string, metaPath: string, sourceId: string, known: Set<string>, st?: object}} x
  */
-export async function checkDelivery({ dataPath, shaPath, metaPath, sourceId, known, st }) {
+export async function checkDelivery({ dataPath, shaPath, metaPath, sourceId, known, st, rolling = false }) {
   for (const p of [dataPath, shaPath]) if (!(await exists(p))) return { ok: false, reason: `缺 ${path.basename(p)}` };
   const meta = await readJson(metaPath, null);
   if (!meta || typeof meta !== 'object') return { ok: false, reason: 'meta 讀不出來' };
@@ -62,8 +63,9 @@ export async function checkDelivery({ dataPath, shaPath, metaPath, sourceId, kno
   if (st?.lastFetchedAt && fetched <= Date.parse(st.lastFetchedAt)) {
     return { ok: false, stale: true, reason: `比現有 raw 舊（投遞 ${meta.fetchedAt}、現有 ${st.lastFetchedAt}）` };
   }
-  if (st?.recordCount != null && records.length < st.recordCount * SHRINK_RATIO) {
-    return { ok: false, reason: `筆數異常縮水 ${st.recordCount} → ${records.length}（同 scheduler 的五成保護）` };
+  // 滾動清單（meta.rollingWindow）由健康檢查看單輪筆數，不跟上一次比
+  if (!rolling && st?.recordCount != null && records.length < st.recordCount * SHRINK_RATIO) {
+    return { ok: false, shrunk: records, reason: `筆數異常縮水 ${st.recordCount} → ${records.length}（同 scheduler 的五成保護）` };
   }
   return { ok: true, meta, body, hash: got, count: records.length, changed: got !== st?.contentHash };
 }
@@ -95,10 +97,15 @@ export async function importInbox({ root = ROOT, intake = INTAKE, now = new Date
     const r = await checkDelivery({
       dataPath: path.join(inbox, `${id}.json`), shaPath: path.join(inbox, `${id}.json.sha256`),
       metaPath: path.join(inbox, `${id}.json.meta.json`), sourceId: id, known, st: state[id],
+      rolling: known.has(id) && !!(await import(path.join(SRC_DIR, `${id}.mjs`))).meta?.rollingWindow,
     });
     if (!r.ok) {
       if (r.stale) { await moveAll(id, '.stale'); log(`  略過  ${id}　${r.reason}（已移到 archive）`); }
       else log(`  壞檔  ${id}　${r.reason}（留在 inbox）`);
+      if (r.shrunk && state[id]) {   // 記下被擋的起始日，ops/source-alerts.mjs 滿兩天就告警
+        const old = await readJson(path.join(rawDir, `${id}.json`), []);
+        state[id].shrink = { since: state[id].shrink?.since ?? day, ...diagnoseShrink(old, r.shrunk, day), prev: state[id].recordCount };
+      }
       results.push({ id, outcome: r.stale ? 'stale' : 'rejected', reason: r.reason });
       continue;
     }
@@ -110,12 +117,28 @@ export async function importInbox({ root = ROOT, intake = INTAKE, now = new Date
       lastFetchedAt: at, contentHash: r.hash, recordCount: r.count, lastError: null, consecutiveFailures: 0,
       ...(r.changed ? { lastChangedAt: at } : {}),
     });
+    delete st.shrink;
     await appendFile(path.join(root, 'data', 'fetch-log.jsonl'),
       // 從 meta 合成：時間是台灣端實際抓取的時間，via 標明是台灣端投遞（/about 的抓取活動照實列入）
       `${JSON.stringify({ at, id, outcome: r.changed ? 'changed' : 'unchanged', via: 'taiwan-intake', count: r.count, bytes: r.body.length })}\n`, 'utf-8');
     await moveAll(id);
     log(`  ${r.changed ? '變動' : '無變動'}  ${id}　${r.count} 筆（${r.meta.fetchedAt}）`);
     results.push({ id, outcome: r.changed ? 'changed' : 'unchanged', count: r.count });
+  }
+  // 台灣端每輪的抓取結果（fetch-taiwan-only.sh 投遞）。內容沒變不會投遞 raw，抓失敗也不會，
+  // 沒有這份就分不出「沒變」和「壞了」。同一份只算一次。
+  const tw = await readJson(path.join(inbox, '_taiwan-status.json'), null);
+  if (tw?.at) {
+    for (const x of tw.results ?? []) {
+      const st = state[x.id];
+      if (!st || st.taiwanCheckedAt === tw.at) continue;
+      st.taiwanCheckedAt = tw.at;
+      if (x.outcome === 'failed' || x.outcome === 'shrank') {
+        st.consecutiveFailures = (st.consecutiveFailures ?? 0) + 1;
+        st.lastError = `台灣端：${x.error ?? x.outcome}`;
+        if (x.outcome === 'shrank' && x.shrink) st.shrink = { ...x.shrink, since: st.shrink?.since ?? day };
+      } else { st.consecutiveFailures = 0; st.lastError = null; delete st.shrink; }
+    }
   }
   await writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`, 'utf-8');
   const imported = results.filter((r) => r.outcome === 'changed').length;

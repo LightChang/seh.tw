@@ -1,5 +1,5 @@
 {
-  "_note": "這台主機（海外 IP）抓不到的來源，run-update.sh 整支跳過。這 17 支由台灣主機的 ops/fetch-taiwan-only.sh 每日 --force 全抓，raw 投遞到 /root/.config/seh-tw/intake/inbox，再由 ops/import-inbox.mjs 收進來；所以 schedule-state 裡它們的 interval／nextDueAt 只是紀錄，不是 bug。moc-community 分頁只要缺一頁就不寫 raw，inbox 常態沒有它，不是故障。chiayi-county-event-board 在台灣另有 TLS「dh key too small」問題（來源腳本已放寬 SECLEVEL）。",
+  "_note": "這台主機（海外 IP）抓不到的來源，run-update.sh 整支跳過。這幾支由台灣主機的 ops/fetch-taiwan-only.sh 每日 --force 全抓，raw 投遞到 /root/.config/seh-tw/intake/inbox，再由 ops/import-inbox.mjs 收進來；所以 schedule-state 裡它們的 interval／nextDueAt 只是紀錄，不是 bug。moc-community 分頁只要缺一頁就不寫 raw，inbox 常態沒有它，不是故障。chiayi-county-event-board 在台灣另有 TLS「dh key too small」問題（來源腳本已放寬 SECLEVEL）。 2026-12-22 加 8 支：臺中市 5 支（12/09 起）、科工館 2 支（12/10 起）、澎湖 1 支，境外連線逾時、台灣探測點 HTTP 200。",
   "skip": [
     "changhua-performing-groups",
     "chiayi-city-buskers",
@@ -14,6 +14,14 @@
     "kaohsiung-neighborhood-centers",
     "kaohsiung-public-libraries",
     "moc-community",
+    "nstm-activities",
+    "nstm-exhibitions",
+    "penghu-cultural-organizations",
+    "taichung-artists",
+    "taichung-arts-groups",
+    "taichung-culture-venues",
+    "taichung-museums",
+    "taichung-performing-groups",
     "tainan-culture-events",
     "tainan-culture-halls",
     "tainan-indigenous-performing-groups",

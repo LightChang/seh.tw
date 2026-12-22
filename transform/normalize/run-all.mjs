@@ -5,13 +5,18 @@
 //   node transform/normalize/run-all.mjs           全部
 //   node transform/normalize/run-all.mjs moc ntch  只跑 id 含這些字的
 
-import { readdir } from 'node:fs/promises';
+import { readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RAW_DIR } from './_lib.mjs';
 
 const DIR = path.resolve(fileURLToPath(import.meta.url), '..');
-const filter = process.argv.slice(2);
+// --isolate <dir>（pipeline.mjs 給）：單支壞掉不讓整條停，把壞掉的來源寫進 <dir>/_failed.json，
+// 由 check-health.mjs --isolate 隔離（observation 沒寫到，等於沿用上一版）。
+const args = process.argv.slice(2);
+const iso = args.indexOf('--isolate');
+const isolateDir = iso > -1 ? args.splice(iso, 2)[1] : null;
+const filter = args;
 const files = (await readdir(DIR))
   .filter((f) => f.endsWith('.mjs') && !f.startsWith('_') && f !== 'run-all.mjs')
   .filter((f) => !filter.length || filter.some((k) => f.includes(k)))
@@ -45,4 +50,7 @@ if (staleRaw.length) {
   console.error('  CI 已經抓過更新的版本。先 git pull；要在本機重跑這幾支，用 node transform/scheduler.mjs --force <id> 重抓');
 }
 for (const [f, e] of failed) console.error(`  ✗ ${f}  ${e}`);
-if (failed.length) process.exit(1);
+if (isolateDir) {
+  await writeFile(path.join(isolateDir, '_failed.json'),
+    JSON.stringify(Object.fromEntries(failed.map(([f, e]) => [f.replace(/\.mjs$/, ''), `正規化失敗：${e}`]))), 'utf-8');
+} else if (failed.length) process.exit(1);

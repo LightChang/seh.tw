@@ -5,11 +5,17 @@
 //   node transform/pipeline.mjs              從 normalize 跑到 build
 //   node transform/pipeline.mjs --no-build   不跑 astro build
 //   node transform/pipeline.mjs --force      health check 有問題也繼續
+//   node transform/pipeline.mjs --isolate    單一來源異常只隔離那支，其他照常（每日排程用）
 //   node transform/pipeline.mjs --from cluster   從指定步驟開始（除錯用）
 //
 // 任何一步失敗就停，不要讓壞資料流到頁面上。
+// --isolate：normalize 前把 data/observation 整份留底，健康檢查抓到壞的來源就換回上一版，
+// 門檻與「大範圍才整條擋」的規則在 check-health.mjs。
 
 import { spawn } from 'node:child_process';
+import { cp, mkdtemp } from 'node:fs/promises';
+import { rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,9 +28,17 @@ const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);
 const from = argv[argv.indexOf('--from') + 1];
 
+let prevObs = null;
+if (has('--isolate')) {
+  prevObs = await mkdtemp(path.join(tmpdir(), 'seh-obs-prev-'));
+  await cp(path.join(DATA_ROOT, 'data', 'observation'), prevObs, { recursive: true });
+  process.on('exit', () => rmSync(prevObs, { recursive: true, force: true }));
+}
+const isolate = prevObs ? ['--isolate', prevObs] : [];
+
 const STEPS = [
-  { id: 'normalize', label: '正規化', cmd: ['node', 'transform/normalize/run-all.mjs'] },
-  { id: 'health', label: '健康檢查', cmd: ['node', 'transform/check-health.mjs', ...(has('--force') ? ['--warn'] : [])] },
+  { id: 'normalize', label: '正規化', cmd: ['node', 'transform/normalize/run-all.mjs', ...isolate] },
+  { id: 'health', label: '健康檢查', cmd: ['node', 'transform/check-health.mjs', ...(has('--force') ? ['--warn'] : isolate)] },
   { id: 'cluster', label: '分群', cmd: ['node', 'transform/cluster.mjs'] },
   { id: 'eval', label: '召回率量測', cmd: ['node', 'transform/eval-cluster.mjs'], softFail: true },
   { id: 'relations', label: '建立關聯', cmd: ['node', 'transform/resolve-relations.mjs'] },
