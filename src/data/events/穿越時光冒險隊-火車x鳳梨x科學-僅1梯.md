@@ -21,11 +21,15 @@ sessions:
     venueSlug: "國立科學工藝博物館其他-高雄大樹鄉九曲國小及鳳梨觀光工場"
 sources: 
   - id: "nstm-activities"
-    recordId: "f80074db1c793249"
+    recordId: "62d58d1e86d3796a"
     sourceName: "國立科學工藝博物館 推廣教育活動訊息"
     provides: 
       - "title"
       - "categoryRaw"
       - "isFree"
       - "sessions"
+  - id: "nstm-activities"
+    recordId: "f80074db1c793249"
+    sourceName: "國立科學工藝博物館 推廣教育活動訊息"
+    provides: []
 ---

@@ -34,7 +34,7 @@ sessions:
   - startAt: "2026-10-24T14:00:00+08:00"
     granularity: "datetime"
     endAt: "2026-10-24T16:00:00+08:00"
-    venueNameRaw: "古生物館3樓簡報室 正取剩 34 名"
+    venueNameRaw: "古生物館3樓簡報室 正取剩 33 名"
     city: "臺北市"
     addressPrecision: "city"
     venueId: "ent_moc-emap-poi_ee7043b09c01c424"

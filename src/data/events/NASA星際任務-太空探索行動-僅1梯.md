@@ -23,6 +23,10 @@ sources:
   - id: "nstm-activities"
     recordId: "1318f22f16b184f7"
     sourceName: "國立科學工藝博物館 推廣教育活動訊息"
+    provides: []
+  - id: "nstm-activities"
+    recordId: "22093dba0bf0c458"
+    sourceName: "國立科學工藝博物館 推廣教育活動訊息"
     provides: 
       - "title"
       - "categoryRaw"
