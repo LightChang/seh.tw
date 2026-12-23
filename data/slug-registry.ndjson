@@ -274,6 +274,7 @@
 {"clusterId":"ent_boch-heritage_19980829000004","kind":"heritage","slug":"淡水禮拜堂","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_19980829000005","kind":"heritage","slug":"滬尾偕醫館","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_19980829000006","kind":"heritage","slug":"滬尾湖南勇古墓","assignedAt":"2026-09-13"}
+{"clusterId":"ent_boch-heritage_19980901000001","kind":"heritage","slug":"婦聯總會","assignedAt":"2026-12-24"}
 {"clusterId":"ent_boch-heritage_19980901000002","kind":"heritage","slug":"士林公有市場","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_19980901000003","kind":"heritage","slug":"草山御賓館","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_19980901000004","kind":"heritage","slug":"前日軍衛戍醫院北投分院","assignedAt":"2026-09-13"}
@@ -1369,6 +1370,7 @@
 {"clusterId":"ent_boch-heritage_20140530000004","kind":"heritage","slug":"大村五通宮","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20140530000005","kind":"heritage","slug":"大村賴氏旗杆群","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20140530000006","kind":"heritage","slug":"瑞源水車碾米廠及附屬設施","assignedAt":"2026-09-13"}
+{"clusterId":"ent_boch-heritage_20140613000001","kind":"heritage","slug":"張羣故居","assignedAt":"2026-12-24"}
 {"clusterId":"ent_boch-heritage_20140626000001","kind":"heritage","slug":"新化神社遺構","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20140704000001","kind":"heritage","slug":"中壢聖蹟亭及東伯公","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20140711000001","kind":"heritage","slug":"臺中車站周圍防空壕及碉堡群","assignedAt":"2026-09-13"}
@@ -1742,6 +1744,7 @@
 {"clusterId":"ent_boch-heritage_20191127000003","kind":"heritage","slug":"內埔鄉曾公英銑暨邱孺人古墓","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20191127000005","kind":"heritage","slug":"臺中火車站附屬設施建築群27號倉庫","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20191128000001","kind":"heritage","slug":"鹿港天后宮","assignedAt":"2026-09-13"}
+{"clusterId":"ent_boch-heritage_20191221000001","kind":"heritage","slug":"七海寓所蔣經國故居","assignedAt":"2026-12-24"}
 {"clusterId":"ent_boch-heritage_20191225000003","kind":"heritage","slug":"原巴旅館澡堂","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20191230000001","kind":"heritage","slug":"宮原武熊宅邸","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage_20200119000001","kind":"heritage","slug":"新店胡璉將軍故居","assignedAt":"2026-09-13"}
@@ -2023,6 +2026,8 @@
 {"clusterId":"ent_boch-heritage_20260910000001","kind":"heritage","slug":"旗山雞油樹下宣化堂新春開筆","assignedAt":"2026-10-13"}
 {"clusterId":"ent_boch-heritage_20261028000001","kind":"heritage","slug":"阿美族樹皮布工藝","assignedAt":"2026-11-05"}
 {"clusterId":"ent_boch-heritage_20261123000001","kind":"heritage","slug":"桃園楊氏家廟","assignedAt":"2026-11-28"}
+{"clusterId":"ent_boch-heritage_20261217000001","kind":"heritage","slug":"周峯永校長故居","assignedAt":"2026-12-24"}
+{"clusterId":"ent_boch-heritage_20261218000002","kind":"heritage","slug":"Tarna’uwan知本納骨塔","assignedAt":"2026-12-24"}
 {"clusterId":"ent_boch-heritage-arts-crafts_20061225000001","kind":"heritage","slug":"客家八音","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage-arts-crafts_20070605000003","kind":"heritage","slug":"南管音樂","assignedAt":"2026-09-13"}
 {"clusterId":"ent_boch-heritage-arts-crafts_20070911000003","kind":"heritage","slug":"白鶴陣","assignedAt":"2026-09-13"}
@@ -2538,6 +2543,7 @@
 {"clusterId":"evt_chiayi-county-event-board_258210","kind":"event","slug":"11-18三人力發展所舉辦覺察力-從身到心的幸福感科學課程-邀請台灣身心中軸覺察與提升學會連韻文理事長講授-歡迎公教人員及民眾線上報名參加","assignedAt":"2026-11-01"}
 {"clusterId":"evt_chiayi-county-event-board_258442","kind":"event","slug":"12-3四人力發展所舉辦我們都太慢反應的事-滑世代的情感教育課程-邀請親職講師與作家趙逸帆老師蒞臨分享-歡迎公教人員及民眾線上報名參加","assignedAt":"2026-11-15"}
 {"clusterId":"evt_chiayi-county-event-board_258830","kind":"event","slug":"12-23三人力發展所舉辦聖誕樹手作-種下一棵快樂樹課程-邀請好日作工作坊負責人陳熙璇老師教授-歡迎服務於嘉義縣之現職公教人員線上報名參加","assignedAt":"2026-11-28"}
+{"clusterId":"evt_chiayi-county-event-board_259343","kind":"event","slug":"人力發展所辦理116-1-13三打造AI專屬知識庫Gemini-Notebook實戰及2-23二工作流程變成AI-SOP-Skill設計與智慧工作助理課程-邀請","assignedAt":"2026-12-24"}
 {"clusterId":"evt_cip-indigenous-festivals_112-1","kind":"event","slug":"卑南族年祭","assignedAt":"2026-09-13"}
 {"clusterId":"evt_cip-indigenous-festivals_112-10","kind":"event","slug":"魯凱族黑米祭","assignedAt":"2026-09-13"}
 {"clusterId":"evt_cip-indigenous-festivals_112-11","kind":"event","slug":"魯凱族勇士祭","assignedAt":"2026-09-13"}
@@ -5693,6 +5699,7 @@
 {"clusterId":"evt_moca-taipei-events_db8995ba7297158d","kind":"event","slug":"藝術家面對面你怎麼逛美術館","assignedAt":"2026-09-27"}
 {"clusterId":"evt_moca-taipei-events_dca1805f1daaf4b7","kind":"event","slug":"專家導覽劉依盈","assignedAt":"2026-09-27"}
 {"clusterId":"evt_moca-taipei-events_e1a7935540df8900","kind":"event","slug":"當代館x上誼企鵝演奏會-一起收藏相遇的美好","assignedAt":"2026-09-15"}
+{"clusterId":"evt_moca-taipei-events_f5ff5905beb1b909","kind":"event","slug":"特別演出當代館-晚點見-一場音樂與舞蹈的暫別巡禮","assignedAt":"2026-12-24"}
 {"clusterId":"evt_moca-taipei-events_fa54971f91c5cc9e","kind":"event","slug":"ARTKIDULT-——-創作者與孩子們的遊樂場","assignedAt":"2026-10-15"}
 {"clusterId":"evt_nantou-arts-events_0199bbb0871b2dc3","kind":"event","slug":"八九零年代的青春點播-一點草木・林沅鴻-×-李濬廷","assignedAt":"2026-11-03"}
 {"clusterId":"evt_nantou-arts-events_0346ae2d0565773f","kind":"event","slug":"燭心合唱團燭心合唱團43週年音樂會","assignedAt":"2026-11-03"}
@@ -6350,6 +6357,7 @@
 {"clusterId":"evt_nstm-activities_3203c4741c77cd11","kind":"event","slug":"臺灣工業史蹟廳實境解謎遊戲-6梯次-2","assignedAt":"2026-09-27"}
 {"clusterId":"evt_nstm-activities_326e5fa11955bebb","kind":"event","slug":"吉卜力動畫雙主題料理營-飛行冒險與烘焙魔法-僅1梯","assignedAt":"2026-09-13"}
 {"clusterId":"evt_nstm-activities_327cc8a601fa5425","kind":"event","slug":"Apitor創意積木-僅1梯","assignedAt":"2026-09-13"}
+{"clusterId":"evt_nstm-activities_33cee4fa9d21823d","kind":"event","slug":"指尖造物所-捏出我的小宇宙-第二梯","assignedAt":"2026-12-24"}
 {"clusterId":"evt_nstm-activities_34980100d41eda54","kind":"event","slug":"屏東潮東國小-台南仙草實小","assignedAt":"2026-10-22"}
 {"clusterId":"evt_nstm-activities_35385c2c4115651e","kind":"event","slug":"創意糕餅工藝坊-糕餅藝術家-僅1梯-3","assignedAt":"2026-12-23"}
 {"clusterId":"evt_nstm-activities_35411944b7ca5b2d","kind":"event","slug":"瑜珈研習班-僅1梯人數不足取消","assignedAt":"2026-09-16"}
@@ -6657,6 +6665,7 @@
 {"clusterId":"evt_nstm-activities_eb8a3d5cc5e51ce1","kind":"event","slug":"農業廳展廳活動-上午場-2","assignedAt":"2026-09-13"}
 {"clusterId":"evt_nstm-activities_ed9c653d10691874","kind":"event","slug":"森林觀察家-賞鳥體驗x甲蟲標本課-僅1梯-2","assignedAt":"2026-09-13"}
 {"clusterId":"evt_nstm-activities_ee3efc5792c12d6e","kind":"event","slug":"我們的第一個家-生命教育繪本分享-與親子手繪勵馨基金會高雄場-僅1梯","assignedAt":"2026-09-27"}
+{"clusterId":"evt_nstm-activities_ee4a26a725213d50","kind":"event","slug":"時尚造物所-創意擴香石小物-第二梯","assignedAt":"2026-12-24"}
 {"clusterId":"evt_nstm-activities_f53fcea7941d6e23","kind":"event","slug":"週日閱讀科學大師系列講座-16之4從無人機看工程師如何解決問題-建模-模擬-實驗與最佳化的工程之旅","assignedAt":"2026-09-13"}
 {"clusterId":"evt_nstm-activities_f59f9a1e02931cd1","kind":"event","slug":"週日閱讀科學大師系列講座-16之2追光之旅","assignedAt":"2026-09-13"}
 {"clusterId":"evt_nstm-activities_f5c468df21e20fbb","kind":"event","slug":"智農奇技體驗課程-僅1梯-10","assignedAt":"2026-10-05"}
@@ -8374,6 +8383,8 @@
 {"clusterId":"evt_tainan-culture-events_25614","kind":"event","slug":"藝文聚場-大提琴演奏","assignedAt":"2026-12-22"}
 {"clusterId":"evt_tainan-culture-events_25615","kind":"event","slug":"藝文聚場-偶戲說故事一","assignedAt":"2026-12-22"}
 {"clusterId":"evt_tainan-culture-events_25616","kind":"event","slug":"藝文聚場-偶戲說故事二","assignedAt":"2026-12-22"}
+{"clusterId":"evt_tainan-culture-events_25621","kind":"event","slug":"馳馬翫墨-中國書法學會台南市會員暨名家作品展","assignedAt":"2026-12-24"}
+{"clusterId":"evt_tainan-culture-events_25622","kind":"event","slug":"紅瓦鄉韻・藝羊迎春臺南市紅瓦厝藝術協會會員聯展","assignedAt":"2026-12-24"}
 {"clusterId":"evt_taipei-culture-events_00003dea84cb2e64","kind":"event","slug":"七海講堂改變雲門命運的四齣舞作","assignedAt":"2026-11-15"}
 {"clusterId":"evt_taipei-culture-events_0087ada576d2beff","kind":"event","slug":"中華民國筆會名家講座詩為人而作——我的寫作與翻譯","assignedAt":"2026-10-22"}
 {"clusterId":"evt_taipei-culture-events_00e58be2db484a2c","kind":"event","slug":"物.我-林宇軒個展-The-Self-in-Things-Lin-Yu-Shuan-Solo-Exhibition","assignedAt":"2026-10-12"}
@@ -8580,6 +8591,7 @@
 {"clusterId":"evt_taipei-culture-events_600cea23d227b329","kind":"event","slug":"11-29日-12-5六-12-19六上午福神在你家講座","assignedAt":"2026-10-29"}
 {"clusterId":"evt_taipei-culture-events_6160e7c95a572c85","kind":"event","slug":"晉見山明-塵三個展","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_622870bd2bda7c4a","kind":"event","slug":"一河兩岸‧月之門系列簡俊吉個展","assignedAt":"2026-09-27"}
+{"clusterId":"evt_taipei-culture-events_62387464463c55b7","kind":"event","slug":"與2027年的大運同步共舞","assignedAt":"2026-12-24"}
 {"clusterId":"evt_taipei-culture-events_624a5348e95edcb9","kind":"event","slug":"台灣旅行學-—-風土人文之旅","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_6397f8bb7dd854eb","kind":"event","slug":"日午音樂會193魯特琴與歌曲-紀念道蘭逝世400週年","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_63e99bd9a8a7f6e9","kind":"event","slug":"丹青磅礡見禪意-2026陳明貴書畫展","assignedAt":"2026-11-04"}
@@ -8669,6 +8681,7 @@
 {"clusterId":"evt_taipei-culture-events_93b5fb75060fe291","kind":"event","slug":"TCO市國之星系列品・小品-蕭奕飛2027二胡獨奏會","assignedAt":"2026-10-21"}
 {"clusterId":"evt_taipei-culture-events_93c2f8c7220bc048","kind":"event","slug":"圓來一直ㄧˊㄓˇ都在-國定圓山考古遺址的百年發現與守護","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_946c109fa851db12","kind":"event","slug":"身聲劇場×不廢跨村實驗室-海浪高高-我怕怕","assignedAt":"2026-11-01"}
+{"clusterId":"evt_taipei-culture-events_950673ac89d0fdba","kind":"event","slug":"倉庫講堂-市場記得的事-菜市仔裡的家鄉味","assignedAt":"2026-12-24"}
 {"clusterId":"evt_taipei-culture-events_957cf8ecc0607d25","kind":"event","slug":"2026新樂園第7屆媒體影像展-訊號世界-REC-SignalWorld-REC","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_958fc0bcab7f0e46","kind":"event","slug":"去海岸山脈走路吧新書分享會●記錄臺灣島嶼的身世","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_95d0845d715df6b2","kind":"event","slug":"11月我們的文學夢-陳栢青","assignedAt":"2026-10-15"}
@@ -8718,12 +8731,14 @@
 {"clusterId":"evt_taipei-culture-events_aecef5e4123dc49b","kind":"event","slug":"飛吧-猛禽一起認識台灣猛禽-里仁誠食市集生態策展","assignedAt":"2026-10-24"}
 {"clusterId":"evt_taipei-culture-events_af5cabdcd7030de5","kind":"event","slug":"哲學講座-課程生活哲學-系列課程介紹-2","assignedAt":"2026-11-09"}
 {"clusterId":"evt_taipei-culture-events_af6798d36cc60c6a","kind":"event","slug":"Instructions-for-Crying","assignedAt":"2026-09-13"}
+{"clusterId":"evt_taipei-culture-events_afa0485d62f62e0b","kind":"event","slug":"2026集保藝術賞–—-臺灣","assignedAt":"2026-12-24"}
 {"clusterId":"evt_taipei-culture-events_b0782f105b5afc2e","kind":"event","slug":"哲學講座-工作坊一切奧秘皆在自然裡-—-宇宙七大法則","assignedAt":"2026-11-07"}
 {"clusterId":"evt_taipei-culture-events_b07ff24b4c5b6ae0","kind":"event","slug":"燒痕-塔拉·霍農-Burn-Scar-Tara-Hornnung","assignedAt":"2026-10-08"}
 {"clusterId":"evt_taipei-culture-events_b0a1ca57ebe7c6ec","kind":"event","slug":"她與她Between-Two","assignedAt":"2026-10-10"}
 {"clusterId":"evt_taipei-culture-events_b152cf8a28931f34","kind":"event","slug":"藝文講座港台群星頌-華語歌曲流金歲月","assignedAt":"2026-12-22"}
 {"clusterId":"evt_taipei-culture-events_b16500a9843efe99","kind":"event","slug":"TCO溫馨飛魔力史詩與交響-TCO學院國樂團音樂會","assignedAt":"2026-10-21"}
 {"clusterId":"evt_taipei-culture-events_b2a9d0561a46e977","kind":"event","slug":"食農雙語學習營-2","assignedAt":"2026-10-14"}
+{"clusterId":"evt_taipei-culture-events_b4204173ee35ae92","kind":"event","slug":"1月我們的文學夢-臥斧-2","assignedAt":"2026-12-24"}
 {"clusterId":"evt_taipei-culture-events_b4a8c4f0bd0e02ad","kind":"event","slug":"國史館專題演講1970年的史豔文電視布袋戲的微觀權力解析","assignedAt":"2026-11-28"}
 {"clusterId":"evt_taipei-culture-events_b621c9655379bbdf","kind":"event","slug":"哲學講座-工作坊奧德賽為什麼我們一直想避免錯誤","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_b6a8cbc2b776ffc9","kind":"event","slug":"文化任意門-穿越永恆之城-慢步羅馬世界遺產","assignedAt":"2026-12-22"}
@@ -8741,6 +8756,7 @@
 {"clusterId":"evt_taipei-culture-events_bbb4cfafb096a0d0","kind":"event","slug":"大秦雄風-2026兵馬俑與秦始皇帝陵特展","assignedAt":"2026-10-10"}
 {"clusterId":"evt_taipei-culture-events_bbbcba9dc1a63c8d","kind":"event","slug":"在紀實與夢境-法國與台灣之間-伏光行-犬狼時分的製書對話","assignedAt":"2026-11-28"}
 {"clusterId":"evt_taipei-culture-events_bc792988325c2f2a","kind":"event","slug":"小孤獨-行-簡翊洪-2","assignedAt":"2026-09-13"}
+{"clusterId":"evt_taipei-culture-events_bca087c3277fcb2c","kind":"event","slug":"台積電文學沙龍—星期五的月光曲-5","assignedAt":"2026-12-24"}
 {"clusterId":"evt_taipei-culture-events_bd1ad4bc07f751ac","kind":"event","slug":"鳴石樂集樂壇新秀-嶋之聲三重奏時光下的福爾摩沙","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_bd1b63cad1d6bca0","kind":"event","slug":"TCO傳藝舞繽紛系列跨域新聲-加拿大龍吟滄海樂團臺灣首演","assignedAt":"2026-10-21"}
 {"clusterId":"evt_taipei-culture-events_bd4d342ae7246256","kind":"event","slug":"南天門","assignedAt":"2026-09-13"}
@@ -11412,6 +11428,7 @@
 {"clusterId":"evt_ysnp-activities_b034366f4598f9da","kind":"event","slug":"南安步行旅—走走停停看南安-歡迎您來走走停停","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ysnp-activities_b6a6463fa10080b8","kind":"event","slug":"2026國家公園裡的生態觀察與自然藝術課-自然美學體驗課","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ysnp-activities_bf9e8872936828f3","kind":"event","slug":"玉山國家公園管理處馬舒霍爾生態講座","assignedAt":"2026-09-13"}
+{"clusterId":"evt_ysnp-activities_d99c45773648bd53","kind":"event","slug":"走進有熊森林-探訪布農古道—2027玉山Youth-Camp拉庫拉庫蕨之旅開始報名","assignedAt":"2026-12-24"}
 {"clusterId":"evt_ysnp-activities_ddbd9ddd5b54f613","kind":"event","slug":"玉山東遊記-南安步行旅活動","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ysnp-activities_eb8190b516f164af","kind":"event","slug":"馬舒霍爾生態講座場次調整通知","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ysnp-activities_eed1c826ca27c4b8","kind":"event","slug":"歡迎參加-115年玉山東遊記〜秋賞Ma-aivul原遊繪活動","assignedAt":"2026-09-13"}

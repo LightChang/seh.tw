@@ -33,9 +33,14 @@ sources:
       - "city"
       - "district"
       - "sourceUrl"
-      - "level"
       - "heritageTypes"
-      - "history"
       - "registeredAt"
       - "govInstitution"
+  - id: "boch-heritage"
+    recordId: "20261215000001"
+    sourceName: "國家文化資產網"
+    url: "http://nchdb.boch.gov.tw/assets/advanceSearch/traditionalCraft/20261215000001"
+    provides: 
+      - "level"
+      - "history"
 ---

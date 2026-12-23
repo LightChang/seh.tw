@@ -1,0 +1,30 @@
+---
+clusterId: "evt_ysnp-activities_d99c45773648bd53"
+slug: "走進有熊森林-探訪布農古道—2027玉山Youth-Camp拉庫拉庫蕨之旅開始報名"
+title: "走進有熊森林、探訪布農古道—2027玉山Youth Camp「拉庫拉庫蕨之旅」開始報名"
+categoryRaw: "活動列車"
+status: "scheduled"
+description: "內政部國家公園署玉山國家公園管理處（以下簡稱玉管處）2027年玉山國家公園Youth Camp「拉庫拉庫蕨之旅」，賡續攜手南安在地部落及達娜分享文化有限公司共同籌辦。本營隊透過3.5天的夜宿型戶外課程..."
+sessions: 
+  - startAt: "2027-01-29"
+    granularity: "date"
+    endAt: "2027-02-01"
+    venueNameRaw: "玉山國家公園管理處"
+    city: "南投縣"
+    district: "水里鄉"
+    address: "南投縣水里鄉中山路一段515號"
+    addressPrecision: "street"
+    venueId: "ven_derived_玉山國家公園管理處"
+    venueSlug: "玉山國家公園管理處"
+sources: 
+  - id: "ysnp-activities"
+    recordId: "96073ee5-82a6-4826-9481-5d7185921c6e"
+    sourceName: "玉山國家公園管理處 活動列車"
+    url: "https://www.ysnp.gov.tw/ActivityInfo/C002000?ID=96073ee5-82a6-4826-9481-5d7185921c6e&PageIndex=1&PageType=1"
+    provides: 
+      - "title"
+      - "description"
+      - "categoryRaw"
+      - "sessions"
+      - "sourceUrl"
+---

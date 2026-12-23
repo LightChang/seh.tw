@@ -186,3 +186,39 @@
 {"at":"2026-12-23T04:10:02+08:00","id":"weiwuying-programs","outcome":"changed","via":"fetch","count":132,"ms":770}
 {"at":"2026-12-23T04:10:02+08:00","id":"ntm-activities","outcome":"changed","via":"fetch","count":26,"ms":12515}
 {"at":"2026-12-23T04:10:02+08:00","id":"nantou-arts-events","outcome":"unchanged","via":"fetch","count":132,"ms":50812}
+{"at":"2026-12-24T02:00:55+08:00","id":"chiayi-county-event-board","outcome":"changed","via":"taiwan-intake","count":1,"bytes":2568}
+{"at":"2026-12-24T02:01:11+08:00","id":"moc-community","outcome":"changed","via":"taiwan-intake","count":8010,"bytes":24185859}
+{"at":"2026-12-24T02:00:58+08:00","id":"nstm-activities","outcome":"changed","via":"taiwan-intake","count":146,"bytes":48104}
+{"at":"2026-12-24T02:00:58+08:00","id":"tainan-culture-events","outcome":"changed","via":"taiwan-intake","count":51,"bytes":70544}
+{"at":"2026-12-24T04:10:02+08:00","id":"hsinchu-county-culture-events","outcome":"changed","via":"fetch","count":8,"ms":824}
+{"at":"2026-12-24T04:10:02+08:00","id":"arte-events","outcome":"unchanged","via":"fetch","count":19,"ms":2133}
+{"at":"2026-12-24T04:10:02+08:00","id":"moca-taipei-events","outcome":"changed","via":"fetch","count":7,"ms":1669}
+{"at":"2026-12-24T04:10:02+08:00","id":"kmfa-events","outcome":"unchanged","via":"fetch","count":37,"ms":4321}
+{"at":"2026-12-24T04:10:02+08:00","id":"national-public-libraries","outcome":"changed","via":"fetch","count":22,"ms":1352}
+{"at":"2026-12-24T04:10:02+08:00","id":"moc-emap-poi","outcome":"changed","via":"fetch","count":14373,"ms":7567}
+{"at":"2026-12-24T04:10:02+08:00","id":"ncfta-activities","outcome":"changed","via":"fetch","count":23,"ms":2840}
+{"at":"2026-12-24T04:10:02+08:00","id":"ncl-events","outcome":"unchanged","via":"fetch","count":4,"ms":449}
+{"at":"2026-12-24T04:10:02+08:00","id":"nmns-exhibitions","outcome":"unchanged","via":"fetch","count":8,"ms":1023}
+{"at":"2026-12-24T04:10:02+08:00","id":"npm-events","outcome":"failed","error":"HTTP 403","ms":1679}
+{"at":"2026-12-24T04:10:02+08:00","id":"ntch-programs","outcome":"unchanged","via":"fetch","count":22,"ms":310}
+{"at":"2026-12-24T04:10:02+08:00","id":"moc-events","outcome":"shrank","prev":1081,"count":428,"error":"筆數異常縮水 1081 → 428，未覆蓋 raw","ms":1807}
+{"at":"2026-12-24T04:10:02+08:00","id":"boch-heritage-arts-crafts","outcome":"unchanged","via":"fetch","count":358,"ms":23151}
+{"at":"2026-12-24T04:10:02+08:00","id":"nantou-arts-events","outcome":"unchanged","via":"fetch","count":132,"ms":22078}
+{"at":"2026-12-24T04:10:02+08:00","id":"ntmofa-events","outcome":"unchanged","via":"fetch","count":38,"ms":13712}
+{"at":"2026-12-24T04:10:02+08:00","id":"ntt-programs","outcome":"changed","via":"fetch","count":53,"ms":357}
+{"at":"2026-12-24T04:10:02+08:00","id":"ntpc-culture-events","outcome":"unchanged","via":"fetch","count":51,"ms":705}
+{"at":"2026-12-24T04:10:02+08:00","id":"ntm-activities","outcome":"changed","via":"fetch","count":26,"ms":17774}
+{"at":"2026-12-24T04:10:02+08:00","id":"taipei-gov-hot-events","outcome":"changed","via":"fetch","count":50,"ms":247}
+{"at":"2026-12-24T04:10:02+08:00","id":"taoyuan-tourism-events","outcome":"changed","via":"fetch","count":84,"ms":864}
+{"at":"2026-12-24T04:10:02+08:00","id":"taipei-culture-events","outcome":"changed","via":"fetch","count":261,"ms":4561}
+{"at":"2026-12-24T04:10:02+08:00","id":"tfam-exhibitions","outcome":"unchanged","via":"fetch","count":584,"ms":2177}
+{"at":"2026-12-24T04:10:02+08:00","id":"tnam-events","outcome":"unchanged","via":"fetch","count":11,"ms":2645}
+{"at":"2026-12-24T04:10:02+08:00","id":"tpac-programs","outcome":"changed","via":"fetch","count":12,"ms":1081}
+{"at":"2026-12-24T04:10:02+08:00","id":"twtourism-events","outcome":"changed","via":"fetch","count":1346,"ms":1493}
+{"at":"2026-12-24T04:10:02+08:00","id":"weiwuying-programs","outcome":"changed","via":"fetch","count":130,"ms":631}
+{"at":"2026-12-24T04:10:02+08:00","id":"boch-heritage-folklore","outcome":"unchanged","via":"fetch","count":292,"ms":17018}
+{"at":"2026-12-24T04:10:02+08:00","id":"ysnp-activities","outcome":"changed","via":"fetch","count":31,"ms":3415}
+{"at":"2026-12-24T04:10:02+08:00","id":"taichung-culture-events","outcome":"failed","error":"fetch failed","ms":34027}
+{"at":"2026-12-24T04:10:02+08:00","id":"tcmb-culture","outcome":"unchanged","via":"fetch","count":11524,"ms":104182}
+{"at":"2026-12-24T04:10:02+08:00","id":"boch-heritage-preservers","outcome":"unchanged","via":"fetch","count":1061,"ms":168625}
+{"at":"2026-12-24T04:10:02+08:00","id":"boch-heritage","outcome":"changed","via":"fetch","count":6446,"ms":124111}

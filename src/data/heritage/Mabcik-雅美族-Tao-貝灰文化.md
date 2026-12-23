@@ -36,9 +36,14 @@ sources:
       - "city"
       - "district"
       - "sourceUrl"
-      - "level"
       - "heritageTypes"
-      - "history"
       - "registeredAt"
       - "govInstitution"
+  - id: "boch-heritage"
+    recordId: "20261120000001"
+    sourceName: "國家文化資產網"
+    url: "http://nchdb.boch.gov.tw/assets/advanceSearch/tkp/20261120000001"
+    provides: 
+      - "level"
+      - "history"
 ---

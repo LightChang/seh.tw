@@ -1,20 +1,27 @@
 {
-  "at": "2026-12-23T04:10:02+08:00",
-  "attempted": 23,
+  "at": "2026-12-24T04:10:02+08:00",
+  "attempted": 32,
   "changed": [
-    "kmfa-events",
+    "hsinchu-county-culture-events",
+    "moca-taipei-events",
+    "national-public-libraries",
     "moc-emap-poi",
+    "ncfta-activities",
     "ntt-programs",
+    "ntm-activities",
     "taipei-gov-hot-events",
     "taoyuan-tourism-events",
-    "tnam-events",
+    "taipei-culture-events",
+    "tpac-programs",
     "twtourism-events",
     "weiwuying-programs",
-    "ntm-activities"
+    "ysnp-activities",
+    "boch-heritage"
   ],
   "failed": [
     "npm-events",
-    "moc-events"
+    "moc-events",
+    "taichung-culture-events"
   ],
   "alerting": [
     "npm-events"
