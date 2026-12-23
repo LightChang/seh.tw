@@ -7,6 +7,8 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { crumbTrail } from '../../lib/jsonld/index.mjs';
 import { flatSessions, countBy, CATEGORY_MIN, builtCatCities, builtHubs } from '../../lib/build-data.mjs';
 import { upcomingSessions, leadText } from '../../lib/day-lists.mjs';
+import CityFirstList from '../../components/CityFirstList.astro';
+import { cityFirst } from '../../lib/city-first.mjs';
 
 export async function getStaticPaths() {
   const all = await flatSessions();
@@ -25,7 +27,10 @@ const rows = upcomingSessions(allRows, buildNow);
 const catCities = await builtCatCities();
 const PERFORM = new Set(['音樂', '戲劇', '舞蹈', '演唱會', '獨立音樂', '綜藝']);
 const year = new Date(buildNow + 8 * 3600e3).getUTCFullYear();
-const title = PERFORM.has(cat) ? `${cat}節目表｜${year} 台灣近期${cat}演出｜seh` : `${cat}活動｜${year} 台灣近期${cat}｜seh`;
+// 音樂這頁先選縣市（Bing「附近的音樂會」落在這裡，2026-12-23）。只改音樂：Bing 近 28 天有量的
+// 「附近的○○」只有音樂會，其他類型留原版型當對照。
+const near = cityFirst(cat, allRows, buildNow);
+const title = near ? near.title : PERFORM.has(cat) ? `${cat}節目表｜${year} 台灣近期${cat}演出｜seh` : `${cat}活動｜${year} 台灣近期${cat}｜seh`;
 const cities = [...rows.reduce((m, d) => (d.city ? m.set(d.city, (m.get(d.city) ?? 0) + 1) : m), new Map())]
   .sort((a, b) => b[1] - a[1]).slice(0, 8);
 // 麵包屑：畫面與 BreadcrumbList 同一份（src/lib/jsonld/pages.mjs）
@@ -34,21 +39,23 @@ const trail = crumbTrail([], cat);
 const hubs = await builtHubs();
 const yearPage = hubs.year.find((p) => !p.city && p.year === hubs.thisYear && p.group.cats.includes(cat));
 ---
-<Base title={title} description={`台灣近期的${cat}活動，共 ${rows.length} 場，可依縣市篩選。`} breadcrumbs={trail}>
+<Base title={title} description={near ? near.description : `台灣近期的${cat}活動，共 ${rows.length} 場，可依縣市篩選。`} breadcrumbs={trail}>
   <div class="shell">
     <Nav />
     <PageHero kicker="依類型探索" icon={catIcon(cat)} tone="sage">
       <Breadcrumb slot="top" trail={trail} />
-      <Fragment slot="title">{cat}</Fragment>
+      <Fragment slot="title">{near ? near.h1 : cat}</Fragment>
       
-      <p class="sub"><strong class="tabular">{rows.length}</strong> 場近期活動{yearPage && <>　<a href={`/year/${yearPage.year}/${yearPage.group.key}`}>{yearPage.year} {yearPage.group.label}時間表</a></>}</p>
+      {near ? <p class="sub">{near.lead}</p> : <p class="sub"><strong class="tabular">{rows.length}</strong> 場近期活動{yearPage && <>　<a href={`/year/${yearPage.year}/${yearPage.group.key}`}>{yearPage.year} {yearPage.group.label}時間表</a></>}</p>}
     </PageHero>
 
-    {cities.length > 0 && (
+    {near && <CityFirstList near={near} cat={cat} catCities={catCities} yearPage={yearPage} now={buildNow} />}
+
+    {!near && cities.length > 0 && (
       <p class="cityrow">{cities.map(([c, n]) => <a href={catCities.has(`${cat}|${c}`) ? `/category/${cat}/${c}` : `/city/${c}`}>{c}<b class="tabular">{n}</b></a>)}</p>
     )}
 
-    <ol class="ev-list">
+    {!near && <ol class="ev-list">
       {rows.slice(0, 40).map((d) => (
         <li><a href={`/event/${d.slug}`}>
           <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
@@ -56,7 +63,7 @@ const yearPage = hubs.year.find((p) => !p.city && p.year === hubs.thisYear && p.
             <span class="ev-m">{[d.venue, d.city].filter(Boolean).join('　')}</span></span>
         </a></li>
       ))}
-    </ol>
+    </ol>}
     {rows.length === 0 && <p class="empty-note">這個分類目前沒有活動。</p>}
   </div>
 </Base>

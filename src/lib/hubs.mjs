@@ -205,3 +205,47 @@ export function freeEvents(rows, now, keep = () => true) {
   const list = [...bySlug.values()].sort((a, b) => a.next - b.next || a.title.localeCompare(b.title));
   return { soon: list.filter((e) => e.next < t30), later: list.filter((e) => e.next >= t30) };
 }
+
+// ---------- 先選縣市的清單（/category/音樂）----------
+
+/**
+ * 還沒結束的活動，同一活動在同一縣市收成一列（巡演在每個縣市各一列）。
+ * list：接下來有場次的，依下一場時間；running：只剩「已經開始、還沒結束」的長檔期，快結束的在前。
+ * cities：[縣市, 列數]，多到少（含 running）。n＝還沒開始的場次數。取消的（keep 回 false）不列。
+ */
+export function upcomingByCity(rows, now, keep = () => true) {
+  const t0 = midnight(now);
+  const m = new Map();
+  for (const d of rows) {
+    const ts = tsOf(d), tsEnd = tsEndOf(d);
+    if ((tsEnd ?? ts) < t0 || !keep(d)) continue;
+    const k = `${d.slug}|${d.city}`;
+    const ahead = ts >= t0;
+    const e = m.get(k);
+    const n = (e?.n ?? 0) + (ahead ? 1 : 0);
+    // 代表列：有還沒開始的場次就取最早那場，否則取最早結束的檔期
+    const better = !e || (ahead ? (!e.ahead || ts < e.ts) : (!e.ahead && (tsEnd ?? ts) < (e.tsEnd ?? e.ts)));
+    m.set(k, { ...(better ? { ...d, ts, tsEnd, ahead } : e), n });
+  }
+  const all = [...m.values()];
+  const c = new Map();
+  for (const e of all) if (e.city) c.set(e.city, (c.get(e.city) ?? 0) + 1);
+  return {
+    list: all.filter((e) => e.ahead).sort((a, b) => a.ts - b.ts || a.title.localeCompare(b.title)),
+    running: all.filter((e) => !e.ahead).sort((a, b) => (a.tsEnd ?? a.ts) - (b.tsEnd ?? b.ts)),
+    cities: [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant')),
+  };
+}
+
+/**
+ * 一開始要印出來的列：全部的前 first 列一定顯示；其他縣市各補到 perCity 列，先藏起來（show=false），
+ * 選了縣市才顯示——場次少的縣市排在很後面，只印前 first 列的話選了會是空的。
+ */
+export function rowsForCityPicker(list, first, perCity) {
+  const seen = new Map();
+  return list.flatMap((e, i) => {
+    const k = seen.get(e.city) ?? 0;
+    seen.set(e.city, k + 1);
+    return i < first || (e.city && k < perCity) ? [{ ...e, show: i < first }] : [];
+  });
+}
