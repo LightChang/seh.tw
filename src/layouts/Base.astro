@@ -11,7 +11,7 @@ interface Props {
   canonical?: string;
   /** 本頁的 JSON-LD 節點（src/lib/jsonld 產生），可為單一物件或陣列 */
   jsonld?: object | object[] | null;
-  /** crumbTrail() 的結果；同一份交給 <Breadcrumb>，這裡輸出 BreadcrumbList */
+  /** crumbTrail() 的結果；同一份交給 <Breadcrumb>，這裡只輸出 BreadcrumbList；看得到的那條由頁面的 <Breadcrumb> 畫，別在這裡再畫一次 */
   breadcrumbs?: { name: string; href?: string }[];
 }
 const { title, description, noindex = false, canonical, jsonld, breadcrumbs } = Astro.props;
@@ -56,15 +56,6 @@ const url = canonical ?? `${site}${pathname}`;
     <slot name="head" />
   </head>
   <body>
-    {breadcrumbs && breadcrumbs.length > 0 && (
-      <nav aria-label="breadcrumb" class="breadcrumb-trail">
-        <ol>
-          {breadcrumbs.map((b, i) => (
-            <li>{i < breadcrumbs.length - 1 && b.href ? <a href={b.href}>{b.name}</a> : b.name}</li>
-          ))}
-        </ol>
-      </nav>
-    )}
     <slot />
     {GA_MEASUREMENT_ID && (
       <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID, gaHosts: GA_HOSTS }}>
