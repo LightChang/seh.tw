@@ -1,6 +1,6 @@
 // 分享圖：按下按鈕時才在瀏覽器用 canvas 畫一張 1080×1350（IG／LINE 直式）的活動卡，
 // 不用活動照片、不打任何 API，平常頁面不多載一個位元組。
-// 版面：品牌色底＋分類線條圖示（src/lib/icons.mjs）＋標題、時間、地點＋「不知道去哪裡，就打開 seh。」
+// 版面：品牌色底＋分類線條圖示（src/lib/icons.mjs）＋標題、時間、地點＋網域
 import { ICON, catIcon } from './icons.mjs';
 
 const W = 1080, H = 1350;
@@ -87,14 +87,13 @@ export async function makeShareCard({ title, when = '', place = '', cat = '', ur
   ctx.fillStyle = forest; ctx.font = `600 44px ${font}`;
   wrap(ctx, place, W - 220, 1).forEach((l) => ctx.fillText(l, 110, 840 + (tl.length - 1) * 100 + 90));
 
-  // 頁尾（H-170 以下）：分隔線、左邊 logo、右邊標語＋網域
+  // 頁尾（H-170 以下）：分隔線、左邊 logo、右邊網域
   ctx.fillStyle = coral; ctx.fillRect(110, H - 170, W - 220, 6);
   ctx.fillStyle = ink; ctx.font = `800 64px ${font}`; ctx.fillText('seh', 110, H - 70);
   const sw = ctx.measureText('seh').width;
   ctx.fillStyle = coral; ctx.fillText('.', 110 + sw, H - 70);
   ctx.textAlign = 'right';
-  ctx.fillStyle = ink; ctx.font = `700 38px ${font}`; ctx.fillText('不知道去哪裡，就打開 seh。', W - 110, H - 105);
-  ctx.fillStyle = forest; ctx.font = `600 34px ${font}`; ctx.fillText(new URL(url || 'https://seh.tw').host, W - 110, H - 58);
+  ctx.fillStyle = forest; ctx.font = `700 44px ${font}`; ctx.fillText(new URL(url || 'https://seh.tw').host, W - 110, H - 70);
   ctx.textAlign = 'left';
 
   return new Promise((resolve) => c.toBlob((b) => resolve(b), 'image/png'));

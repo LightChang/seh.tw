@@ -1,0 +1,48 @@
+---
+// 全站頁尾，由 Base.astro 放在每一頁最後。連結都是常青的入口頁；年度時間表只列已經建頁的（門檻見 build-data.mjs builtHubs）。
+// 樣式在 src/styles/site.css 的「全站共用：頁尾」——兩萬多頁共用一份，不要寫成這裡的 scoped style。
+import { readFile } from 'node:fs/promises';
+import { builtHubs } from '../lib/build-data.mjs';
+import CorrectionLink from './CorrectionLink.astro';
+
+const stats = JSON.parse(await readFile(`${process.cwd()}/public/home-stats.json`, 'utf-8'));
+const hubs = await builtHubs();
+const yearPages = hubs.year.filter((p) => !p.city && (p.year === hubs.thisYear || p.year === hubs.thisYear + 1));
+const ym = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7);
+---
+<footer class="site-ft">
+  <div class="shell ft-in">
+    <div class="ft-brand">
+      <p class="ft-logo">seh<span>.</span></p>
+      <p>seh 是生活探索誌：每天從 {stats.sources} 個政府與館所的公開資料裡，整理台灣各地正在發生的展覽、表演、市集與文化景點。</p>
+      <p><a href="/about">資料怎麼來的 →</a>　<CorrectionLink /></p>
+    </div>
+    <nav class="ft-col" aria-label="縣市">
+      <h2>台灣各地</h2>
+      <ul>
+        {stats.cities.slice(0, 8).map((c) => <li><a href={`/city/${c.name}`}>{c.name}</a></li>)}
+        <li><a href="/city">全部 {stats.cities.length} 縣市</a></li>
+      </ul>
+    </nav>
+    <nav class="ft-col" aria-label="類型">
+      <h2>類型</h2>
+      <ul>
+        {stats.cats.slice(0, 8).map((c) => <li><a href={`/category/${c.name}`}>{c.name}</a></li>)}
+        <li><a href="/venues">場館</a></li>
+        <li><a href="/heritage">文化資產</a></li>
+      </ul>
+    </nav>
+    <nav class="ft-col" aria-label="排行程">
+      <h2>排行程</h2>
+      <ul>
+        <li><a href="/explore">探索</a></li>
+        <li><a href="/today">今天</a></li>
+        <li><a href="/tonight">今晚</a></li>
+        <li><a href="/weekend">這週末</a></li>
+        <li><a href="/free">免費活動</a></li>
+        <li><a href={`/calendar/${ym}`}>月曆</a></li>
+        {yearPages.map((p) => <li><a href={`/year/${p.year}/${p.group.key}`}>{p.year} {p.group.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>

@@ -65,6 +65,9 @@ npm run links      # build 之後，站內連結不能有壞的
 （要停用某來源就刪那一行再跑一次）；場館照與作者授權逐張記在 `overrides/place-photos.json`。
 場館照、類型照不是活動現場，照片上一定要印「場館照」「示意：…」。同一頁同一張只用一次。測試在 `test/lib-photos.test.mjs`。
 
+**頁尾** → `src/components/SiteFooter.astro`，由 `Base.astro` 放在每一頁最後；樣式在 `src/styles/site.css`。
+改這支、`Nav.astro` 或 `site.css`／`brand.css`，全站兩萬多頁的 HTML 都會跟著變，動之前先查實驗占用（seo-ops `bin/impact.mjs --site seh.tw --check`）。
+
 **品牌名寫法** → logo（導覽列、頁尾、分享圖）用「seh.」，點是珊瑚橘；頁面標題（「｜seh」）、內文、
 JSON-LD 的網站名稱一律寫「seh」——句子裡寫「seh.」會和中文標點撞在一起（「打開 seh.。」）。
 「seh.tw」只在指網址時用。網站上不用 emoji，圖示一律用 `src/lib/icons.mjs` 的線條圖示。

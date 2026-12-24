@@ -1,6 +1,5 @@
 ---
-import CorrectionLink from '../components/CorrectionLink.astro';
-// 首頁：seh. 生活探索誌——「不知道去哪裡，就打開 seh。」
+// 首頁
 //
 // 給忙碌、突然有一段空閒、不想花時間搜尋比較的人：打開就有人替他挑好。
 // 比重約 70% 生活靈感推薦 + 20% 個人化探索 + 10% 資料搜尋：
@@ -17,7 +16,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import InspirePicker from '../components/InspirePicker.astro';
 import PhotoCredits from '../components/PhotoCredits.astro';
-import { inspirePool, liveEventList, builtHubs, flatSessions, photoDb } from '../lib/build-data.mjs';
+import { inspirePool, liveEventList, flatSessions, photoDb } from '../lib/build-data.mjs';
 import { todaySessions, mergeRuns, runningToday } from '../lib/day-lists.mjs';
 import { homeGraph } from '../lib/jsonld/index.mjs';
 import { editorPicks, endingSoon, daysLeftText } from '../lib/home-picks.mjs';
@@ -32,7 +31,6 @@ import { fmtNum, midnight, WD, mdShort } from '../lib/format.mjs';
 const buildNow = Date.now();
 const t0 = midnight(buildNow);
 const root = process.cwd();
-const stats = JSON.parse(await readFile(`${root}/public/home-stats.json`, 'utf-8'));
 let pickConfig = {};
 try { pickConfig = JSON.parse(await readFile(`${root}/overrides/editor-picks.json`, 'utf-8')); } catch { /* 沒有設定檔：不出編輯選讀 */ }
 
@@ -105,9 +103,6 @@ weekend.sort((a, b) => (b.photo.large ? 1 : 0) - (a.photo.large ? 1 : 0));
 
 const picks = editorPicks(live, pickConfig, buildNow);
 const ending = endingSoon(live, buildNow, { limit: 4 });
-const hubs = await builtHubs();
-// 頁尾年度時間表：今年＋明年（明年有頁才出現，建頁門檻見 build-data.mjs builtHubs）
-const yearPages = hubs.year.filter((p) => !p.city && (p.year === hubs.thisYear || p.year === hubs.thisYear + 1));
 const ym = new Date(buildNow + 8 * 3600e3).toISOString().slice(0, 7);
 const tw0 = new Date(t0 + 12 * 3600e3);
 const dayText = `${tw0.getUTCMonth() + 1} 月 ${tw0.getUTCDate()} 日・週${WD[tw0.getUTCDay()]}`;
@@ -287,44 +282,6 @@ const themes = [
       <PhotoCredits />
     </section>
   </div>
-
-  <footer class="site-ft">
-    <div class="shell ft-in">
-      <div class="ft-brand">
-        <p class="ft-logo">seh<span>.</span></p>
-        <p class="ft-slogan">不知道去哪裡，就打開 seh。</p>
-        <p>seh 是生活探索誌：每天從 {stats.sources} 個政府與館所的公開資料裡，整理台灣各地正在發生的展覽、表演、市集與文化景點。</p>
-        <p><a href="/about">資料怎麼來的 →</a>　<CorrectionLink /></p>
-      </div>
-      <nav class="ft-col" aria-label="縣市">
-        <h2>台灣各地</h2>
-        <ul>
-          {stats.cities.slice(0, 8).map((c) => <li><a href={`/city/${c.name}`}>{c.name}</a></li>)}
-          <li><a href="/city">全部 {stats.cities.length} 縣市</a></li>
-        </ul>
-      </nav>
-      <nav class="ft-col" aria-label="類型">
-        <h2>類型</h2>
-        <ul>
-          {stats.cats.slice(0, 8).map((c) => <li><a href={`/category/${c.name}`}>{c.name}</a></li>)}
-          <li><a href="/venues">場館</a></li>
-          <li><a href="/heritage">文化資產</a></li>
-        </ul>
-      </nav>
-      <nav class="ft-col" aria-label="排行程">
-        <h2>排行程</h2>
-        <ul>
-          <li><a href="/explore">探索</a></li>
-          <li><a href="/today">今天</a></li>
-          <li><a href="/tonight">今晚</a></li>
-          <li><a href="/weekend">這週末</a></li>
-          <li><a href="/free">免費活動</a></li>
-          <li><a href={`/calendar/${ym}`}>月曆</a></li>
-          {yearPages.map((p) => <li><a href={`/year/${p.year}/${p.group.key}`}>{p.year} {p.group.label}</a></li>)}
-        </ul>
-      </nav>
-    </div>
-  </footer>
 </Base>
 
 <script>
@@ -381,7 +338,7 @@ const themes = [
 
   /* ── 檔期：海報牆 ── */
   .season { margin-top: 3.75rem; padding-block: var(--space-7); background: var(--seh-forest); color: var(--seh-card); }
-  .sn-day { font-size: clamp(6rem, 21vw, 17rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.07em; color: var(--seh-coral); margin-left: -0.04em; max-width: none; }
+  .sn-day { font-size: clamp(6rem, 21vw, 17rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.07em; color: oklch(0.79 0.112 45.5); margin-left: -0.04em; max-width: none; }
   .sn-hd h2 { margin-top: var(--space-5); }
   .season .go-all { color: var(--seh-card); }
   /* 每張一樣高、寬度照原比例，左右滑；電腦上也滑，露出下一張 */
@@ -465,19 +422,6 @@ const themes = [
   .deep-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); max-width: none; }
   .deep-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 700; color: var(--seh-forest); }
 
-  /* ── 頁尾 ── */
-  .site-ft { margin-top: var(--space-8); background: var(--seh-forest); color: var(--seh-card); }
-  .ft-in { display: grid; gap: var(--space-5); padding-block: var(--space-7); }
-  .ft-logo { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
-  .ft-logo span { color: var(--seh-coral); }
-  .ft-slogan { margin-top: var(--space-3); font-size: var(--text-sm); font-weight: 800; }
-  .ft-brand p:not(.ft-logo):not(.ft-slogan) { margin-top: var(--space-3); font-size: var(--text-xs); line-height: 1.7; color: var(--seh-forest-weak); }
-  .ft-brand a { color: var(--seh-card); font-weight: 700; }
-  .ft-col h2 { font-size: var(--text-xs); font-weight: 800; }
-  .ft-col ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
-  .ft-col a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-xs); color: var(--seh-forest-weak); text-decoration: none; }
-  .ft-col a:hover { color: var(--seh-card); text-decoration: underline; }
-
   @media (min-width: 640px) {
     .themes { gap: var(--space-5) var(--space-4); } .theme-img { aspect-ratio: 4 / 3; } .theme-k { font-size: var(--text-sm); } .theme-d { display: block; }
     .sn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -536,8 +480,5 @@ const themes = [
     .themes li:nth-child(even) { margin-top: var(--space-7); }
     .deep h2 { margin-bottom: var(--space-3); }
     .deep-search input, .deep-search button { min-height: 80px; font-size: var(--text-xl); }
-    .ft-in { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
-    .ft-col ul { display: block; }
-    .ft-col a { min-height: 36px; }
   }
 </style>

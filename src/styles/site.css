@@ -282,6 +282,13 @@ code, kbd, samp { font-family: var(--font-mono); font-size: var(--text-sm); back
 .spot-dist { color: var(--seh-coral-deep); font-weight: 700; }
 .spot-empty { flex: 1 1 100%; padding-block: var(--space-5); border-top: 2px solid var(--seh-ink); color: var(--text-secondary); font-size: var(--text-sm); list-style: none; }
 
+/* 內頁頁首的圖示色塊（PageHero、活動頁、收藏頁的 class={`tone-…`}） */
+.tone-sage { background: var(--seh-sage); color: var(--seh-ink); }
+.tone-coral { background: var(--seh-coral); color: var(--seh-ink); }
+.tone-forest { background: var(--seh-forest); color: var(--seh-card); }
+.tone-sun { background: var(--seh-sun); color: var(--seh-ink); }
+.tone-plain { background: var(--bg-overlay); color: var(--seh-ink); }
+
 /* ── 全站共用：主要行動按鈕＝一張票（珊瑚底＋墨色字 6.3:1，左右撕票缺口，圖示右邊是虛線票根） ── */
 .btn-go {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.8em; min-height: 60px; padding: 0 1.7rem;
@@ -375,4 +382,21 @@ dialog.decide h2 { margin-top: var(--space-2); font-size: var(--text-lg); }
   nav.also a, .cityrow a, .catrow a, .ev-kick a.tag, .facts dd a, .vlist a, .near li > a, .rowlinks a {
     display: inline-flex; align-items: center; min-height: 44px;
   }
+}
+
+/* ── 全站共用：頁尾（src/components/SiteFooter.astro，每一頁最後都有） ── */
+.site-ft { margin-top: var(--space-8); background: var(--seh-forest); color: var(--seh-card); }
+.ft-in { display: grid; gap: var(--space-5); padding-block: var(--space-7); }
+.ft-logo { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.ft-logo span { color: var(--seh-coral); }
+.ft-brand p:not(.ft-logo) { margin-top: var(--space-3); font-size: var(--text-xs); line-height: 1.7; color: var(--seh-forest-weak); }
+.ft-brand a { color: var(--seh-card); font-weight: 700; }
+.ft-col h2 { font-size: var(--text-xs); font-weight: 800; line-height: 1.4; letter-spacing: 0; }
+.ft-col ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.ft-col a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-xs); color: var(--seh-forest-weak); text-decoration: none; }
+.ft-col a:hover { color: var(--seh-card); text-decoration: underline; }
+@media (min-width: 900px) {
+  .ft-in { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
+  .ft-col ul { display: block; }
+  .ft-col a { min-height: 36px; }
 }

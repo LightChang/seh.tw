@@ -99,3 +99,9 @@ test('brand.css 的 hex 只能出現在 @supports not (oklch) 的 fallback 裡',
   const before = src.slice(0, at).replace(/\/\*[\s\S]*?\*\//g, '');
   assert.deepEqual(before.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [], [], 'fallback 以外不准寫 hex');
 });
+
+test('內頁頁首用到的 tone-* 色塊，site.css 都要有定義', async () => {
+  // class 是用變數組出來的（tone-${tone}），刪 CSS 時全文搜尋找不到用處（2026-12-24 改版時整組被刪掉過）
+  const css = await readFile(new URL('../src/styles/site.css', import.meta.url), 'utf-8');
+  for (const t of ['sage', 'coral', 'forest', 'sun', 'plain']) assert.ok(css.includes(`.tone-${t} {`), t);
+});
