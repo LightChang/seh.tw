@@ -5,6 +5,7 @@
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { decodeEntities } from '../../src/lib/entities.mjs';
 import { fileURLToPath } from 'node:url';
 
 // SEH_ROOT 讓這一層可以在隔離的資料夾跑（test/pipeline.test.mjs 用）。
@@ -413,12 +414,10 @@ export function isSentinelTimeRange(from, to) {
 
 /** HTML 片段轉純文字。這段原本被複製了 5 份。 */
 export function stripHtml(input) {
-  return String(input ?? '')
+  return decodeEntities(String(input ?? '')
     .replace(/<\s*br\s*\/?>/gi, '\n')
     .replace(/<\/\s*(p|div|li|tr|h[1-6])\s*>/gi, '\n')
-    .replace(/<[^>]{0,400}>/g, '')
-    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&')
+    .replace(/<[^>]{0,400}>/g, ''))
     .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n')
     .trim();
 }

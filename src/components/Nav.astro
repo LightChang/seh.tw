@@ -65,54 +65,37 @@ const inMore = more.some((i) => i.k === current);
   });
 </script>
 <style>
-  /* 導覽固定在頂端：列表頁動輒幾十列，捲下去之後還要找得到「今晚／這週末」。 */
-  .nav {
-    position: sticky; top: 0; z-index: 40;
-    display: flex; align-items: center; gap: var(--space-6);
-    background: var(--bg-base);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); line-height: 1;
-           text-decoration: none; letter-spacing: -0.04em; flex: none; color: var(--seh-forest); }
+  /* 手機兩排：上排 logo／更多／搜尋，下排六個入口一次看得到、固定在頂端。電腦收成一排。
+     目前所在的頁：字下面一顆珊瑚圓點，就是 logo「seh.」的那一點。 */
+  .more { position: relative; }
+  .nav { display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: var(--space-4); position: sticky; top: -56px; z-index: 40; background: var(--bg-base); }
+  .brand { display: inline-flex; align-items: center; justify-self: start; height: 56px; font-weight: 800; font-size: var(--text-xl); line-height: 1; text-decoration: none; letter-spacing: -0.05em; color: var(--seh-forest); }
   .brand span { color: var(--seh-coral); }
-  .nav > ul { display: flex; gap: 0 var(--space-5); list-style: none; margin: 0; padding: 0; min-width: 0; }
-  .nav ul a, .more summary {
-    display: flex; align-items: center; min-height: 60px; cursor: pointer;
-    text-decoration: none; font-size: var(--text-sm); font-weight: 700; color: var(--text-secondary);
-    border-bottom: 4px solid transparent; margin-bottom: -1px; padding-top: 4px; white-space: nowrap;
-  }
-  .nav ul a:hover, .more summary:hover { color: var(--color-link); }
-  .nav > ul a.on, .more summary.on { color: var(--seh-forest); font-weight: 800; border-bottom-color: var(--seh-coral); }
-  .saved-n { margin-left: 0.3em; padding: 0 0.45em; border-radius: 999px; font-size: var(--text-xs); line-height: 1.4;
-             background: var(--seh-coral); color: var(--seh-ink); }
+  .nav > ul { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; gap: 0; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 2px solid var(--seh-ink); }
+  .nav > ul::-webkit-scrollbar { display: none; }
+  .nav ul a, .more summary { position: relative; display: flex; align-items: center; min-height: 48px; cursor: pointer; text-decoration: none; font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+  .nav ul a:hover, .more summary:hover { color: var(--seh-forest); }
+  .nav > ul a.on, .more summary.on { color: var(--seh-ink); font-weight: 800; }
+  .nav > ul a.on::after { content: ''; position: absolute; left: calc(50% - 4px); bottom: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--seh-coral); }
+  .saved-n { margin-left: 0.25em; color: var(--seh-coral-deep); font-weight: 800; }
 
-  .more { position: relative; margin-left: auto; }
-  .more summary { list-style: none; }
+  .more summary { list-style: none; min-height: 56px; }
   .more summary::-webkit-details-marker { display: none; }
-  .more summary::after { content: '▾'; margin-left: 0.3em; }
-  .more-list {
-    position: absolute; right: 0; top: calc(100% + 4px); z-index: 50; min-width: 11rem;
-    list-style: none; margin: 0; padding: var(--space-2); display: grid;
-    background: var(--seh-card); border-radius: var(--seh-radius-sm); box-shadow: var(--seh-shadow-hover);
-  }
-  .more-list a { min-height: 44px; padding: 0 var(--space-3); border: 0; margin: 0; border-radius: 6px; font-weight: 600; }
-  .more-list a:hover { background: var(--bg-surface); }
-  .more-list a.on { color: var(--seh-forest); font-weight: 800; }
-  .nav-search { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--text-secondary); flex: none; }
-  .nav-search:hover { background: var(--bg-surface); color: var(--seh-forest); }
-  .nav-search svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .more summary::after { content: ''; width: 8px; height: 8px; margin: -4px 2px 0 0.5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+  .more[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+  .more-list { position: absolute; right: 0; top: 100%; z-index: 50; min-width: 11rem; list-style: none; margin: 0; padding: var(--space-3) var(--space-5) var(--space-4); display: grid; background: var(--seh-forest); }
+  .nav .more-list a { min-height: 46px; color: var(--seh-card); }
+  .nav .more-list a:hover { color: var(--seh-card); text-decoration: underline; text-decoration-color: var(--seh-coral); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .nav .more-list a.on { font-weight: 800; }
+  .nav-search { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--seh-ink); }
+  .nav-search svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; }
 
-  /* 手機：主要項目一排橫向滑動，「更多」與搜尋固定在右邊 */
-  @media (max-width: 760px) {
-    .nav { gap: var(--space-3); }
-    .nav > ul { flex: 1; flex-wrap: nowrap; gap: var(--space-4); overflow-x: auto; scrollbar-width: none; }
-    .nav > ul::-webkit-scrollbar { display: none; }
-    /* 右側淡出：看得出這排還能往右滑（「附近」「收藏」在畫面外） */
-    .nav > ul:not([data-end]) { mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
-                                -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent); }
-    .nav li { flex: none; }
-    .nav ul a, .more summary { min-height: 52px; }
-    .more { margin-left: 0; }
-    .nav-search { display: none; }
+  @media (min-width: 760px) {
+    .nav { display: flex; gap: var(--space-6); top: 0; height: 68px; border-bottom: 2px solid var(--seh-ink); }
+    .nav > ul { gap: var(--space-5); overflow: visible; border: 0; justify-content: flex-start; }
+    .nav ul a, .more summary { min-height: 66px; font-size: var(--text-sm); }
+    .nav > ul a.on::after { bottom: 10px; }
+    .more { margin-left: auto; }
+    .nav-search { margin-left: calc(var(--space-4) * -1); }
   }
 </style>

@@ -43,8 +43,9 @@
   --seh-sun-weak:     oklch(0.934 0.056 92.9);
   --seh-sage:         oklch(0.816 0.032 137.8); /* 只當底色、裝飾 */
 
-  --seh-radius:       14px;
-  --seh-radius-sm:    8px;
+  /* 直角：這個站的主角是海報和票，本來就是方的。圓只留給 logo 那一點和票根的缺口（2026-12 改版） */
+  --seh-radius:       0px;
+  --seh-radius-sm:    0px;
   --seh-shadow:       0 1px 2px oklch(0.247 0.008 95.4 / 0.06), 0 6px 20px oklch(0.247 0.008 95.4 / 0.06);
   --seh-shadow-hover: 0 2px 4px oklch(0.247 0.008 95.4 / 0.08), 0 12px 32px oklch(0.247 0.008 95.4 / 0.10);
 }

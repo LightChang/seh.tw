@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import { hasClockTime } from './session-time.mjs';
 import { YEAR_GROUPS, YEAR_MIN, YEAR_FIRST, YEAR_KEEP, FREE_MIN, yearCount } from './hubs.mjs';
 import { resolveGroups, parentOf, aliasesOf } from './venue-names.mjs';
+import { packPhotos } from './photos.mjs';
 import { moodsOf, HERITAGE_MOODS, blurbOf } from './inspire.mjs';
 import { tsOf, tsEndOf } from './day-lists.mjs';
 import { midnight } from './format.mjs';
@@ -58,6 +59,14 @@ export async function verifiedState() {
     }
   } catch { /* 還沒 emit 過 */ }
   return VERIFIED;
+}
+
+// 活動與場館照片（src/lib/photos.mjs）。兩個檔都可能不存在（還沒跑 scripts/event-photos.mjs），那就沒有照片。
+let PHOTOS = null;
+const readJson = (f) => readFile(`${process.cwd()}/${f}`, 'utf-8').then(JSON.parse).catch(() => ({}));
+export async function photoDb() {
+  if (!PHOTOS) PHOTOS = packPhotos(await readJson('data/event-photos.json'), await readJson('overrides/place-photos.json'));
+  return PHOTOS;
 }
 
 const dataOf = (e) => e.data;

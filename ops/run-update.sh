@@ -97,6 +97,10 @@ fi
 STAGE="pipeline"
 "$NODE" transform/pipeline.mjs --no-build --isolate || { log "pipeline 失敗（含健康檢查），還原、不 push"; revert; exit 1; }
 
+# 活動圖片：新活動的圖下載縮小、結束的清掉（授權名單 overrides/event-photos.json）。失敗不擋更新，頁面會改用場館照片。
+STAGE="photos"
+"$NODE" scripts/event-photos.mjs || log "活動圖片更新失敗，沿用上一版"
+
 STAGE="test"
 "$NODE" --test "test/**/*.test.mjs" > /dev/null 2>&1 || { log "測試沒過，還原、不 push"; revert; exit 1; }
 

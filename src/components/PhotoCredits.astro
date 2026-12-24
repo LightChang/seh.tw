@@ -1,0 +1,19 @@
+---
+// 照片出處。政府資料開放授權條款要求標示提供機關，Wikimedia Commons 的照片要標作者與授權。
+// 卡片會由前端重畫、換照片，所以列的是「這個網站會用到的全部來源」，不是只列當下這幾張。
+import { readFile } from 'node:fs/promises';
+const j = (f: string) => readFile(`${process.cwd()}/${f}`, 'utf-8').then(JSON.parse).catch(() => ({}));
+const ev = await j('overrides/event-photos.json'), place = await j('overrides/place-photos.json');
+const orgs = Object.values(ev.sources ?? {}) as any[];
+const cc = (place.photos ?? []).filter((p: any) => p.license.startsWith('CC'));
+---
+<details class="credits">
+  <summary>照片出處</summary>
+  <p>活動圖來自各機關的開放資料，依<a href="https://data.gov.tw/license" rel="noopener">政府資料開放授權條款第 1 版</a>使用：{orgs.map((o, i) => <>{i > 0 && '、'}<a href={o.url} rel="noopener">{o.org}「{o.dataset}」</a></>)}。</p>
+  <p>標「場館」「示意」的照片拍的是該場所，不是活動現場。來源為<a href="https://data.gov.tw/dataset/7777" rel="noopener">交通部觀光署「景點 - 觀光資訊資料庫」</a>，以及 Wikimedia Commons：{cc.map((p: any, i: number) => <>{i > 0 && '、'}<a href={p.page} rel="noopener">{p.name}</a>（{p.author}，<a href={p.licenseUrl} rel="noopener">{p.license}</a>）</>)}。照片經縮圖。</p>
+</details>
+<style>
+  .credits { margin-top: var(--space-7); font-size: var(--text-xs); color: var(--text-secondary); }
+  .credits summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+  .credits p { margin-top: var(--space-2); max-width: 48em; line-height: 1.7; }
+</style>

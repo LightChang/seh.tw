@@ -48,6 +48,17 @@ test('名錄裡沒有的場館，從活動資料自己長出來', async () => {
   await cleanup(root);
 });
 
+test('來源說明裡的 HTML 實體，寫進 md 之前就解掉', async () => {
+  const root = await pipeline({
+    'ev': [obs(event('ev', '1', { title: '坂本龍一特展',
+      description: '<p>坂本龍一（1952&ndash;2023）&#12300;聽時&#12301;，R&amp;B 之夜</p>',
+      sessions: [venueSession('某館', { address: '臺北市中正區某路1號', addressPrecision: 'street' })] }))],
+  });
+  const md = await readMd(root, 'events', '坂本龍一特展');
+  assert.ok(md.includes('坂本龍一（1952–2023）「聽時」，R&B 之夜'), md);
+  await cleanup(root);
+});
+
 test('既無地址也無座標的場館名，留成未解析的懸空邊', async () => {
   // 懸空邊不能丟掉：頁面上照樣寫得出地點名稱，只是點不進去。
   // 用兩個場次，才會超過待辦的影響力門檻（見下一條測試）。

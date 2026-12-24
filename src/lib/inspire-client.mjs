@@ -1,9 +1,16 @@
 // 前端共用：推薦池、訪客位置、「幫我決定」對話框。首頁與 /explore 用。
+import { pickPhoto } from './photos.mjs';
 import { match, byDistance, pickOne, cardHtml, whenLabel, windowOf, nearbyTier } from './inspire.mjs';
 
 let poolPromise = null;
 /** /inspire.json（src/pages/inspire.json.js），一頁只抓一次 */
 export const loadPool = () => (poolPromise ??= fetch('/inspire.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
+
+let photoPromise = null;
+/** /photos.json：活動 → 照片（src/lib/photos.mjs） */
+export const loadPhotos = () => (photoPromise ??= fetch('/photos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+/** 頁面上 root 以外已經出現的照片，重畫時不要再用 */
+export const photosOnPage = (root) => new Set([...document.querySelectorAll('[data-ph]')].filter((e) => !root?.contains(e)).map((e) => e.dataset.ph));
 
 const LOC_KEY = 'seh:loc';
 /** 這次瀏覽已經同意過定位就沿用（sessionStorage，關掉分頁就忘記） */
@@ -55,7 +62,7 @@ let dlg = null;
 
 export async function openDecide({ time = 'soon', mood = 'now', kind = 'event', entry = 'decide' } = {}) {
   track('decide_open', { method: entry, time, mood });
-  const pool = await loadPool();
+  const [pool, db] = await Promise.all([loadPool(), loadPhotos()]);
   const now = Date.now();
   const seen = new Set();
   let state = { time, mood, kind };
@@ -126,7 +133,7 @@ export async function openDecide({ time = 'soon', mood = 'now', kind = 'event', 
       usedTime !== state.time && '你選的時段沒有符合的，幫你放寬了時間。',
     ].filter(Boolean).join('');
     if (loc && typeof r.it.la === 'number' && r.dist == null) r = byDistance([r], loc.lat, loc.lng)[0];
-    card.innerHTML = cardHtml(r, { entry: 'decide', now });
+    card.innerHTML = cardHtml(r, { entry: 'decide', now, photo: pickPhoto(r.it, db) });
     const href = card.querySelector('a').getAttribute('href');
     yes.hidden = false; share.hidden = false;
     yes.href = href;

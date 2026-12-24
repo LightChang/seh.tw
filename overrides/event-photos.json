@@ -1,0 +1,63 @@
+{
+  "_comment": [
+    "活動圖片的授權與略過名單（scripts/event-photos.mjs 讀）。",
+    "sources：只有這裡列的來源才下載圖片。條件是該資料集掛政府資料開放授權條款第 1 版，而且圖片網址是資料集自己公布的欄位。",
+    "查不到授權宣告的來源（國家兩廳院、北藝中心、科博館、北美館、當代館…）不收，那些活動改用場館照片。",
+    "要停用某個來源的圖，把那一行刪掉再跑一次腳本，圖檔與對照會一起清掉。",
+    "skip：圖檔 id（網址 md5 前 10 碼）→ 不用的原因。"
+  ],
+  "sources": {
+    "twtourism-events": {
+      "org": "交通部觀光署",
+      "dataset": "活動 - 觀光資訊資料庫",
+      "url": "https://data.gov.tw/dataset/7778",
+      "field": "Images"
+    },
+    "taipei-culture-events": {
+      "org": "臺北市政府文化局",
+      "dataset": "文化快遞資訊",
+      "url": "https://data.taipei/dataset/detail?id=9a7af75b-9abd-4ac1-b359-685fbd7dac23",
+      "field": "ImageFile"
+    },
+    "taipei-gov-hot-events": {
+      "org": "臺北市政府資訊局",
+      "dataset": "市政網站整合平台之熱門活動",
+      "url": "https://data.gov.tw/dataset/121340",
+      "field": "相關圖片"
+    },
+    "tainan-culture-events": {
+      "org": "臺南市政府文化局",
+      "dataset": "臺南市文化局每月藝文活動",
+      "url": "https://data.gov.tw/dataset/172991",
+      "field": "pictures"
+    },
+    "nmmba-exhibitions": {
+      "org": "國立海洋生物博物館",
+      "dataset": "特展介紹",
+      "url": "https://data.gov.tw/dataset/90320",
+      "field": "相關圖片"
+    },
+    "moc-events": {
+      "org": "文化部",
+      "dataset": "藝文活動-所有類別",
+      "url": "https://data.gov.tw/dataset/6478",
+      "field": "imageURL"
+    }
+  },
+  "skip": {
+    "14f3a34009": "整頁文字的課表",
+    "edf46ed34c": "整頁文字的課表",
+    "0b4cbac97c": "整頁文字的課表",
+    "395f1ddd81": "整頁文字的簡章",
+    "53a3c1aae9": "整頁文字的簡章",
+    "8a7f9e3a0e": "整頁文字的簡章",
+    "6e7334f6e7": "只有機關標誌",
+    "c8736d0b6f": "只有機關標誌",
+    "15adbe49d8": "整頁文字的場次表",
+    "4fe576d4ad": "整頁文字的場次表",
+    "50cdba346f": "整頁文字的場次表",
+    "e8928dbcd3": "整頁文字的場次表",
+    "878cf0a234": "補助說明",
+    "fe2cc5c9fb": "只有標誌"
+  }
+}

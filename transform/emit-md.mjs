@@ -10,6 +10,7 @@
 
 import { readdir, readFile, writeFile, mkdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
+import { decodeEntities } from '../src/lib/entities.mjs';
 import { fileURLToPath } from 'node:url';
 import { parseOpeningHours } from '../src/lib/opening-hours.mjs';
 import { HERITAGE_NEARBY_M, HERITAGE_NEARBY_MAX } from '../src/lib/nearby-events.mjs';
@@ -216,12 +217,10 @@ async function pruneDir(dir, keep) {
  * Shiki 還去找「🎉恭喜以下得獎者🎉」這個語言。頁面用 white-space: pre-wrap 呈現。
  */
 function htmlToText(input) {
-  return String(input ?? '')
+  return decodeEntities(String(input ?? '')
     .replace(/<\s*(br|BR)\s*\/?>/g, '\n')
     .replace(/<\/\s*(p|div|li|tr|h[1-6])\s*>/gi, '\n\n')
-    .replace(/<[^>]{0,400}>/g, '')
-    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&')
+    .replace(/<[^>]{0,400}>/g, ''))
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
@@ -576,6 +575,7 @@ async function main() {
       const vid = s.venueNameRaw ? venueBy.get(s.venueNameRaw) : undefined;
       return {
         ...s,
+        address: s.address ? decodeEntities(s.address) : s.address,
         lat: s.lat == null ? undefined : fixCoord(s.lat),
         lng: s.lng == null ? undefined : fixCoord(s.lng),
         venueId: vid, venueSlug: vid ? venuePageOf.get(vid) : undefined,

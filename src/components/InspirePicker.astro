@@ -4,13 +4,13 @@
 // 沒有 JS 或推薦池還沒載入時看得到東西。
 // full：/explore 用，列全部結果並把選擇寫進網址（?time=&mood=，可分享）。
 import { TIMES, MOODS, iconSvg } from '../lib/inspire.mjs';
-import { MOOD_ICON } from '../lib/icons.mjs';
 interface Props { full?: boolean; ssr?: string; limit?: number; time?: string; mood?: string; weekendHint?: string }
 const { full = false, ssr = '', limit = 6, time = 'soon', mood = 'now', weekendHint = '' } = Astro.props;
 ---
 <section class="picker" data-picker data-full={full ? '1' : ''} data-limit={limit} data-time={time} data-mood={mood}>
+  <div class="pk-ask">
   <div class="pk-q">
-    <p class="pk-label" id="pk-time-l"><span class="pk-n">1</span>你現在有多少時間？</p>
+    <p class="pk-label" id="pk-time-l">你現在有多少時間？</p>
     <div class="pk-times" role="radiogroup" aria-labelledby="pk-time-l">
       {TIMES.map((t) => (
         <button type="button" role="radio" aria-checked={String(t.key === time)} data-time={t.key}>
@@ -20,35 +20,37 @@ const { full = false, ssr = '', limit = 6, time = 'soon', mood = 'now', weekendH
     </div>
   </div>
   <div class="pk-q">
-    <p class="pk-label" id="pk-mood-l"><span class="pk-n">2</span>今天想要什麼感覺？</p>
+    <p class="pk-label" id="pk-mood-l">今天想要什麼感覺？</p>
     <div class="pk-moods" role="radiogroup" aria-labelledby="pk-mood-l">
       {MOODS.map((m) => (
         <button type="button" role="radio" aria-checked={String(m.key === mood)} data-mood={m.key} class={`mood-${m.key}`}>
-          <span class="pk-icon" set:html={iconSvg(MOOD_ICON[m.key])} />
           <b>{m.label}</b><span>{m.hint}</span>
         </button>
       ))}
     </div>
   </div>
 
-  <div class="pk-bar">
-    <p class="pk-count" aria-live="polite"></p>
-    <div class="pk-tools">
+  <div class="pk-tools">
       <button type="button" class="pk-loc"><span class="bi" set:html={iconSvg('pin')} /><span class="pk-loc-t">用我的位置排序</span></button>
       <button type="button" class="btn-go pk-decide" data-entry="picker"><span class="bi" set:html={iconSvg('dice')} />幫我決定！</button>
-    </div>
+  </div>
   </div>
 
-  <div class={full ? 'spot-grid pk-results' : 'spot-grid pk-results'} set:html={ssr} />
+  <div class="pk-out">
+  <p class="pk-count" aria-live="polite"></p>
+
+  <div class="spot-grid pk-results" set:html={ssr} />
   <p class="pk-more">
     {full ? <button type="button" class="btn-ghost pk-showmore" hidden>顯示更多</button>
-          : <a class="btn-ghost pk-all" href="/explore">看全部推薦 →</a>}
+          : <a class="go-all pk-all" href="/explore">看全部推薦</a>}
   </p>
+  </div>
 </section>
 
 <script>
-  import { loadPool, results, knownLocation, askLocation, quietLocation, openDecide, track } from '../lib/inspire-client.mjs';
+  import { loadPool, loadPhotos, photosOnPage, results, knownLocation, askLocation, quietLocation, openDecide, track } from '../lib/inspire-client.mjs';
   import { cardHtml } from '../lib/inspire.mjs';
+  import { pickPhoto } from '../lib/photos.mjs';
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const full = !!root.dataset.full;
@@ -75,11 +77,12 @@ const { full = false, ssr = '', limit = 6, time = 'soon', mood = 'now', weekendH
     const render = async () => {
       check();
       out.setAttribute('aria-busy', 'true');
-      const pool = await loadPool();
+      const [pool, db] = await Promise.all([loadPool(), loadPhotos()]);
       const list = results(pool, { time, mood, loc });
       const now = Date.now();
+      const used = photosOnPage(out);   // 頁面其他地方已經出現的照片不重複用
       out.innerHTML = list.length
-        ? list.slice(0, shown).map((r) => cardHtml(r, { entry: full ? `explore_${time}_${mood}` : `home_picker_${time}_${mood}`, now })).join('')
+        ? list.slice(0, shown).map((r) => cardHtml(r, { entry: full ? `explore_${time}_${mood}` : `home_picker_${time}_${mood}`, now, photo: pickPhoto(r.it, db, used) })).join('')
         : '<p class="spot-empty">這個時段剛好沒有符合的。換個時間或心情，或讓 seh 幫你決定？</p>';
       out.removeAttribute('aria-busy');
       count.textContent = list.length ? `找到 ${list.length.toLocaleString('en-US')} 個現在可以去的地方` : '';
@@ -122,54 +125,45 @@ const { full = false, ssr = '', limit = 6, time = 'soon', mood = 'now', weekendH
 </script>
 
 <style>
-  .picker { display: grid; gap: var(--space-5); }
-  .pk-label { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-base); font-weight: 800; }
-  .pk-n { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--seh-forest); color: var(--seh-card); font-size: var(--text-xs); }
-  .pk-times, .pk-moods { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
-  .pk-times { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pk-moods { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .picker { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
+  .pk-label { font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); }
+  .pk-q + .pk-q { margin-top: var(--space-5); }
+  .pk-times, .pk-moods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-1); }
+  /* 選項是一行字，不是方塊：選到的字變粗、底線變珊瑚色 */
   .pk-times button, .pk-moods button {
-    display: grid; align-content: start; gap: 2px; text-align: left; min-height: 44px; padding: var(--space-3) var(--space-4);
-    font: inherit; cursor: pointer; color: var(--text-primary); background: var(--seh-card);
-    border: 2px solid transparent; border-radius: var(--seh-radius-sm); box-shadow: var(--seh-shadow);
-    transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6em; min-height: 48px; padding: 0.55rem 0 0.5rem; text-align: left;
+    font: inherit; cursor: pointer; color: var(--text-secondary); background: none; border: 0; border-radius: 0;
+    box-shadow: inset 0 -1px 0 var(--border-subtle); transition: box-shadow 0.15s, color 0.15s;
   }
-  .pk-times button:hover, .pk-moods button:hover { transform: translateY(-2px); }
-  .pk-times b, .pk-moods b { font-size: var(--text-sm); font-weight: 800; }
-  .pk-times span, .pk-moods span:not(.pk-icon) { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.4; }
-  .pk-times button[aria-checked="true"] { border-color: var(--seh-forest); background: var(--seh-forest-weak); }
-  .pk-icon :global(svg) { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .pk-icon { display: block; margin-bottom: var(--space-2); }
-  .pk-moods button[aria-checked="true"] { border-color: var(--seh-ink); }
-  .mood-solo[aria-checked="true"] { background: var(--seh-sage); }
-  .mood-friends[aria-checked="true"] { background: var(--seh-coral); }
-  .mood-escape[aria-checked="true"] { background: var(--seh-forest); color: var(--seh-card); }
-  .mood-escape[aria-checked="true"] span:not(.pk-icon) { color: var(--seh-card); }
-  .mood-different[aria-checked="true"] { background: var(--seh-sun); }
-  .mood-now[aria-checked="true"] { background: var(--seh-coral-weak); }
-  .mood-solo[aria-checked="true"] span:not(.pk-icon), .mood-friends[aria-checked="true"] span:not(.pk-icon),
-  .mood-different[aria-checked="true"] span:not(.pk-icon), .mood-now[aria-checked="true"] span:not(.pk-icon) { color: var(--seh-ink); }
-
-  .pk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-  .pk-count { font-size: var(--text-xs); color: var(--text-secondary); font-weight: 700; }
-  .pk-tools { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .pk-loc {
-    min-height: 44px; padding: 0 1rem; font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer;
-    color: var(--seh-forest); background: var(--seh-card); border: var(--hairline) solid var(--border-subtle); border-radius: 999px;
-  }
+  .pk-times b, .pk-moods b { font-size: var(--text-sm); font-weight: 600; }
+  .pk-times span, .pk-moods span { font-size: var(--text-xs); color: var(--text-muted); }
+  .pk-moods span { display: none; }
+  .pk-times button:hover, .pk-moods button:hover { color: var(--seh-forest); box-shadow: inset 0 -2px 0 var(--seh-forest); }
+  .pk-times button[aria-checked="true"], .pk-moods button[aria-checked="true"] { color: var(--seh-ink); box-shadow: inset 0 -4px 0 var(--seh-coral); }
+  .pk-times button[aria-checked="true"] b, .pk-moods button[aria-checked="true"] b { font-weight: 800; }
+  .pk-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }
+  .pk-loc { display: inline-flex; align-items: center; gap: 0.4em; min-height: 48px; padding: 0; font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; color: var(--seh-forest); background: none; border: 0; box-shadow: inset 0 -2px 0 var(--seh-forest); }
+  .pk-count { margin-bottom: var(--space-4); font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); }
+  .pk-count:empty { display: none; }
   .pk-results[aria-busy="true"] { opacity: 0.6; }
-  .pk-more { display: flex; justify-content: center; }
+  .pk-more { margin-top: var(--space-4); }
   .pk-more [hidden] { display: none; }
-
-  @media (max-width: 1024px) {
+  /* 手機首頁先給 6 個，其餘在「看全部推薦」 */
+  @media (max-width: 639.98px) { .picker[data-full=""] .pk-results > :global(:nth-child(n+7)) { display: none; } .pk-results :global(.spot-b), .picker[data-full=""] :global(.spot-tags) { display: none; } }
+  @media (min-width: 640px) {
+    .pk-times { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .pk-moods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 760px) {
-    .pk-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pk-moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pk-moods .mood-now { grid-column: 1 / -1; }
-    .pk-icon :global(svg) { width: 28px; height: 28px; }
-    .pk-tools { width: 100%; }
-    .pk-tools > * { flex: 1 1 auto; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+  /* 電腦：問題固定在左邊，右邊換照片，改選項時不用捲回去 */
+  @media (min-width: 1024px) {
+    .picker { grid-template-columns: 17.5rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+    .pk-ask { position: sticky; top: 5.5rem; }
+    .pk-times, .pk-moods { grid-template-columns: minmax(0, 1fr); }
+    .pk-times button { justify-content: space-between; }
+    .pk-moods button { padding-block: 0.6rem; }
+    .pk-moods span { display: block; }
+    .pk-moods button { display: grid; gap: 0; }
+    .pk-tools { flex-direction: column; align-items: stretch; }
+    .pk-loc { align-self: flex-start; }
   }
 </style>

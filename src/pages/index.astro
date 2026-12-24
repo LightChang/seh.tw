@@ -16,14 +16,16 @@ import { readFile } from 'node:fs/promises';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import InspirePicker from '../components/InspirePicker.astro';
-import { inspirePool, liveEventList, builtHubs, flatSessions } from '../lib/build-data.mjs';
+import PhotoCredits from '../components/PhotoCredits.astro';
+import { inspirePool, liveEventList, builtHubs, flatSessions, photoDb } from '../lib/build-data.mjs';
 import { todaySessions, mergeRuns, runningToday } from '../lib/day-lists.mjs';
 import { homeGraph } from '../lib/jsonld/index.mjs';
 import { editorPicks, endingSoon, daysLeftText } from '../lib/home-picks.mjs';
-import { match, cardHtml, MOODS, whenLabel } from '../lib/inspire.mjs';
+import { match, cardHtml, nightHtml, photoHtml, MOODS } from '../lib/inspire.mjs';
+import { pickPhoto, hasOwnPhoto } from '../lib/photos.mjs';
+import { tsOf } from '../lib/day-lists.mjs';
 import { homeSeason } from '../lib/season.mjs';
-import SeasonList from '../components/SeasonList.astro';
-import { iconSvg, catIcon, MOOD_ICON } from '../lib/icons.mjs';
+import { iconSvg } from '../lib/icons.mjs';
 import { weekendOf, cityShort } from '../lib/hubs.mjs';
 import { fmtNum, midnight, WD, mdShort } from '../lib/format.mjs';
 
@@ -39,32 +41,67 @@ const live = await liveEventList(buildNow);
 // build 在清晨跑，「現在」的窗口沒意義；SSR 先用當天中午的快照，前端載入後用真正的現在重算
 const snap = Math.max(buildNow, t0 + 11 * 3600e3);
 
-// 今日靈感：每種心情各挑一個，不一定最熱門——在前幾名裡依日期輪替，每天看到的不一樣
+const db = await photoDb();
+// 一頁一份「用過的照片」：同一張照片整頁只出現一次（photos.mjs）
+const usedPh = new Set(['t-yilan-art', 't-luodong', 't-xinliao', 't-wood', 't-pitou', 't-dadaocheng'].map((x) => `p:${x}`)); // 最下面「哪一種心情」固定用這六張
+
+// 今日靈感：每種心情各挑一個，不一定最熱門——在前幾名裡依日期輪替，每天看到的不一樣。
+// 有活動自己的圖的排前面；第一個當頁首大圖，優先挑有大檔的（橫式照片）。
 const daySeed = Math.floor(t0 / 86400000);
 const todayPool = match(pool, { time: 'halfday', mood: 'now', now: snap });
 const inspo = [];
 const used = new Set();
-for (const [i, m] of ['solo', 'friends', 'escape', 'different'].entries()) {
-  const cands = todayPool.filter((r) => r.it.m.includes(m) && !used.has(r.it.s)).slice(0, 6);
+for (const [i, m] of ['friends', 'solo', 'escape', 'different'].entries()) {
+  const all = todayPool.filter((r) => r.it.m.includes(m) && !used.has(r.it.s));
+  const own = all.filter((r) => hasOwnPhoto(r.it, db));
+  const big = i === 0 ? own.filter((r) => db.e[r.it.s][3] === 1) : [];
+  const cands = (big.length ? big : own.length ? own : all).slice(0, 6);
   if (!cands.length) continue;
   const r = cands[(daySeed + i) % cands.length];
   used.add(r.it.s);
-  inspo.push({ r, mood: MOODS.find((x) => x.key === m), tone: { solo: 'sage', friends: 'coral', escape: 'forest', different: 'sun' }[m] });
+  inspo.push({ r, mood: MOODS.find((x) => x.key === m), photo: pickPhoto(r.it, db, usedPh) });
 }
 
+const cardsOf = (list, entry, opt = {}) => list.map((r) => cardHtml(r, { entry, now: snap, photo: pickPhoto(r.it, db, usedPh), ...opt })).join('');
+
+// 檔期（跨年、燈會）：有活動圖的貼上牆，沒有的列在旁邊
+const allSessions = await flatSessions();
+const season = homeSeason(allSessions, buildNow);
+const wall = [], wallText = [];
+for (const d of season?.items.slice(0, 12) ?? []) {
+  const photo = wall.length < 7 ? pickPhoto(d, db, usedPh, ['event']) : null;
+  (photo ? wall : wallText).push({ d, photo, when: mdShort(tsOf(d)) });
+}
+// 過半數是同一天才把那一天放大（跨年：12/31）
+const seasonDays = [...wall, ...wallText].map((x) => x.when);
+const seasonDay = seasonDays.find((x) => seasonDays.filter((y) => y === x).length > seasonDays.length / 2);
+
+const picker = match(pool, { time: 'soon', mood: 'now', now: snap }).slice(0, 8);
+picker.forEach((r) => used.add(r.it.s));   // 下面幾區不再推同一個活動
+const pickerHtml = cardsOf(picker, 'home_picker_soon_now');
+
 const tonight = match(pool, { time: 'tonight', mood: 'now', now: snap }).filter((r) => !used.has(r.it.s)).slice(0, 8);
+// 今晚旁邊那張照片：第一個有場館照或活動圖的
+let nightPhoto = null, nightItem = null;
+for (const r of tonight) { nightPhoto = pickPhoto(r.it, db, usedPh, ['event', 'place']); if (nightPhoto) { nightItem = r.it; break; } }
+
 const wk = weekendOf(buildNow);
 const weekendAll = match(pool, { time: 'weekend', mood: 'now', now: buildNow });
-// 週末：各種心情輪流挑，不要整排都是展覽
+// 週末：各種心情輪流挑，不要整排都是展覽；有自己的圖的先挑
 const weekend = [];
 const perMood = new Map();
-for (const r of weekendAll) {
+for (const r of [...weekendAll.filter((r) => hasOwnPhoto(r.it, db)), ...weekendAll]) {
   const k = r.it.m[0];
-  if ((perMood.get(k) ?? 0) >= 2) continue;
+  if (used.has(r.it.s) || (perMood.get(k) ?? 0) >= 2) continue;
+  const photo = pickPhoto(r.it, db, usedPh, ['event', 'place']);
+  if (!photo || photo.w / photo.h > 2.2) continue;   // 太扁的橫幅在這一區會只剩一條
   perMood.set(k, (perMood.get(k) ?? 0) + 1);
-  weekend.push(r);
-  if (weekend.length >= 8) break;
+  used.add(r.it.s);
+  weekend.push({ r, photo });
+  if (weekend.length >= 5) break;
 }
+// 第一格最大：有大檔的照片放前面
+weekend.sort((a, b) => (b.photo.large ? 1 : 0) - (a.photo.large ? 1 : 0));
 
 const picks = editorPicks(live, pickConfig, buildNow);
 const ending = endingSoon(live, buildNow, { limit: 4 });
@@ -76,21 +113,18 @@ const tw0 = new Date(t0 + 12 * 3600e3);
 const dayText = `${tw0.getUTCMonth() + 1} 月 ${tw0.getUTCDate()} 日・週${WD[tw0.getUTCDay()]}`;
 // 「今天有幾個活動」與 /today 頁首同一套算法（day-lists.mjs）：今天開始的＋展期跨過今天的。
 // 數字連到 /today，點進去看到的總數就是這兩個加起來。
-const allSessions = await flatSessions();
-const season = homeSeason(allSessions, buildNow);
 const todayCount = mergeRuns(todaySessions(allSessions, buildNow)).length + runningToday(allSessions, buildNow).length;
 
-const cards = (list, entry) => list.map((r) => cardHtml(r, { entry, now: snap })).join('');
 const href = (slug) => `/event/${encodeURIComponent(slug)}`;
 
 const themes = [
-  { k: '一個人也很好', d: '看展、電影、書店、散步', u: '/explore?mood=solo&time=halfday', tone: 'sage', icon: MOOD_ICON.solo },
-  { k: '找朋友一起玩', d: '市集、音樂、節慶、表演', u: '/explore?mood=friends&time=weekend', tone: 'coral', icon: MOOD_ICON.friends },
-  { k: '逃離日常一下', d: '戶外、節慶、文化小旅行', u: '/explore?mood=escape&time=weekend', tone: 'forest', icon: MOOD_ICON.escape },
-  { k: '想做點不一樣的', d: '手作、工作坊、講座', u: '/explore?mood=different&time=weekend', tone: 'sun', icon: MOOD_ICON.different },
-  { k: '帶小孩出門', d: '親子展演與工作坊', u: '/category/親子', tone: 'plain', icon: MOOD_ICON.kids },
-  { k: '不花錢也很好玩', d: '免費的展覽與活動', u: '/free', tone: 'plain', icon: MOOD_ICON.free },
-];
+  { k: '一個人也很好', d: '看展、電影、書店、散步', u: '/explore?mood=solo&time=halfday', id: 't-yilan-art' },
+  { k: '找朋友一起玩', d: '市集、音樂、節慶、表演', u: '/explore?mood=friends&time=weekend', id: 't-luodong' },
+  { k: '逃離日常一下', d: '戶外、節慶、文化小旅行', u: '/explore?mood=escape&time=weekend', id: 't-xinliao' },
+  { k: '想做點不一樣的', d: '手作、工作坊、講座', u: '/explore?mood=different&time=weekend', id: 't-wood' },
+  { k: '帶小孩出門', d: '親子展演與工作坊', u: '/category/親子', id: 't-pitou' },
+  { k: '不花錢也很好玩', d: '免費的展覽與活動', u: '/free', id: 't-dadaocheng' },
+].map((t) => ({ ...t, p: db.t.find((x) => x[1] === t.id) }));
 ---
 <Base
   title="seh — 不知道去哪裡，就打開 seh"
@@ -100,75 +134,86 @@ const themes = [
   <div class="shell">
     <Nav current="home" />
 
-    <!-- 主視覺：一句話＋幫我決定；右邊是今日靈感 -->
+    <!-- 頁首：今天幾號、幾個活動、幫我決定；旁邊是今日靈感的大圖，另外三張錯開接在下面 -->
     <header class="hero">
       <div class="hero-main">
-        <p class="hero-k"><span class="sticker">給生活一點意外的精彩</span><span class="day" id="day-text">{dayText}</span></p>
+        <p class="day" id="day-text">{dayText}</p>
         <h1>不知道去哪裡，<br />就打開 <span class="logo-in">seh</span>。</h1>
-        <p class="lede">不必事先規劃，也不必知道自己想去哪裡。今天有 <a class="today-n" href="/today" data-goal="nav" data-method="hero_today"><b class="tabular">{fmtNum(todayCount)}</b> 個活動</a>可以去，挑一個出門吧。</p>
+        <p class="lede">今天有 <a class="today-n" href="/today" data-goal="nav" data-method="hero_today"><b>{fmtNum(todayCount)}</b> 個活動</a>可以去。</p>
         <p class="hero-acts">
           <button type="button" class="btn-go big" data-decide data-entry="home_hero"><span class="bi" set:html={iconSvg('dice')} />幫我決定！</button>
           <a class="btn-ghost" href="#pick" data-goal="nav" data-method="hero_pick">我自己挑</a>
         </p>
-        <p class="hero-note">A little spontaneity in everyday life.</p>
       </div>
-
-      {inspo.length > 0 && (
-        <aside class="inspo" aria-labelledby="inspo-h">
-          <p class="inspo-k" id="inspo-h">今日靈感</p>
-          <ol class="inspo-list">
-            {inspo.map(({ r, mood, tone }) => (
-              <li><a class="ins" href={r.it.k === 'heritage' ? `/heritage/${encodeURIComponent(r.it.s)}` : href(r.it.s)} data-goal="event_open" data-method="home_inspo">
-                <span class={`ins-ico tone-${tone}`} set:html={iconSvg(r.it.k === 'heritage' ? 'roof' : catIcon(r.it.c))} />
-                <span class="ins-body">
-                  <span class="ins-mood">{mood.label}</span>
-                  <span class="ins-t">{r.it.t}</span>
-                  <span class="ins-m">{[whenLabel(r.av, snap), r.it.v, r.it.ci && cityShort(r.it.ci)].filter(Boolean).join('・')}</span>
-                </span>
-              </a></li>
-            ))}
-          </ol>
-        </aside>
-      )}
+      {inspo.length > 0 && <h2 class="inspo-h">今日靈感</h2>}
+      {inspo.map(({ r, mood, photo }, i) => (
+        <div class={`ins ins-${i}`}>
+          <p class="ins-mood">{mood.label}</p>
+          <Fragment set:html={cardHtml(r, { entry: 'home_inspo', now: snap, photo, lead: i === 0, sizes: '(min-width: 900px) 740px, 100vw' })} />
+        </div>
+      ))}
     </header>
 
     <!-- 個人化：時間 × 心情 -->
     <section class="sec pick" id="pick" aria-labelledby="pick-h">
-      <div class="sec-hd">
-        <h2 id="pick-h">告訴 seh 你現在的狀態</h2>
-        <p class="sec-sub">兩個問題，馬上給你現在可以去的地方。</p>
-      </div>
-      <InspirePicker ssr={cards(match(pool, { time: 'soon', mood: 'now', now: snap }).slice(0, 8), 'home_picker_soon_now')} limit={8} time="soon" mood="now" weekendHint={wk.label} />
+      <h2 id="pick-h">告訴 seh 你現在的狀態</h2>
+      <InspirePicker ssr={pickerHtml} limit={8} time="soon" mood="now" weekendHint={wk.label} />
     </section>
+  </div>
 
-    <!-- 檔期：跨年、春節燈會（過了自動換、沒有就不出現） -->
-    {season && (
-      <section class="sec" aria-labelledby="season-h">
-        <div class="sec-hd row">
-          <div><p class="kicker">{season.kicker}</p><h2 id="season-h">{season.heading}</h2></div>
-          <a class="sec-more" href={season.href}>看全部 {season.items.length} 個 →</a>
+  <!-- 檔期：跨年、春節燈會（過了自動換、沒有就不出現） -->
+  {season && (
+    <section class="season" aria-labelledby="season-h">
+      <div class="shell">
+        <div class="sn-hd">
+          {seasonDay && <p class="sn-day" aria-hidden="true">{seasonDay.replace('/', '.')}</p>}
+          <div>
+            <h2 id="season-h">{season.heading}</h2>
+            <a class="go-all" href={season.href}>看全部 {season.items.length} 個</a>
+          </div>
         </div>
-        <SeasonList items={season.items.slice(0, 10)} entry="home_season" />
-      </section>
-    )}
-
-    <!-- 今晚去哪裡？ -->
-    <section class="sec" aria-labelledby="tonight-h">
-      <div class="sec-hd row">
-        <div><p class="kicker">下班後</p><h2 id="tonight-h">今晚去哪裡？</h2></div>
-        <a class="sec-more" href="/tonight">看今晚全部 →</a>
       </div>
-      <div class="spot-row" id="row-tonight" set:html={cards(tonight, 'home_tonight') || '<p class="spot-empty">今晚的場次都開始了，看看明天或這週末？</p>'} />
+      {wall.length > 0 && (
+        <ul class="sn-wall">
+          {wall.map(({ d, photo, when }) => (
+            <li style={`--r:${(photo.w / photo.h).toFixed(3)}`}>
+              <a href={href(d.slug)} data-goal="event_open" data-method="home_season">
+                <span class="sn-img" set:html={photoHtml(photo)} />
+                <span class="sn-t">{d.title}</span>
+                <span class="sn-m">{[when, d.city, d.isFree === true ? '免費' : ''].filter(Boolean).join('・')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {wallText.length > 0 && (
+        <ul class="shell sn-list">
+          {wallText.map(({ d, when }) => (
+            <li><a href={href(d.slug)} data-goal="event_open" data-method="home_season"><time>{when}</time><span>{d.title}</span><em>{[d.city, d.venue].filter(Boolean).join('・')}</em></a></li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )}
+
+  <div class="shell">
+    <!-- 今晚去哪裡？ -->
+    <section class="sec night" aria-labelledby="tonight-h">
+      <div class="nt-side">
+        <h2 id="tonight-h">今晚去哪裡？</h2>
+        <a class="go-all" href="/tonight">看今晚全部</a>
+        {nightPhoto && (
+          <figure class="nt-fig"><span set:html={photoHtml(nightPhoto)} /><figcaption>{nightPhoto.kind === 'event' ? nightItem.t : `${nightItem.v}，今晚有節目`}</figcaption></figure>
+        )}
+      </div>
+      <ol class="nt" id="row-tonight" set:html={nightHtml(tonight, { entry: 'home_tonight', now: snap }) || '<li class="spot-empty">今晚的場次都開始了，看看明天或這週末？</li>'} />
     </section>
 
     <!-- 週末不無聊 -->
     {weekend.length > 0 && (
-      <section class="sec" aria-labelledby="wk-h">
-        <div class="sec-hd row">
-          <div><p class="kicker">{wk.label}</p><h2 id="wk-h">週末不無聊</h2></div>
-          <a class="sec-more" href="/weekend">這週末全部 →</a>
-        </div>
-        <div class="spot-row" set:html={cards(weekend, 'home_weekend')} />
+      <section class="sec wk" aria-labelledby="wk-h">
+        <div class="wk-hd"><p class="wk-date">{wk.label}</p><h2 id="wk-h">週末不無聊</h2><a class="go-all" href="/weekend">這週末全部</a></div>
+        <div class="wk-grid" set:html={weekend.map(({ r, photo }) => cardHtml(r, { entry: 'home_weekend', now: snap, photo })).join('')} />
       </section>
     )}
 
@@ -193,10 +238,13 @@ const themes = [
       </section>
     )}
 
-    <!-- 近期即將結束 -->
-    {ending.length > 0 && (
-      <section class="sec" aria-labelledby="end-h">
-        <div class="sec-hd"><p class="kicker">別錯過</p><h2 id="end-h">快要結束了</h2></div>
+  </div>
+
+  <!-- 近期即將結束 -->
+  {ending.length > 0 && (
+    <section class="ending" aria-labelledby="end-h">
+      <div class="shell end-in">
+        <h2 id="end-h">快要結束了</h2>
         <ul class="end-list">
           {ending.map((e) => (
             <li><a href={href(e.slug)} data-goal="event_open" data-method="home_ending">
@@ -206,26 +254,28 @@ const themes = [
             </a></li>
           ))}
         </ul>
-      </section>
-    )}
+      </div>
+    </section>
+  )}
 
+  <div class="shell">
     <!-- 主題 -->
     <section class="sec" aria-labelledby="theme-h">
-      <div class="sec-hd"><p class="kicker">換個方式逛</p><h2 id="theme-h">今天是哪一種心情？</h2></div>
+      <h2 id="theme-h">今天是哪一種心情？</h2>
       <ul class="themes">
         {themes.map((t) => (
-          <li><a class={`theme tone-${t.tone}`} href={t.u} data-goal="nav" data-method="home_theme">
+          <li><a class="theme" href={t.u} data-goal="nav" data-method="home_theme">
+            <span class="theme-img">{t.p && <img src={`/photos/place/${t.p[1]}.avif`} alt={t.p[2]} width={t.p[3]} height={t.p[4]} loading="lazy" decoding="async" />}</span>
             <span class="theme-k">{t.k}</span><span class="theme-d">{t.d}</span>
-            <span class="theme-ico" set:html={iconSvg(t.icon)} />
-            <span class="theme-go" aria-hidden="true">→</span>
           </a></li>
         ))}
       </ul>
+      <p class="theme-cap">照片依序：{themes.map((t) => t.p?.[2]).filter(Boolean).join('、')}</p>
     </section>
 
     <!-- 深入探索（資料搜尋，約一成） -->
     <section class="sec deep" aria-labelledby="deep-h">
-      <h2 id="deep-h" class="deep-h">已經知道要找什麼？</h2>
+      <h2 id="deep-h">已經知道要找什麼？</h2>
       <form class="deep-search" action="/search" role="search">
         <input name="q" type="search" placeholder="場館、表演團體、活動名稱" aria-label="搜尋" />
         <button type="submit">搜尋</button>
@@ -234,6 +284,7 @@ const themes = [
         <a href="/city">依縣市</a><a href="/venues">場館</a><a href="/heritage">文化資產</a>
         <a href={`/calendar/${ym}`}>月曆</a><a href="/map">地圖</a><a href="/free">免費活動</a>
       </p>
+      <PhotoCredits />
     </section>
   </div>
 
@@ -278,7 +329,7 @@ const themes = [
 
 <script>
   import { loadPool, results, bindDecide } from '../lib/inspire-client.mjs';
-  import { cardHtml } from '../lib/inspire.mjs';
+  import { nightHtml } from '../lib/inspire.mjs';
   import { midnight, WD } from '../lib/format.mjs';
 
   bindDecide();
@@ -290,141 +341,203 @@ const themes = [
   // 「今晚」用真正的現在重算（build 是清晨跑的）
   loadPool().then((pool) => {
     const row = document.getElementById('row-tonight');
-    if (!row) return;
+    if (!row || !pool.length) return;
     const list = results(pool, { time: 'tonight', mood: 'now', loc: null, now }).slice(0, 8);
     row.innerHTML = list.length
-      ? list.map((r) => cardHtml(r, { entry: 'home_tonight', now })).join('')
-      : '<p class="spot-empty">今晚的場次都開始了，看看明天或這週末？</p>';
+      ? nightHtml(list, { entry: 'home_tonight', now })
+      : '<li class="spot-empty">今晚的場次都開始了，看看明天或這週末？</li>';
   });
 </script>
 
 <style>
-  .sec { padding-top: var(--space-9); }
-  .sec-hd { margin-bottom: var(--space-5); }
-  .sec-hd.row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-  .sec-hd h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -0.02em; margin-top: var(--space-1); }
-  .sec-sub { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--text-secondary); }
-  .kicker { color: var(--seh-coral-deep); }
-  .sec-more { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-size: var(--text-xs); font-weight: 800; color: var(--seh-forest); text-decoration: none; }
-  .sec-more:hover { text-decoration: underline; }
+  /* 手機先寫，再往上加。照片一律原比例、直角：海報和票券本來就是方的。
+     底色：象牙（預設）→ 森林綠（跨年牆）→ 象牙 → 珊瑚（快要結束）→ 象牙 → 森林綠（頁尾） */
+  .sec { padding-top: 3.75rem; }
+  .sec > h2, .nt-side h2, .wk-hd h2, .sn-hd h2, .end-in h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.12; letter-spacing: -0.03em; }
 
-  /* ── 主視覺 ── */
-  /* 電腦上左右兩欄同高、一個畫面放得下（1366×768 實測不必往下捲） */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: stretch; padding-top: var(--space-7); }
-  .hero-main { display: flex; flex-direction: column; justify-content: center; }
-  .hero-k { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .sticker { display: inline-block; padding: 0.3em 0.9em; border-radius: 999px; background: var(--seh-sun); font-size: var(--text-xs); font-weight: 800; transform: rotate(-2deg); }
-  .day { font-size: var(--text-xs); color: var(--text-secondary); }
-  .today-n { color: var(--seh-forest); }
-  .hero h1 { margin-top: var(--space-4); font-size: clamp(2.75rem, 5.2vw, 4.5rem); line-height: 1.1; letter-spacing: -0.035em; }
-  .logo-in { color: var(--seh-forest); position: relative; white-space: nowrap; z-index: 0; }
-  .logo-in::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: 0.06em; height: 0.28em; background: var(--seh-coral); opacity: 0.55; z-index: -1; border-radius: 4px; }
-  .lede { margin-top: var(--space-5); font-size: var(--text-base); line-height: 1.7; color: var(--text-secondary); max-width: 28em; }
-  .lede b { color: var(--seh-forest); }
-  .hero-acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-  .btn-go.big { min-height: 64px; padding: 0 2rem; font-size: var(--text-base); }
-  .btn-go.big .bi :global(svg) { width: 1.4em; height: 1.4em; }
-  .hero-note { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-muted); font-style: italic; }
+  /* ── 頁首 ── */
+  .hero { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-4); padding-top: var(--space-5); }
+  .hero-main { grid-column: 1 / -1; }
+  .day { font-size: var(--text-sm); font-weight: 800; color: var(--seh-coral-deep); }
+  .hero h1 { margin-top: var(--space-2); font-size: clamp(2.5rem, 4.7vw, 4.5rem); line-height: 1.08; letter-spacing: -0.045em; }
+  .logo-in { color: var(--seh-forest); white-space: nowrap; }
+  .lede { margin-top: var(--space-4); font-size: var(--text-base); line-height: 1.5; }
+  .today-n { color: var(--seh-forest); text-decoration-thickness: 2px; text-decoration-color: var(--seh-coral); }
+  .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
+  .inspo-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ins { min-width: 0; margin-top: var(--space-6); }
+  .ins-mood { margin-bottom: var(--space-2); font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); }
+  .ins-0 { grid-column: 1 / -1; }
+  .ins-0 .ins-mood { display: none; }
+  .ins-0 :global(.spot-visual) { margin-inline: calc(var(--edge) * -1); }
+  .ins-0 :global(.spot-t) { font-size: var(--text-lg); }
+  .ins-1 { grid-column: 1 / 4; }
+  .ins-2 { grid-column: 4 / 7; margin-top: var(--space-8); }
+  .ins-3 { grid-column: 1 / -1; }
+  .ins-3 :global(.spot) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: end; }
+  .hero :global(.spot-b), .hero :global(.spot-tags) { display: none; }
 
-  .inspo { position: relative; display: flex; flex-direction: column; padding: var(--space-6) var(--space-4) var(--space-4); background: var(--seh-forest); border-radius: calc(var(--seh-radius) * 1.6); }
-  .inspo-k { position: absolute; top: -0.9em; left: var(--space-5); padding: 0.25em 0.9em; border-radius: 999px; background: var(--seh-sun); font-size: var(--text-sm); font-weight: 800; transform: rotate(-3deg); }
-  /* 四個一樣高，平均分配右欄高度 */
-  .inspo-list { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--space-3); }
-  .ins {
-    display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: var(--space-4); height: 100%;
-    padding: var(--space-3); border-radius: var(--seh-radius); background: var(--seh-card); text-decoration: none; color: var(--text-primary);
-    transition: transform 0.2s;
-  }
-  .ins:hover { transform: translateX(4px); }
-  .ins:hover .ins-t { color: var(--color-link); }
-  .ins-ico { display: grid; place-items: center; width: 76px; height: 76px; border-radius: var(--seh-radius-sm); }
-  .ins-ico :global(svg) { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ins-body { display: grid; gap: 2px; min-width: 0; }
-  .ins-mood { font-size: var(--text-xs); font-weight: 700; color: var(--seh-coral-deep); }
-  .ins-t { font-size: var(--text-xs); font-weight: 800; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-  .ins-m { font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* ── 個人化 ── */
   .pick { scroll-margin-top: 80px; }
 
+  /* ── 檔期：海報牆 ── */
+  .season { margin-top: 3.75rem; padding-block: var(--space-7); background: var(--seh-forest); color: var(--seh-card); }
+  .sn-day { font-size: clamp(6rem, 21vw, 17rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.07em; color: var(--seh-coral); margin-left: -0.04em; max-width: none; }
+  .sn-hd h2 { margin-top: var(--space-5); }
+  .season .go-all { color: var(--seh-card); }
+  /* 每張一樣高、寬度照原比例，左右滑；電腦上也滑，露出下一張 */
+  .sn-wall { --h: 15rem; display: flex; gap: var(--space-4); list-style: none; margin: var(--space-6) 0 0; padding: 0 var(--edge) var(--space-3);
+             overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: thin; scrollbar-color: var(--seh-sage) transparent; }
+  .sn-wall li { flex: none; width: calc(var(--r) * var(--h)); min-width: 10rem; scroll-snap-align: start; }
+  .sn-wall a, .sn-list a { text-decoration: none; }
+  .sn-img { display: flex; align-items: flex-end; height: var(--h); }
+  .sn-img :global(img) { width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom; }
+  .sn-t { display: block; margin-top: var(--space-3); font-size: var(--text-xs); font-weight: 800; line-height: 1.4; }
+  .sn-m { display: block; margin-top: 2px; font-size: var(--text-xs); color: var(--seh-forest-weak); }
+  .sn-wall a:hover .sn-t, .sn-list a:hover span { text-decoration: underline; text-decoration-color: var(--seh-coral); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .sn-list { list-style: none; margin-top: var(--space-5); display: grid; column-gap: var(--space-7); }
+  .sn-list a { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0 var(--space-3); padding-block: var(--space-3); border-top: 1px solid oklch(1 0 0 / 0.22); font-size: var(--text-xs); }
+  .sn-list time, .sn-list span { font-weight: 700; }
+  .sn-list em { grid-column: 2; font-style: normal; color: var(--seh-forest-weak); }
+
+  /* 手機先列 3 個，其餘在「看全部」；今晚先列 5 個 */
+  @media (max-width: 639.98px) { .sn-list li:nth-child(n+4) { display: none; } .nt :global(li:nth-child(n+6)) { display: none; } }
+
+  /* ── 今晚：時刻表 ── */
+  .nt-fig { margin: var(--space-5) 0 0; }
+  .nt-fig > span { position: relative; display: block; }
+  .nt-fig :global(img) { width: 100%; }
+  .nt-fig :global(.ph-tag) { display: none; }
+  .nt-fig figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--text-secondary); }
+  .nt { list-style: none; margin: var(--space-5) 0 0; padding: 0; }
+  .nt :global(li) { border-top: 2px solid var(--seh-ink); }
+  .nt :global(li.same) { border-top: 1px solid var(--border-subtle); }
+  .nt :global(li.same .nt-time) { visibility: hidden; }
+  .nt :global(a) { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 0 var(--space-3); padding-block: var(--space-3) var(--space-4); text-decoration: none; }
+  .nt :global(.nt-time) { font-size: var(--text-lg); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--seh-coral-deep); }
+  .nt :global(.nt-t) { display: block; font-size: var(--text-sm); font-weight: 800; line-height: 1.4; }
+  .nt :global(.nt-m) { display: block; margin-top: 2px; font-size: var(--text-xs); color: var(--text-secondary); }
+  .nt :global(.nt-c) { display: none; font-size: var(--text-xs); color: var(--text-muted); }
+  .nt :global(a:hover .nt-t) { color: var(--color-link); text-decoration: underline; text-decoration-color: var(--seh-coral); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+  /* ── 週末：大小錯開 ── */
+  .wk-hd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 var(--space-4); }
+  .wk-date { grid-column: 1 / -1; font-size: var(--text-sm); font-weight: 800; color: var(--seh-coral-deep); font-variant-numeric: tabular-nums; }
+  .wk-grid { --h: 13rem; display: flex; gap: var(--space-4); margin: var(--space-5) calc(var(--edge) * -1) 0; padding: 0 var(--edge) var(--space-3); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .wk-grid :global(.spot) { flex: none; width: calc(var(--r) * var(--h)); min-width: 11rem; max-width: 84vw; scroll-snap-align: start; }
+  .wk-grid :global(.spot-visual) { height: var(--h); display: flex; align-items: flex-end; }
+  .wk-grid :global(.spot-visual img) { max-height: 100%; object-fit: contain; object-position: left bottom; }
+  .wk-grid :global(.spot-b), .wk-grid :global(.spot-tags) { display: none; }
+
   /* ── 編輯選讀 ── */
-  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
-  .ed-list a { display: grid; gap: var(--space-2); height: 100%; padding: var(--space-5); text-decoration: none; background: var(--seh-card); border-radius: var(--seh-radius); box-shadow: var(--seh-shadow); }
-  .ed-no { font-size: var(--text-2xl); font-weight: 800; color: var(--seh-coral); line-height: 1; }
+  .sec-hd .sec-sub { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--text-secondary); }
+  .ed-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-5); }
+  .ed-list a { display: grid; gap: var(--space-1); text-decoration: none; padding-top: var(--space-3); border-top: 2px solid var(--seh-ink); }
+  .ed-no { font-size: var(--text-lg); font-weight: 800; color: var(--seh-coral-deep); line-height: 1; }
   .ed-t { font-size: var(--text-sm); font-weight: 800; line-height: 1.4; }
-  .ed-note { font-size: var(--text-xs); border-left: 3px solid var(--seh-coral); padding-left: var(--space-3); }
+  .ed-note { font-size: var(--text-xs); }
   .ed-p { font-size: var(--text-xs); color: var(--text-muted); }
 
-  /* ── 即將結束 ── */
-  .end-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-  .end-list a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--space-4); align-items: baseline; height: 100%; padding: var(--space-4) var(--space-5); text-decoration: none; background: var(--seh-card); border-radius: var(--seh-radius-sm); box-shadow: var(--seh-shadow); }
-  .end-left { grid-row: span 2; align-self: center; padding: 0.3em 0.7em; border-radius: 999px; background: var(--seh-coral-weak); color: var(--seh-coral-deep); font-size: var(--text-xs); font-weight: 800; white-space: nowrap; }
-  .end-t { font-size: var(--text-xs); font-weight: 800; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .end-p { font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .end-list a:hover .end-t { color: var(--color-link); }
+  /* ── 快要結束：整塊珊瑚色，天數放大 ── */
+  .ending { margin-top: 3.75rem; padding-block: var(--space-7); background: var(--seh-coral); color: var(--seh-ink); }
+  .end-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; }
+  .end-list a { display: grid; gap: 2px; padding-block: var(--space-4); border-top: 2px solid var(--seh-ink); text-decoration: none; }
+  .end-left { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .end-t { font-size: var(--text-sm); font-weight: 700; line-height: 1.4; }
+  .end-p { font-size: var(--text-xs); }
+  .end-list a:hover .end-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
-  /* ── 主題 ── */
-  .themes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
-  /* 左邊文字、右邊插圖，各自一欄，字不會壓到圖；六張一樣高 */
-  .theme {
-    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 72px; grid-template-rows: auto 1fr auto;
-    column-gap: var(--space-4); row-gap: var(--space-1); height: 100%; min-height: 10rem;
-    padding: var(--space-5); text-decoration: none; border-radius: var(--seh-radius); transition: transform 0.2s;
-  }
-  .theme-ico { grid-column: 2; grid-row: 1 / 3; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: oklch(1 0 0 / 0.45); }
-  .theme-ico :global(svg) { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .theme.tone-forest .theme-ico { background: oklch(1 0 0 / 0.14); }
-  .theme.tone-plain .theme-ico { background: var(--bg-surface); color: var(--seh-forest); }
-  .theme-k { grid-column: 1; }
-  .theme-d { grid-column: 1; align-self: start; }
-  .theme:hover { transform: translateY(-3px) rotate(-0.5deg); }
-  .theme-k { font-size: var(--text-lg); font-weight: 800; }
-  .theme-d { font-size: var(--text-xs); }
-  .theme-go { grid-column: 1; grid-row: 3; font-size: var(--text-lg); font-weight: 800; line-height: 1; transition: transform 0.2s; }
-  .theme:hover .theme-go { transform: translateX(4px); }
-  .theme.tone-plain { background: var(--seh-card); box-shadow: var(--seh-shadow); }
+  /* ── 心情：六張直幅 ── */
+  .themes { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+  .theme { display: block; text-decoration: none; }
+  .theme-img { display: block; overflow: hidden; aspect-ratio: 3 / 4; background: var(--bg-overlay); }
+  .theme-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .theme:hover .theme-img img { transform: scale(1.04); }
+  .theme-k { display: block; margin-top: var(--space-2); font-size: var(--text-xs); font-weight: 800; line-height: 1.3; }
+  .theme-d { display: none; margin-top: 2px; font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.4; }
+  .theme-cap { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-muted); max-width: none; }
 
-  /* ── 深入探索 ── */
-  .deep { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-3) var(--space-6); padding: var(--space-6); margin-top: var(--space-9); border-radius: var(--seh-radius); background: var(--bg-surface); }
-  .deep-h { font-size: var(--text-sm); font-weight: 800; }
-  .deep-search { display: flex; gap: var(--space-2); }
-  .deep-search input { flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--space-4); font: inherit; font-size: var(--text-xs); border: var(--hairline) solid var(--border-subtle); border-radius: 999px; background: var(--seh-card); color: var(--text-primary); }
-  .deep-search button { min-height: 48px; padding: 0 var(--space-5); font: inherit; font-size: var(--text-xs); font-weight: 800; border: 0; border-radius: 999px; background: var(--seh-forest); color: var(--seh-card); cursor: pointer; }
-  .deep-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
-  .deep-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-xs); color: var(--text-secondary); }
+  /* ── 搜尋 ── */
+  .deep-search { display: flex; align-items: flex-end; gap: var(--space-3); margin-top: var(--space-4); border-bottom: 3px solid var(--seh-ink); }
+  .deep-search input { flex: 1; min-width: 0; min-height: 60px; padding: 0; font: inherit; font-size: var(--text-base); border: 0; background: none; color: var(--text-primary); border-radius: 0; }
+  .deep-search input::placeholder { color: var(--text-muted); opacity: 1; }
+  .deep-search:focus-within { border-color: var(--seh-coral-deep); }
+  .deep-search button { min-height: 60px; padding: 0 var(--space-2); font: inherit; font-size: var(--text-base); font-weight: 800; border: 0; background: none; color: var(--seh-forest); cursor: pointer; }
+  .deep-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); max-width: none; }
+  .deep-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 700; color: var(--seh-forest); }
 
   /* ── 頁尾 ── */
-  .site-ft { margin-top: var(--space-9); background: var(--seh-forest); color: var(--seh-card); }
-  .ft-in { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-7); padding-block: var(--space-8); }
-  .ft-logo { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .site-ft { margin-top: var(--space-8); background: var(--seh-forest); color: var(--seh-card); }
+  .ft-in { display: grid; gap: var(--space-5); padding-block: var(--space-7); }
+  .ft-logo { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
   .ft-logo span { color: var(--seh-coral); }
   .ft-slogan { margin-top: var(--space-3); font-size: var(--text-sm); font-weight: 800; }
   .ft-brand p:not(.ft-logo):not(.ft-slogan) { margin-top: var(--space-3); font-size: var(--text-xs); line-height: 1.7; color: var(--seh-forest-weak); }
-  .ft-brand a { color: var(--seh-sun); text-decoration: none; font-weight: 700; }
-  .ft-col h2 { font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.06em; }
-  .ft-col ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
-  .ft-col a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--text-xs); color: var(--seh-forest-weak); text-decoration: none; }
-  .ft-col a:hover { color: var(--seh-sun); }
+  .ft-brand a { color: var(--seh-card); font-weight: 700; }
+  .ft-col h2 { font-size: var(--text-xs); font-weight: 800; }
+  .ft-col ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+  .ft-col a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-xs); color: var(--seh-forest-weak); text-decoration: none; }
+  .ft-col a:hover { color: var(--seh-card); text-decoration: underline; }
 
-  @media (max-width: 1024px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ft-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .ft-brand { grid-column: 1 / -1; }
+  @media (min-width: 640px) {
+    .themes { gap: var(--space-5) var(--space-4); } .theme-img { aspect-ratio: 4 / 3; } .theme-k { font-size: var(--text-sm); } .theme-d { display: block; }
+    .sn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ins-1 { grid-column: 1 / 3; } .ins-2 { grid-column: 3 / 5; margin-top: var(--space-8); } .ins-3 { grid-column: 5 / 7; }
+    .ins-3 :global(.spot) { display: block; }
+    .nt :global(a) { grid-template-columns: 7rem minmax(0, 1fr) auto; }
+    .nt :global(.nt-c) { display: block; padding-top: 0.3em; }
   }
-  @media (max-width: 760px) {
-    .hero { padding-top: var(--space-5); }
-    .lede { font-size: var(--text-sm); }
-    .hero-acts > * { flex: 1 1 auto; white-space: nowrap; }
-    .btn-go.big { min-height: 60px; padding: 0 1.4rem; font-size: var(--text-sm); }
-    .sec { padding-top: var(--space-8); }
-    .sec-hd.row { flex-direction: column; align-items: flex-start; gap: 0; }
-    .spot-row { grid-auto-columns: 78%; gap: var(--space-4); }
-    .end-list, .themes { grid-template-columns: minmax(0, 1fr); }
-    .theme { min-height: 0; grid-template-columns: minmax(0, 1fr) 60px; }
-    .theme-ico { width: 60px; height: 60px; }
-    .deep { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
-    .ft-in { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-    .ft-col a { min-height: 44px; }
+
+  @media (min-width: 900px) {
+    .sec { padding-top: var(--space-9); }
+    .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); padding-top: var(--space-6); }
+    .hero-main { grid-column: 1 / 6; grid-row: 1; align-self: start; padding-top: var(--space-5); }
+    .lede { font-size: var(--text-lg); margin-top: var(--space-5); }
+    .btn-go.big { min-height: 72px; font-size: var(--text-base); }
+    /* 大圖貼到視窗右緣；另外三張從左下往上補，跟大圖的底邊錯開 */
+    .ins-0 { grid-column: 6 / -1; grid-row: 1 / 3; margin-top: 0; }
+    .ins-0 :global(.spot-visual) { margin-inline: 0; margin-right: min(calc(var(--space-6) * -1), calc((var(--shell) - 100vw) / 2)); }
+    .ins-0 :global(.spot-visual img) { width: 100%; max-height: 33rem; object-fit: cover; }
+    .ins-1 { grid-column: 1 / 5; grid-row: 2 / 4; align-self: end; margin-top: var(--space-6); }
+    .ins-2 { grid-column: 6 / 9; grid-row: 3; margin-top: var(--space-6); }
+    .ins-3 { grid-column: 9 / 13; grid-row: 3; margin-top: var(--space-8); }
+    .ins-1 :global(img), .ins-2 :global(img), .ins-3 :global(img) { max-height: 24rem; object-fit: contain; object-position: left top; }
+
+    .season { margin-top: var(--space-9); padding-block: var(--space-8); }
+    .sn-hd { display: flex; align-items: flex-end; gap: var(--space-7); }
+    .sn-hd h2 { margin-top: 0; }
+    .sn-wall { --h: 22rem; gap: var(--space-5); padding-inline: max(var(--space-6), calc((100vw - var(--shell)) / 2 + var(--space-6))); scroll-padding-inline: max(var(--space-6), calc((100vw - var(--shell)) / 2 + var(--space-6))); }
+
+    .night { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
+    .nt-side { position: sticky; top: 6rem; }
+    .nt { margin-top: 0; }
+    .nt :global(a) { grid-template-columns: 8.5rem minmax(0, 1fr) auto; padding-block: var(--space-4); }
+    .nt :global(.nt-time) { font-size: var(--text-xl); }
+
+    .wk-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-7) var(--space-5); margin-inline: 0; padding: 0; overflow: visible; align-items: start; }
+    .wk-grid :global(.spot) { width: auto; min-width: 0; max-width: none; }
+    .wk-grid :global(.spot-visual) { height: auto; display: block; }
+    .wk-grid :global(.spot-visual img) { width: 100%; max-height: 34rem; object-position: left top; }
+    .wk-grid :global(.spot:nth-child(1)) { grid-column: 1 / 7; }
+    .wk-grid :global(.spot:nth-child(2)) { grid-column: 8 / 12; margin-top: calc(var(--space-8) * -1); }
+    .wk-grid :global(.spot:nth-child(3)) { grid-column: 1 / 5; }
+    .wk-grid :global(.spot:nth-child(4)) { grid-column: 5 / 9; margin-top: var(--space-7); }
+    .wk-grid :global(.spot:nth-child(5)) { grid-column: 9 / 13; margin-top: calc(var(--space-6) * -1); }
+    .wk-hd { width: 50%; }
+
+    .ed-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ending { margin-top: var(--space-9); padding-block: var(--space-8); }
+    .end-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-7); }
+    .end-list { margin-top: 0; }
+    .end-list a { grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--space-5); align-items: baseline; }
+    .end-left { grid-row: span 2; font-size: var(--text-xl); }
+
+    .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+    .theme-img { aspect-ratio: 5 / 8; }
+    .themes li:nth-child(even) { margin-top: var(--space-7); }
+    .deep h2 { margin-bottom: var(--space-3); }
+    .deep-search input, .deep-search button { min-height: 80px; font-size: var(--text-xl); }
+    .ft-in { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
+    .ft-col ul { display: block; }
+    .ft-col a { min-height: 36px; }
   }
 </style>

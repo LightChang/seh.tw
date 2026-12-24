@@ -10,7 +10,8 @@
 import { midnight, hhmm, WD, dayGap, esc } from './format.mjs';
 import { weekendOf, cityShort } from './hubs.mjs';
 import { distanceM } from './explore-nearby.mjs';
-import { iconSvg, catIcon } from './icons.mjs';
+import { iconSvg } from './icons.mjs';
+import { decodeEntities } from './entities.mjs';
 export { iconSvg };
 
 const MIN = 60000;
@@ -139,41 +140,60 @@ export function pickOne(list, { rng = Math.random, avoid = new Set(), top = 40 }
 export const distText = (m) => (m == null ? '' : m < 1000 ? `${Math.round(m / 50) * 50} 公尺` : `${(m / 1000).toFixed(1)} 公里`);
 
 // ── 卡片 ───────────────────────────────────────────────
-// 沒有活動照片（授權未確認）：主視覺是類型色塊＋線條圖示＋大字時間。
-// 之後有照片時放進 .spot-visual，其餘不變。
-const TONE = { solo: 'sage', friends: 'coral', escape: 'forest', different: 'sun' };
+// 照片由 photos.mjs 的 pickPhoto 決定，照原比例放（海報不裁）；場館照與類型照把「拍的是哪裡」印在照片上。
 
+/** <img>。lead 是頁首大圖：優先載入；有大檔的用 srcset。 */
+export function photoHtml(p, { lead = false, sizes = '' } = {}) {
+  if (!p) return '';
+  const set = p.large ? ` srcset="${p.src} ${p.w}w, ${p.large} 1080w" sizes="${sizes || '(min-width: 900px) 640px, 100vw'}"` : '';
+  return `<img src="${p.src}"${set} alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />${p.label ? `<span class="ph-tag">${esc(p.label)}</span>` : ''}`;
+}
+
+export const itemHref = (it) => (it.k === 'heritage' ? '/heritage/' : '/event/') + encodeURIComponent(it.s);
 
 /**
  * 卡片 HTML。entry 是推薦入口（GA 事件的 method，用來比較各入口的轉換）。
- * 建置端（首頁 SSR）與前端用同一份，兩邊長得一樣。
+ * 建置端（首頁 SSR）與前端用同一份，兩邊長得一樣。photo 沒給就是沒有照片，改用大字時間。
  */
-export function cardHtml({ it, av, dist }, { entry = '', now = Date.now() } = {}) {
+export function cardHtml({ it, av, dist }, { entry = '', now = Date.now(), photo = null, lead = false, sizes = '' } = {}) {
   const her = it.k === 'heritage';
-  const href = her ? `/heritage/${encodeURIComponent(it.s)}` : `/event/${encodeURIComponent(it.s)}`;
-  const icon = her ? 'roof' : catIcon(it.c);
-  const tone = TONE[it.m?.find((m) => TONE[m])] ?? 'plain';
-  const tags = [
-    it.c && `<span class="spot-tag" data-cat="${esc(her ? '文化景點' : it.c)}">${esc(her ? '文化景點' : it.c)}</span>`,
+  const cat = her ? '文化景點' : it.c;
+  const meta = [
+    cat && `<span class="spot-cat">${esc(cat)}</span>`,
     it.f === true && '<span class="tag-free">免費</span>',
     dist != null && `<span class="spot-dist">${distText(dist)}</span>`,
   ].filter(Boolean).join('');
-  return `<a class="spot" href="${href}" data-goal="event_open" data-method="${esc(entry)}">
-  <span class="spot-visual tone-${tone}">${iconSvg(icon)}<span class="spot-when">${esc(whenLabel(av, now))}</span></span>
+  const when = esc(whenLabel(av, now));
+  return `<a class="spot${photo ? '' : ' no-ph'}" href="${itemHref(it)}" data-goal="event_open" data-method="${esc(entry)}"${photo ? ` data-ph="${esc(photo.id)}" style="--r:${(photo.w / photo.h).toFixed(3)}"` : ''}>
+  <span class="spot-visual">${photo ? photoHtml(photo, { lead, sizes }) : `<b>${when}</b>`}</span>
   <span class="spot-body">
-    <span class="spot-tags">${tags}</span>
+    <span class="spot-when">${when}</span>
     <span class="spot-t">${esc(it.t)}</span>
-    <span class="spot-b">${esc(it.b)}</span>
     <span class="spot-p">${esc([it.v, cityShort(it.ci ?? '')].filter(Boolean).join('・'))}</span>
+    ${it.b ? `<span class="spot-b">${esc(it.b)}</span>` : ''}
+    <span class="spot-tags">${meta}</span>
   </span>
 </a>`;
 }
 
+/** 今晚的時刻表：同一個時刻只印一次。rows 是 match() 的結果，依時間排好。 */
+export function nightHtml(rows, { entry = '', now = Date.now() } = {}) {
+  let last = '';
+  return rows.map(({ it, av }) => {
+    const t = av.kind === 'timed' ? hhmm(av.at) : '今晚';
+    const same = t === last;
+    last = t;
+    return `<li${same ? ' class="same"' : ''}><a href="${itemHref(it)}" data-goal="event_open" data-method="${esc(entry)}">
+  <time class="nt-time">${t}</time>
+  <span class="nt-body"><span class="nt-t">${esc(it.t)}</span><span class="nt-m">${esc([it.v, cityShort(it.ci ?? '')].filter(Boolean).join('・'))}</span></span>
+  <span class="nt-c">${esc(it.c)}${it.f === true ? '・免費' : ''}</span>
+</a></li>`;
+  }).join('');
+}
+
 /** 來源說明的第一句，當卡片上的一句話。只截取、不改寫。 */
 export function blurbOf(text = '') {
-  const s = String(text)
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&(nbsp|amp|hellip|quot|lt|gt);/g, (m, n) => ({ nbsp: ' ', amp: '&', hellip: '…', quot: '"', lt: '<', gt: '>' }[n]))
+  const s = decodeEntities(String(text).replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ').trim();
   if (!s) return '';
   const first = s.split(/(?<=[。！？!?])/)[0].trim();
