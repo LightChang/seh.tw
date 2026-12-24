@@ -17,7 +17,7 @@ description: |-
   
    「Kinetic Light是一個由障礙者為障礙者創作的障礙藝術團體，其對可及性的倫理與美學思考極為細膩且完整。」—— Brian SEIBERT《紐約時報》
   
-   「障礙者的身體經驗與觀點界定了 Kinetic Light 的作品&hellip;&hellip;儘管所有觀眾都受到歡迎，這個團體的創作是專為障礙者而存在。」—— Margaret FUHRER《紐約時報》
+   「障礙者的身體經驗與觀點界定了 Kinetic Light 的作品……儘管所有觀眾都受到歡迎，這個團體的創作是專為障礙者而存在。」—— Margaret FUHRER《紐約時報》
   
   穿梭於舞蹈、現場音樂與障礙藝術（disability art）之間，我們試著感知一種未來的關係。
   
@@ -181,7 +181,7 @@ description: |-
   
   公關暨行銷聯絡人｜Mariclare HULBERT
   
-  Kinetic Light 演出經紀代表｜Sandy GARCIA, C&iacute;a Artists Management
+  Kinetic Light 演出經紀代表｜Sandy GARCIA, Cía Artists Management
   
   共製暨首演單位：國家表演藝術中心衛武營國家藝術文化中心
   

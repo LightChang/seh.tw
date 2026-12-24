@@ -15,7 +15,7 @@ description: |-
   
   
   
-  &mdash;必看亮點&mdash;
+  —必看亮點—
   
   ⭐大型山谷、瀑布沉浸環繞
   

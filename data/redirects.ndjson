@@ -91,6 +91,7 @@
 {"from":"/venue/臺北表演藝術中心-11樓排練場1","to":"/venue/11樓排練場1","reason":"merged","at":"2026-10-29"}
 {"from":"/venue/臺北表演藝術中心-11樓排練場2","to":"/venue/11樓排練場2","reason":"merged","at":"2026-10-29"}
 {"from":"/venue/臺北表演藝術中心-11樓排練場4","to":"/venue/11樓排練場4","reason":"merged","at":"2026-10-29"}
+{"from":"/venue/臺南市圖書館新總館3樓北側展示區","to":"/city/臺南市","reason":"city","at":"2026-12-25"}
 {"from":"/venue/臺南市奇美博物館","to":"/venue/奇美博物館","reason":"merged","at":"2026-10-10"}
 {"from":"/venue/臺南市總爺藝文中心","to":"/venue/總爺藝文中心","reason":"merged","at":"2026-10-10"}
 {"from":"/venue/花蓮縣壽豐鄉考古博物館","to":"/venue/花蓮縣考古博物館","reason":"merged","at":"2026-10-29"}

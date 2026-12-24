@@ -57,7 +57,7 @@ description: |-
   
   作品資訊
   
-  尺寸： &Oslash; 12m x 10.35m (H) x 2座
+  尺寸： Ø 12m x 10.35m (H) x 2座
   
   材質： FRP中圓浪板、鷹架、PC中圓浪板、泡泡機械裝置
 sessions: 

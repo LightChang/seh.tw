@@ -10,25 +10,25 @@ description: |-
   
    演出曲目
   
-  Bohemian Rhapsody- Freddie Mercury / Queen 佛萊迪&middot;墨裘瑞／皇后合唱團
+  Bohemian Rhapsody- Freddie Mercury / Queen 佛萊迪·墨裘瑞／皇后合唱團
   
-  Buffet Philosophy- Peter Eldridge 彼得&middot;埃爾德里奇
+  Buffet Philosophy- Peter Eldridge 彼得·埃爾德里奇
   
-  Just One of Those Things- Cole Porter 科爾&middot;波特
+  Just One of Those Things- Cole Porter 科爾·波特
   
   Love You Madly- Duke Ellington 艾靈頓公爵
   
-  Lovely Day- Bill Withers 比爾&middot;威瑟斯
+  Lovely Day- Bill Withers 比爾·威瑟斯
   
-  Me and Julio, Down By the Schoolyard- Paul Simon 保羅&middot;賽門
+  Me and Julio, Down By the Schoolyard- Paul Simon 保羅·賽門
   
-  Moment's Notice- John Coltrane 約翰&middot;柯川
+  Moment's Notice- John Coltrane 約翰·柯川
   
-  One Man's Ceiling is Another Man's Floor- Paul Simon 保羅&middot;賽門
+  One Man's Ceiling is Another Man's Floor- Paul Simon 保羅·賽門
   
-  Sing, Sing, Sing- Louis Prima / Benny Goodman 路易斯&middot;普里馬／班尼．固德曼
+  Sing, Sing, Sing- Louis Prima / Benny Goodman 路易斯·普里馬／班尼．固德曼
   
-  Stardust- Hoagy Carmichael 霍奇&middot;卡麥可
+  Stardust- Hoagy Carmichael 霍奇·卡麥可
   
    演出暨製作團隊
   

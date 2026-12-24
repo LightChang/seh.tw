@@ -37,11 +37,11 @@ description: |-
   
    吳政原
   
-   Claude-Michel SCH&Ouml;NBERG / Herbert KRETZMER: 〈Bring Him Home〉，選自《悲慘世界》
+   Claude-Michel SCHÖNBERG / Herbert KRETZMER: 〈Bring Him Home〉，選自《悲慘世界》
   
    王家盈
   
-   Claude-Michel SCH&Ouml;NBERG / Herbert KRETZMER: 〈I Dreamed A Dream〉，選自《悲慘世界》
+   Claude-Michel SCHÖNBERG / Herbert KRETZMER: 〈I Dreamed A Dream〉，選自《悲慘世界》
   
    林俊忠
   
@@ -53,7 +53,7 @@ description: |-
   
    洪孟君
   
-   Brendan GRAHAM / Rolf L&Oslash;VLAND: 〈You Raise Me Up〉
+   Brendan GRAHAM / Rolf LØVLAND: 〈You Raise Me Up〉
   
    林子晴
   
@@ -93,7 +93,7 @@ description: |-
   
   鋼琴｜王庭悅
   
-  畢業於國立臺北藝術大學，在臺期間鋼琴先後師事廖珮如、王毓璨、李皚莉老師、宋允鵬教授，聲樂伴奏師事謝欣容老師。2022年於國立維也納音樂暨表演藝術大學（Universit&auml;t f&uuml;r Musik und darstellende Kunst Wien)畢業取得聲樂伴奏碩士學位(Masterstudium Klavier-Vokalbegleitung)，於奧地利師事Prof. Markus Hadulla、王靜敏老師。求學期間亦曾參與多次大師班，如王佩瑤、Ren&eacute;e Fleming 、David Selig、Siegfried Mauser、Heltmut Deutsch等。
+  畢業於國立臺北藝術大學，在臺期間鋼琴先後師事廖珮如、王毓璨、李皚莉老師、宋允鵬教授，聲樂伴奏師事謝欣容老師。2022年於國立維也納音樂暨表演藝術大學（Universität für Musik und darstellende Kunst Wien)畢業取得聲樂伴奏碩士學位(Masterstudium Klavier-Vokalbegleitung)，於奧地利師事Prof. Markus Hadulla、王靜敏老師。求學期間亦曾參與多次大師班，如王佩瑤、Renée Fleming 、David Selig、Siegfried Mauser、Heltmut Deutsch等。
   
   曾受邀擔任多部歌劇製作之鋼琴排練與演出，如2012年臺北市立交響樂團歌劇製作—雷翁卡瓦洛《丑角》與馬斯卡尼《鄉村騎士》、2013年年臺北藝術大學歌劇製作—貝里尼《夢遊女》、2016年國家兩廳院歌劇製作-洪伯定克《糖果屋》、2016年台北市立交響樂團歌劇製作—奧福《聰明的女人》、2018年國家兩廳院歌劇製作《三隻小豬&木偶奇遇記》及2019年曾於德國雷根斯堡劇院（Theater Regensburg )擔任音樂劇《Chess》鋼琴排練、2022年國立維也納音樂暨表演藝術大學歌劇製作—普契尼《波西米亞人》。2019年曾在維也納Residenzorchester擔任樂手並多次於維也納Konzerthaus演出，旅歐期間亦多次參與好海洋藝術音樂會並於德國多個城市演出。2022年受聲樂家協會邀請，於《為．參拾而歌》系列音樂會在國家音樂廳及國家演奏廳演出。2022年受邀於時間藝術工作坊，參與《我們的20年代》並於國立實驗劇場演出。2023受夜鶯基金會邀請，參與《丑角．弄臣 歌劇選粹音樂會》演出。2023年受邀擔任衛武營國家藝術文化中心製作【衛武營五週年慶】Open House《武營歐普拉 Let's Opera》之鋼琴合作。2024年受邀擔任臺中國家歌劇院製作—歌劇院沙龍《焦元溥瘋歌劇》之鋼琴合作。2024至2026年受邀擔任衛武營國家藝術文化中心製作—全民美聲 Melody for All之鋼琴合作。
   
