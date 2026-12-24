@@ -69,3 +69,15 @@ test('告警：滿 2 天才報，附筆數；已登記修不了的不進 alerts'
   assert.match(alerts.join('\n'), /停更 2 天/);
   assert.equal(known.length, 1);
 });
+
+test('縮水沿用：這次的照收，上次有這次沒有且還沒結束的帶著，已結束的不帶', async () => {
+  const { carryOverOngoing } = await import('../transform/shrink.mjs');
+  const row = (i, d) => ({ UID: `u${i}`, title: `t${i}`, endDate: d });
+  const prev = [row(1, '2027-03-01'), row(2, '2026-12-01'), row(3, '2027-01-10'), row(4, '2027-02-01')];
+  const next = [{ ...row(1, '2027-03-05') }, row(5, '2027-04-01')];
+  const m = carryOverOngoing(prev, next, '2026-12-25');
+  assert.equal(m.carried, 2);
+  assert.deepEqual(m.rows.map((r) => r.UID), ['u1', 'u5', 'u3', 'u4']);
+  assert.equal(m.rows[0].endDate, '2027-03-05');
+  assert.equal(carryOverOngoing(prev, [], '2026-12-25'), null);
+});

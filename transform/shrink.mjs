@@ -41,3 +41,19 @@ export function diagnoseShrink(prevRows, nextRows, today) {
     : '還沒結束的也少了，多半是這次沒抓完整，或來源改版';
   return { ...base, prevOngoing: ongoing.length, missingOngoing: missing, guess };
 }
+
+/**
+ * 縮水時的沿用（2026-12-25）：這次抓到的照收，上次有、這次沒有、而且還沒結束的那幾筆沿用到活動結束。
+ * 文化部 12-21 起整個少了 OPENTIX 一家供稿（656 筆未來場次），整份擋下會連其他供稿的新活動也進不來。
+ * 沿用的筆到了結束日就不再帶，所以來源真的停供時會自己收斂，不會永遠留著。
+ * 認不出識別碼、或上一份看不出日期時回 null（照舊整份擋下）。
+ * @returns {{rows: object[], carried: number}|null}
+ */
+export function carryOverOngoing(prevRows, nextRows, today) {
+  if (!nextRows.length) return null;
+  const key = identityKey(prevRows, nextRows);
+  if (!key) return null;
+  const have = new Set(nextRows.map((r) => r[key]));
+  const keep = prevRows.filter((r) => !have.has(r[key]) && (lastDate(r) ?? '') >= today);
+  return { rows: [...nextRows, ...keep], carried: keep.length };
+}

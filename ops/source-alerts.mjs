@@ -30,7 +30,7 @@ export function sourceAlerts({ state = {}, quarantine = {}, known = {}, today })
     if (st.shrink) {
       const s = st.shrink, n = days(s.since, today);
       if (n >= ALERT_DAYS) {
-        push(id, `被縮水保護擋下 ${n} 天（自 ${s.since}），原本 ${s.prev} 筆、這次 ${s.count} 筆`
+        push(id, (s.carried != null ? `來源變少 ${n} 天（自 ${s.since}），這次的更新照收、另沿用 ${s.carried} 筆還沒結束的舊資料；` : `被縮水保護擋下 ${n} 天（自 ${s.since}），`) + `原本 ${s.prev} 筆、這次 ${s.count} 筆`
           + (s.prevOngoing == null ? '' : `；原本未結束 ${s.prevOngoing} 筆，其中 ${s.missingOngoing} 筆這次沒有`) + `。${s.guess}`);
       }
     } else if ((st.consecutiveFailures ?? 0) >= FAIL_ALERT) {

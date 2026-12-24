@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flagValues } from './cli-args.mjs';
-import { diagnoseShrink } from './shrink.mjs';
+import { diagnoseShrink, carryOverOngoing } from './shrink.mjs';
 
 // SEH_ROOT 讓這一層可以在隔離的資料夾跑（test/pipeline.test.mjs 用）。
 // 各階段都讀寫檔案，不能在正式資料上測——測試會改到 data/ 與 src/data/。
@@ -190,8 +190,9 @@ async function fetchOne(src, st, now) {
       applyOutcome(st, 'unchanged', now);
       return { id: meta.id, outcome: 'unchanged', via: '304', ms: Date.now() - t0 };
     }
-    const records = await src.fetchRaw();
+    let records = await src.fetchRaw();
     if (!Array.isArray(records)) throw new Error('fetchRaw 沒有回傳陣列');
+    let shrinkKept = null;
 
     // 來源端逾時／限流時，script 可能回傳不完整的結果（moc-community 深分頁失敗只拿到 60/8306）。
     // 那不是「資料變少了」，是這次沒抓完，直接覆蓋會把好的快照弄不見。
@@ -204,8 +205,15 @@ async function fetchOne(src, st, now) {
       try { old = JSON.parse(await readFile(path.join(RAW_DIR, `${meta.id}.json`), 'utf-8')); } catch { /* 沒有舊 raw 可比 */ }
       const today = tzIso(now).slice(0, 10);
       st.shrink = { since: st.shrink?.since ?? today, ...diagnoseShrink(old, records, today), prev };
-      applyOutcome(st, 'failed', now);
-      return { id: meta.id, outcome: 'shrank', prev, count: records.length, error: st.lastError, ms: Date.now() - t0 };
+      // 補上還沒結束的舊筆後筆數夠，就收這次的更新（縮水狀態留著繼續告警）；不夠才整份擋下。
+      const merged = carryOverOngoing(old, records, today);
+      if (!merged || merged.rows.length < prev * SHRINK_RATIO) {
+        applyOutcome(st, 'failed', now);
+        return { id: meta.id, outcome: 'shrank', prev, count: records.length, error: st.lastError, ms: Date.now() - t0 };
+      }
+      st.shrink.carried = merged.carried;
+      shrinkKept = st.shrink;
+      records = merged.rows;
     }
 
     const body = JSON.stringify(records, null, 2);
@@ -217,9 +225,9 @@ async function fetchOne(src, st, now) {
       st.contentHash = hash;
     }
     st.recordCount = records.length;
-    delete st.shrink;
+    if (!shrinkKept) delete st.shrink;
     applyOutcome(st, changed ? 'changed' : 'unchanged', now);
-    st.lastError = null;
+    st.lastError = shrinkKept ? `來源只回 ${shrinkKept.count} 筆，沿用 ${shrinkKept.carried} 筆還沒結束的舊資料` : null;
     return { id: meta.id, outcome: changed ? 'changed' : 'unchanged', via: 'fetch', count: records.length, ms: Date.now() - t0 };
   } catch (err) {
     st.lastError = String(err?.message || err).slice(0, 300);
