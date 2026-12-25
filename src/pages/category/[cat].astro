@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import PageHero from '../../components/PageHero.astro';
-import { catIcon } from '../../lib/icons.mjs';
+import EventList from '../../components/EventList.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { splitWall } from '../../lib/event-rows.mjs';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { crumbTrail } from '../../lib/jsonld/index.mjs';
-import { flatSessions, countBy, CATEGORY_MIN, builtCatCities, builtHubs } from '../../lib/build-data.mjs';
+import { flatSessions, countBy, CATEGORY_MIN, builtCatCities, builtHubs, photoDb } from '../../lib/build-data.mjs';
 import { upcomingSessions, leadText } from '../../lib/day-lists.mjs';
 import CityFirstList from '../../components/CityFirstList.astro';
 import { cityFirst } from '../../lib/city-first.mjs';
@@ -38,37 +40,31 @@ const trail = crumbTrail([], cat);
 // 這個類型有年度時間表的話連過去（src/lib/hubs.mjs 的 YEAR_GROUPS）
 const hubs = await builtHubs();
 const yearPage = hubs.year.find((p) => !p.city && p.year === hubs.thisYear && p.group.cats.includes(cat));
+// 海報先貼成一排，其餘排時刻表（src/lib/event-rows.mjs）。先選縣市的版型要在原地篩，照順序排、只放縮圖
+const db = await photoDb();
+const usedPh = new Set();
+const main = near ? null : splitWall(rows.slice(0, 40), db, usedPh, { max: 6 });
+const nearPh = near && splitWall([...near.rows.filter((d) => d.show), ...near.running], db, usedPh, { wall: false, thumbs: 14 });
 ---
 <Base title={title} description={near ? near.description : `台灣近期的${cat}活動，共 ${rows.length} 場，可依縣市篩選。`} breadcrumbs={trail}>
   <div class="shell">
     <Nav />
-    <PageHero kicker="依類型探索" icon={catIcon(cat)} tone="sage">
+    <PageHero kicker="依類型探索" big={!near && cat.length <= 5}>
       <Breadcrumb slot="top" trail={trail} />
       <Fragment slot="title">{near ? near.h1 : cat}</Fragment>
       
-      {near ? <p class="sub">{near.lead}</p> : <p class="sub"><strong class="tabular">{rows.length}</strong> 場近期活動{yearPage && <>　<a href={`/year/${yearPage.year}/${yearPage.group.key}`}>{yearPage.year} {yearPage.group.label}時間表</a></>}</p>}
+      {near ? <p class="sub">{near.lead}</p> : yearPage && <p class="pills"><a href={`/year/${yearPage.year}/${yearPage.group.key}`}>{yearPage.year} {yearPage.group.label}時間表</a></p>}
+      {!near && <p class="ph-num" slot="num"><strong>{rows.length}</strong> 場近期活動</p>}
     </PageHero>
 
-    {near && <CityFirstList near={near} cat={cat} catCities={catCities} yearPage={yearPage} now={buildNow} />}
+    {near && <CityFirstList near={near} cat={cat} catCities={catCities} yearPage={yearPage} now={buildNow} photos={new Map(nearPh.rest.filter((x) => x.photo).map((x) => [x.d, x.photo]))} />}
 
     {!near && cities.length > 0 && (
-      <p class="cityrow">{cities.map(([c, n]) => <a href={catCities.has(`${cat}|${c}`) ? `/category/${cat}/${c}` : `/city/${c}`}>{c}<b class="tabular">{n}</b></a>)}</p>
+      <p class="cityrow">{cities.map(([c, n]) => <a href={catCities.has(`${cat}|${c}`) ? `/category/${cat}/${c}` : `/city/${c}`}>{c}<b>{n}</b></a>)}</p>
     )}
 
-    {!near && <ol class="ev-list">
-      {rows.slice(0, 40).map((d) => (
-        <li><a href={`/event/${d.slug}`}>
-          <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-          <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
-            <span class="ev-m">{[d.venue, d.city].filter(Boolean).join('　')}</span></span>
-        </a></li>
-      ))}
-    </ol>}
+    {!near && rows.length > 0 && <div class="isec"><EventList split={main} lead={(d) => leadText(d, buildNow)} meta={(d) => [d.venue, d.city].filter(Boolean).join('　')} showCat={false} /></div>}
     {rows.length === 0 && <p class="empty-note">這個分類目前沒有活動。</p>}
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .cityrow { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: var(--space-5); max-width: none; }
-  .cityrow a { display: inline-flex; gap: 0.5rem; text-decoration: none; font-size: var(--text-sm); }
-  .cityrow b { color: var(--text-muted); font-weight: 400; }
-</style>

@@ -6,10 +6,13 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import SaveShare from '../../components/SaveShare.astro';
 import PageHero from '../../components/PageHero.astro';
 import { heritageNode, crumbTrail } from '../../lib/jsonld/index.mjs';
-import { allHeritage, sessionsByVenue, indexableEvent, isIndexable } from '../../lib/build-data.mjs';
+import { allHeritage, sessionsByVenue, indexableEvent, isIndexable, photoDb } from '../../lib/build-data.mjs';
 import { heritageEvents, HERITAGE_NEARBY_M } from '../../lib/nearby-events.mjs';
 import { leadText, upcomingSessions } from '../../lib/day-lists.mjs';
-import { catVar } from '../../lib/format.mjs';
+import EventList from '../../components/EventList.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { pickPhoto } from '../../lib/photos.mjs';
+import { splitWall } from '../../lib/event-rows.mjs';
 import { distText } from '../../lib/inspire.mjs';
 import { toSchemaSpec } from '../../lib/opening-hours.mjs';
 import { HERITAGE_STATUS } from '../../lib/heritage-status.mjs';
@@ -78,20 +81,27 @@ const hoursLine = h.openingHours?.split('\n')[0];
 const hoursFromOther = h.openingHoursSource && h.openingHoursSource.name !== '國家文化資產網';
 // 同地場館依名稱長短排過（emit-md），前幾個就是主館名；其餘多半是「本館3樓自然教室」這種廳室
 const SITE_SHOW = 3;
+// 照片：就是這棟（名稱對得上），或同地場館的照片；沒有就純文字，不借別處的
+const db = await photoDb();
+const usedPh = new Set();
+const photo = [h.name, ...siteVenues.slice(0, 1).map((v) => v.name)].reduce((p, name) => p ?? pickPhoto({ venue: name }, db, usedPh, ['place']), null);
+const hereSplit = splitWall(ev.here, db, usedPh, { max: 4 });
+const nearSplit = splitWall(ev.near, db, usedPh, { max: 4 });
+const leadOf = (d) => leadText(d, buildNow);
 ---
 <Base title={title} description={description} noindex={!indexable} jsonld={ld} breadcrumbs={trail}>
   <div class="shell">
     <Nav current="heritage" />
     <article class="her">
-      <PageHero kicker={h.level || '文化資產'} title={h.name} icon="roof" tone="forest" art={h.city || ''}>
+      <PageHero kicker={h.level || '文化資產'} title={h.name} tone="forest" art={h.city || ''} photo={photo}>
         <Breadcrumb slot="top" trail={trail} />
+        <div class="save-row"><SaveShare kind="heritage" slug={h.slug} title={h.name} place={[h.level, h.city, h.district].filter(Boolean).join('・')} url={`${Astro.site?.toString().replace(/\/$/, '') ?? ''}/heritage/${encodeURIComponent(h.slug)}`} /></div>
       </PageHero>
-      <div class="save-row"><SaveShare kind="heritage" slug={h.slug} title={h.name} place={[h.level, h.city, h.district].filter(Boolean).join('・')} url={`${Astro.site?.toString().replace(/\/$/, '') ?? ''}/heritage/${encodeURIComponent(h.slug)}`} /></div>
       {status && (
-        <section class="status">
+        <section class="isec split">
           <h2 class="sec-h">最新現況</h2>
           <p class="body">{status.lead}</p>
-          <p class="note">依 {status.sources.map((x, i) => <>{i > 0 && '、'}<a href={x.url} target="_blank" rel="nofollow noopener">{x.name}</a></>)} 報導，事件日 <span class="tabular">{status.date}</span>。開放時間與租賃狀況以主管機關（{h.govInstitution ?? '新北市政府'}）公告為準。</p>
+          <p class="note">依 {status.sources.map((x, i) => <>{i > 0 && '、'}<a href={x.url} target="_blank" rel="nofollow noopener">{x.name}</a></>)} 報導，事件日 <span>{status.date}</span>。開放時間與租賃狀況以主管機關（{h.govInstitution ?? '新北市政府'}）公告為準。</p>
         </section>
       )}
       <section class="go" aria-label="能不能去、附近有什麼">
@@ -104,13 +114,13 @@ const SITE_SHOW = 3;
           {(siteVenues.length > 0 || near1) && <div><dt>最近的場館</dt><dd>
             {siteVenues.length > 0
               ? <span><a href={`/venue/${siteVenues[0].slug}`}>{siteVenues[0].name}</a><span class="n">　就在這裡</span></span>
-              : <span><a href={`/venue/${near1.slug}`}>{near1.name}</a><span class="n tabular">　直線 {farText(near1.distanceM)}</span></span>}
+              : <span><a href={`/venue/${near1.slug}`}>{near1.name}</a><span class="n">　直線 {farText(near1.distanceM)}</span></span>}
           </dd></div>}
           <div><dt>近期活動</dt><dd>
             {reach.here.length > 0
-              ? <span>這裡有 {reach.here.length} 個近期活動：<a href={`/event/${reach.here[0].slug}`}>{reach.here[0].title}</a><span class="n tabular">　{leadText(reach.here[0], buildNow)}</span></span>
+              ? <span>這裡有 {reach.here.length} 個近期活動：<a href={`/event/${reach.here[0].slug}`}>{reach.here[0].title}</a><span class="n">　{leadText(reach.here[0], buildNow)}</span></span>
               : reach.nearest
-                ? <span>最近的在直線 <b class="tabular">{farText(reach.nearest.distanceM)}</b> 外的{reach.nearest.name}：<a href={`/event/${reach.nearest.event.slug}`}>{reach.nearest.event.title}</a><span class="n tabular">　{leadText(reach.nearest.event, buildNow)}</span></span>
+                ? <span>最近的在直線 <b>{farText(reach.nearest.distanceM)}</b> 外的{reach.nearest.name}：<a href={`/event/${reach.nearest.event.slug}`}>{reach.nearest.event.title}</a><span class="n">　{leadText(reach.nearest.event, buildNow)}</span></span>
                 : <span class="n">附近 {HERITAGE_NEARBY_M / 1000} 公里內目前沒有收錄到近期活動</span>}
           </dd></div>
         </dl>
@@ -119,10 +129,11 @@ const SITE_SHOW = 3;
       <dl class="facts">
         {h.type && <div><dt>類別</dt><dd>{h.type}</dd></div>}
         {h.level && <div><dt>級別</dt><dd>{h.level}</dd></div>}
-        {h.registeredAt && <div><dt>登錄</dt><dd class="tabular">{h.registeredAt}</dd></div>}
+        {h.registeredAt && <div><dt>登錄</dt><dd>{h.registeredAt}</dd></div>}
         {place && <div><dt>地點</dt><dd>{place}</dd></div>}
       </dl>
 
+      <section class="isec split">
       <h2 class="sec-h">參觀資訊</h2>
       <dl class="facts">
         {openText && <div><dt>開放參觀</dt><dd>{openText}</dd></div>}
@@ -145,80 +156,40 @@ const SITE_SHOW = 3;
         </dd></div>}
       </dl>
       {!hasVisit && <p class="note">國家文化資產網沒有提供這處文化資產的開放時間、門票與開放狀態。{h.govInstitution ? `參觀前請先向主管機關（${h.govInstitution}）確認。` : '參觀前請先向主管機關確認。'}</p>}
+      </section>
 
-      <h2 class="sec-h">歷史沿革</h2>
-      <p class="body">{h.history}</p>
+      <section class="isec split">
+        <h2 class="sec-h">歷史沿革</h2>
+        <p class="body">{h.history}</p>
+      </section>
 
       {ev.here.length > 0 && (
-        <section class="evs">
-          <h2 class="sec-h">{ev.herePast ? '在這裡舉辦過的活動' : '在這裡舉辦的活動'}{h.eventCount ? <span class="cnt">　收錄 {h.eventCount} 個</span> : ''}</h2>
-          <ol class="ev-list">
-            {ev.here.map((d) => (
-              <li><a href={`/event/${d.slug}`}>
-                <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-                <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>{d.venue && <span class="ev-m">{d.venue}</span>}</span>
-                <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat}</span>
-              </a></li>
-            ))}
-          </ol>
+        <section class="isec">
+          <h2 class="sec-h">{ev.herePast ? '在這裡舉辦過的活動' : '在這裡舉辦的活動'}{h.eventCount ? <span class="badge">　收錄 {h.eventCount} 個</span> : ''}</h2>
+          <EventList split={hereSplit} lead={leadOf} meta={(d) => d.venue || ''} />
           {ev.herePast && <p class="note">目前沒有近期活動，以上是已結束的。</p>}
         </section>
       )}
 
       {nearbyVenues.length > 0 && (
-        <section class="near">
+        <section class="band">
           <h2 class="sec-h">附近的場館</h2>
-          <ul>{nearbyVenues.map((v) => (
+          <ul class="lines c3">{nearbyVenues.map((v) => (
             <li><a href={`/venue/${v.slug}`}>{v.name}</a>
-              <span class="n tabular">{distText(v.distanceM)}{upcomingAt.get(v.slug) ? `　近期 ${upcomingAt.get(v.slug)} 個活動` : ''}</span></li>
+              <span class="n">{distText(v.distanceM)}{upcomingAt.get(v.slug) ? `　近期 ${upcomingAt.get(v.slug)} 個活動` : ''}</span></li>
           ))}</ul>
         </section>
       )}
 
       {ev.near.length > 0 && (
-        <section class="evs">
+        <section class="isec">
           <h2 class="sec-h">附近的近期活動</h2>
-          <ol class="ev-list">
-            {ev.near.map((d) => (
-              <li><a href={`/event/${d.slug}`}>
-                <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-                <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>{d.venue && <span class="ev-m">{d.venue}</span>}</span>
-                <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat}</span>
-              </a></li>
-            ))}
-          </ol>
+          <EventList split={nearSplit} lead={leadOf} meta={(d) => d.venue || ''} />
         </section>
       )}
 
       <footer class="prov"><p>資料來源：文化部文化資產局{hoursFromOther ? `；開放時間：${h.openingHoursSource.name}` : ''}。{(ev.here.length > 0 || ev.near.length > 0) && '活動來自各機關的開放資料。'}</p><p><a href="/about">資料怎麼來的</a>　<CorrectionLink /></p></footer>
+      <PhotoCredit used={usedPh} />
     </article>
   </div>
 </Base>
-<style>
-  .her { padding-block: 0 var(--space-9); }
-  .her > :not(.ph) { max-width: 46rem; }
-  h1 { font-family: var(--font-body); font-weight: 700; font-size: var(--text-xl); letter-spacing: 0; line-height: 1.35; }
-  .facts { margin: var(--space-6) 0 0; border-top: var(--hairline) solid var(--border-subtle); }
-  .facts > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.5rem;
-                 padding: 0.8rem 0; border-bottom: var(--hairline) solid var(--border-subtle); }
-  .facts dt { color: var(--text-muted); font-size: var(--text-sm); }
-  .facts dd { margin: 0; font-size: var(--text-base); display: grid; gap: 0.3rem; }
-  .facts .n, .near .n { color: var(--text-muted); font-size: var(--text-sm); }
-  .hours { white-space: pre-line; }
-  .cnt { color: var(--text-muted); font-weight: 400; }
-  .note { margin-top: var(--space-4); color: var(--text-secondary); font-size: var(--text-sm); }
-  .body { margin-top: var(--space-4); line-height: 1.9; }
-  .evs .ev-list { margin: var(--space-4) 0 0; }
-  .near ul { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0.4rem; }
-  .near li { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
-  .prov { margin-top: var(--space-8); padding-top: var(--space-5);
-          border-top: var(--hairline) solid var(--border-subtle);
-          font-size: var(--text-sm); color: var(--text-muted); display: grid; gap: 0.5rem; }
-  .save-row { margin-top: var(--space-4); }
-  .go dd a { font-weight: 700; }
-  /* 資料表：白卡＋細線分隔（2026-11-11 視覺升級） */
-  .facts { padding: 0 var(--space-5); background: var(--seh-card); border-radius: var(--seh-radius); box-shadow: var(--seh-shadow); border-top: 0 !important; }
-  .facts > div { border-bottom: var(--hairline) solid var(--border-subtle); }
-  .facts > div:last-child { border-bottom: 0; }
-  .facts dt { font-weight: 700; font-size: var(--text-xs); color: var(--text-secondary); }
-</style>

@@ -2,47 +2,47 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import PageHero from '../../components/PageHero.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { photoDb, liveEventList } from '../../lib/build-data.mjs';
+import { pickPhoto } from '../../lib/photos.mjs';
+import { photoHtml, moodsOf } from '../../lib/inspire.mjs';
 import cityStats from '../../../public/city-stats.json';
+// 每個縣市配一張正在那裡發生的活動圖或場館照（示意照不用）；沒有就只放字
+const db = await photoDb();
+const usedPh = new Set();
+const live = (await liveEventList()).filter((e) => moodsOf(e.cat, e.title).length);
+const photoOf = new Map(cityStats.map(([name]) => {
+  const rows = live.filter((e) => e.city === name);
+  const pick = (kinds) => rows.reduce((p, e) => {
+    if (p) return p;
+    const t = new Set(usedPh), x = pickPhoto(e, db, t, kinds);
+    if (!x || x.w / x.h > 2.2 || x.w / x.h < 0.9) return null;
+    usedPh.add(x.id);
+    return { ...x, label: x.kind === 'place' ? x.alt : '' };
+  }, null);
+  return [name, pick(['place']) ?? pick(['event'])];
+}));
 ---
 <Base title="全部縣市｜seh" description="台灣 22 縣市正在發生的文化活動數量。">
   <div class="shell">
     <Nav current="city" />
-    <PageHero kicker="依縣市探索" title="台灣各地" icon="map" tone="forest" art={`${cityStats.length} 個縣市`}
+    <PageHero kicker="依縣市探索" title="台灣各地" tone="forest" art={`${cityStats.length} 個縣市`}
       sub="點縣市看當地正在發生的活動、這週末與免費活動。"
       stats={[
-        { icon: 'compass', n: cityStats.reduce((a, [, n]) => a + n, 0).toLocaleString('en-US'), label: '個活動', main: true },
-        { icon: 'map', n: String(cityStats.length), label: '個縣市' },
-        { icon: 'star', n: cityStats[0]?.[0] ?? '—', label: '活動最多' },
+        { n: cityStats.reduce((a, [, n]) => a + n, 0).toLocaleString('en-US'), label: '個活動', main: true },
+        { n: String(cityStats.length), label: '個縣市' },
+        { n: cityStats[0]?.[0] ?? '—', label: '活動最多' },
       ]} />
     <ul class="cgrid">
-      {cityStats.map(([name, n], i) => (
-        <li><a href={`/city/${name}`} class={i < 3 ? 'top' : ''}>
+      {cityStats.map(([name, n]) => (
+        <li><a href={`/city/${name}`}>
+          {photoOf.get(name) && <span class="cg-img" set:html={photoHtml(photoOf.get(name))} />}
           <span class="cg-n">{name}</span>
-          <span class="cg-v tabular">{n.toLocaleString('en-US')}<small>個活動</small></span>
+          <span class="cg-v">{n.toLocaleString('en-US')}<small>個活動</small></span>
           <span class="cg-bar" aria-hidden="true"><span style={`width:${Math.max(4, Math.round((n / cityStats[0][1]) * 100))}%`}></span></span>
         </a></li>
       ))}
     </ul>
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .cgrid { list-style: none; margin: var(--space-6) 0 0; padding: 0 0 var(--space-9);
-           display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
-  .cgrid a {
-    display: grid; gap: var(--space-1); height: 100%; padding: var(--space-4) var(--space-5); text-decoration: none;
-    background: var(--seh-card); border-radius: var(--seh-radius); box-shadow: var(--seh-shadow); transition: box-shadow 0.2s, transform 0.2s;
-  }
-  .cgrid a:hover { box-shadow: var(--seh-shadow-hover); transform: translateY(-2px); }
-  .cgrid a:hover .cg-n { color: var(--color-link); }
-  .cg-n { font-size: var(--text-lg); font-weight: 800; }
-  .cg-v { font-size: var(--text-sm); font-weight: 800; color: var(--seh-forest); }
-  .cg-v small { margin-left: 0.3em; font-size: var(--text-xs); font-weight: 400; color: var(--text-muted); }
-  .cg-bar { height: 8px; margin-top: var(--space-2); border-radius: 999px; background: var(--bg-surface); overflow: hidden; }
-  .cg-bar span { display: block; height: 100%; border-radius: 999px; background: var(--seh-sage); }
-  .cgrid a.top { background: var(--seh-forest); color: var(--seh-card); }
-  .cgrid a.top .cg-v { color: var(--seh-sun); }
-  .cgrid a.top .cg-v small { color: var(--seh-forest-weak); }
-  .cgrid a.top .cg-bar { background: oklch(1 0 0 / 0.14); }
-  .cgrid a.top .cg-bar span { background: var(--seh-coral); }
-  .cgrid a.top:hover .cg-n { color: var(--seh-sun); }
-</style>

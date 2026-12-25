@@ -7,7 +7,9 @@ import Nav from '../components/Nav.astro';
 import PageHero from '../components/PageHero.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import InspirePicker from '../components/InspirePicker.astro';
-import { inspirePool } from '../lib/build-data.mjs';
+import PhotoCredits from '../components/PhotoCredits.astro';
+import { pickPhoto } from '../lib/photos.mjs';
+import { inspirePool, photoDb } from '../lib/build-data.mjs';
 import { match, cardHtml } from '../lib/inspire.mjs';
 import { weekendOf } from '../lib/hubs.mjs';
 import { midnight } from '../lib/format.mjs';
@@ -16,7 +18,9 @@ import { crumbTrail } from '../lib/jsonld/index.mjs';
 const buildNow = Date.now();
 const snap = Math.max(buildNow, midnight(buildNow) + 11 * 3600e3);
 const pool = await inspirePool(buildNow);
-const ssr = match(pool, { time: 'halfday', mood: 'now', now: snap }).slice(0, 12).map((r) => cardHtml(r, { entry: 'explore_halfday_now', now: snap })).join('');
+const db = await photoDb();
+const used = new Set();
+const ssr = match(pool, { time: 'halfday', mood: 'now', now: snap }).slice(0, 12).map((r) => cardHtml(r, { entry: 'explore_halfday_now', now: snap, photo: pickPhoto(r.it, db, used) })).join('');
 const trail = crumbTrail([], '探索');
 ---
 <Base
@@ -26,16 +30,13 @@ const trail = crumbTrail([], '探索');
 >
   <div class="shell">
     <Nav current="explore" />
-    <PageHero kicker="探索" icon={'compass'} tone="coral" art="時間×心情">
+    <PageHero kicker="探索" tone="coral" art="時間×心情">
       <Breadcrumb slot="top" trail={trail} />
       <Fragment slot="title">今天可以去哪裡？</Fragment>
       
       <p class="sub">選好時間和心情，剩下的交給 seh。想看離你最近的，可以用位置排序。</p>
     </PageHero>
     <InspirePicker full ssr={ssr} limit={12} time="halfday" mood="now" weekendHint={weekendOf(buildNow).label} />
+    <PhotoCredits />
   </div>
 </Base>
-
-<style>
-  .kicker { color: var(--seh-coral-deep); margin-top: var(--space-4); }
-</style>

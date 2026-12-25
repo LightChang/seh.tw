@@ -29,6 +29,10 @@ const place = (kind, [, id, name, w, h], venue = '') => ({
   label: kind === 'type' ? `示意：${name}` : venue.includes(name) ? '場館照' : `場館：${name}`,
 });
 
+// 分館、園區外的據點是另一棟建築，不能拿本館的照片充數（例：國立公共資訊圖書館黎明分館）。照片名稱本身就寫了的不在此限。
+const ELSEWHERE = ['分館', '分院', '南部院區', '南門館', '古生物館', '文學基地', '文學糧倉', '文化公園', '康樂本館', '展示館'];
+const elsewhere = (venue, name) => ELSEWHERE.some((w) => venue.includes(w) && !name.includes(w));
+
 /** 前後台的列欄位名不同（推薦池用縮寫），這裡都收 */
 const norm = (it) => ({ slug: it.s ?? it.slug ?? '', venue: it.v ?? it.venue ?? '', cat: it.c ?? it.cat ?? '', title: it.t ?? it.title ?? '', heritage: it.k === 'heritage' });
 
@@ -49,7 +53,7 @@ export function pickPhoto(it, db, used = new Set(), kinds = ['event', 'place', '
   if (kinds.includes('place') && venue && !heritage) {
     // 只用第一個符合的場館：後面的規則比較寬（例如「國立臺灣博物館」之於鐵道部園區）
     const m = db.v.find(([re]) => new RegExp(re).test(venue));
-    if (m && !used.has(`p:${m[1]}`)) return take(place('place', m, venue));
+    if (m && !elsewhere(venue, m[2]) && !used.has(`p:${m[1]}`)) return take(place('place', m, venue));
   }
   if (kinds.includes('type')) {
     const c = heritage ? '遊憩活動' : cat;

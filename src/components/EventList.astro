@@ -1,0 +1,43 @@
+---
+// 內頁共用的活動清單：上面一排海報、下面時刻表（資料由 src/lib/event-rows.mjs 的 splitWall 分好）。
+// 樣式在 src/styles/inner.css。欄位：時間（lead）、標題＋免費、地點（meta）、類型。
+// fold：手機先顯示前 6 列（有海報的 3 列），其餘按了才展開（內容仍在 HTML 裡，搜尋引擎看得到）。
+import { photoHtml } from '../lib/inspire.mjs';
+interface Props { split: { wall: any[]; rest: any[]; img: boolean }; lead: (d: any) => string; meta?: (d: any) => string; showCat?: boolean; fold?: boolean; goal?: string }
+const { split, lead, meta = () => '', showCat = true, fold = false, goal } = Astro.props;
+const { wall, rest, img } = split;
+const FOLD = wall.length ? 3 : 6;   // 與 inner.css 的 [data-fold] 對應
+const folded = fold && rest.length > FOLD + 2;
+const ga = goal ? { 'data-goal': 'event_open', 'data-method': goal } : {};
+---
+{wall.length > 0 && (
+  <div class="spot-grid ev-wall">
+    {wall.map(({ d, photo }) => (
+      <a class="spot" href={`/event/${d.slug}`} style={`--r:${(photo.w / photo.h).toFixed(3)}`} {...ga}>
+        <span class="spot-visual" set:html={photoHtml(photo)} />
+        <span class="spot-body"><time class="spot-when" datetime={d.at}>{lead(d)}</time>
+          <span class="spot-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
+          {meta(d) && <span class="spot-p">{meta(d)}</span>}
+          {showCat && d.cat && <span class="spot-tags">{d.cat}</span>}</span>
+      </a>
+    ))}
+  </div>
+)}
+{rest.length > 0 && (
+  <ol class={`ev-list${img ? ' has-img' : ''}`} data-fold={folded ? FOLD : undefined}>
+    {rest.map(({ d, photo }) => (
+      <li><a href={`/event/${d.slug}`} {...ga}>
+        <time class="ev-lead tabular" datetime={d.at}>{lead(d)}</time>
+        <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
+          {meta(d) && <span class="ev-m">{meta(d)}</span>}</span>
+        {showCat && d.cat && <span class="ev-cat">{d.cat}</span>}
+        {photo && <span class="ev-img" set:html={photoHtml(photo)} />}
+      </a></li>
+    ))}
+  </ol>
+)}
+{folded && <button type="button" class="fold-btn" data-fold-btn>顯示另外 {rest.length - FOLD} 個</button>}
+<script>
+  import { bindFold } from '../lib/dom.mjs';
+  bindFold();
+</script>

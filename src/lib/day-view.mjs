@@ -56,3 +56,12 @@ export function dayRows(rows, now, db, used, { live = false, cap = 14 } = {}) {
 </a></li>`;
   }).join('');
 }
+
+/** 時刻表的一列（今晚、搜尋、附近）。lead 是第一欄的大字；extra 是附近頁的「幾點」。 */
+export function nightRow(d, lead, photo = null, past = false, extra = '') {
+  return `<li${past ? ' class="past"' : ''}><a href="${href(d)}">
+  <time class="ev-lead tabular" datetime="${esc(d.at)}">${esc(lead)}</time>
+  <span class="ev-body"><span class="ev-t">${esc(d.title)}${free(d)}</span><span class="ev-m">${where(d)}</span></span>
+  ${extra ? `<span class="ev-x">${esc(extra)}</span>` : ''}${d.cat ? `<span class="ev-cat">${esc(d.cat)}</span>` : ''}${photo ? `<span class="ev-img">${photoHtml(photo)}</span>` : ''}
+</a></li>`;
+}

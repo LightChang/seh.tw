@@ -4,8 +4,11 @@ import Nav from '../../../../components/Nav.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { crumbTrail, eventItemList } from '../../../../lib/jsonld/index.mjs';
+import PhotoCredit from '../../../../components/PhotoCredit.astro';
+import { splitWall } from '../../../../lib/event-rows.mjs';
+import { photoHtml } from '../../../../lib/inspire.mjs';
 import { fmtNum } from '../../../../lib/format.mjs';
-import { flatSessions, builtHubs } from '../../../../lib/build-data.mjs';
+import { flatSessions, builtHubs, photoDb } from '../../../../lib/build-data.mjs';
 import { yearTable, spanText, priceText, cityShort } from '../../../../lib/hubs.mjs';
 
 // 「2026 演唱會」「展覽 台北 2026」：一年份的時間表，一個活動一列。
@@ -55,15 +58,19 @@ const siblings = hubs.year.filter((p) => p.year === year && p.group.key !== grou
 const otherYears = hubs.year.filter((p) => p.year !== year && p.year >= hubs.thisYear && p.group.key === group.key
   && (p.city === city || (!p.city && city && !hubs.year.some((q) => q.year === p.year && q.group.key === group.key && q.city === city))));
 const monthName = (ym) => `${+ym.slice(5)} 月`;
+// 表格要完整，所以海報不抽出來：名稱旁放縮圖
+const db = await photoDb();
+const usedPh = new Set();
+const photoOf = new Map(splitWall(upcoming, db, usedPh, { wall: false, thumbs: 24 }).rest.map(({ d, photo }) => [d.slug, photo]));
 ---
 <Base title={title} description={description} breadcrumbs={trail} jsonld={ld} noindex={noindex}>
   <div class="shell">
     <Nav />
-    <PageHero kicker="年度時間表" icon={'calendar'} tone="coral">
+    <PageHero kicker="年度時間表">
       <Breadcrumb slot="top" trail={trail} />
       <Fragment slot="title">{year} {place}{group.label}時間表</Fragment>
       
-      <p class="sub"><strong class="tabular">{fmtNum(upcoming.length)}</strong> 個還沒結束・全年共 {fmtNum(total)} 個</p>
+      <p class="ph-num" slot="num"><strong>{fmtNum(upcoming.length)}</strong> 個還沒結束・全年共 {fmtNum(total)} 個</p>
       <p class="lead">{year} 年{city || '全台'}收錄的{group.label}，
         {first ? <>接下來最近的是 {spanText(first, year)} 在{first.venue || first.city}的《{first.title}》。</> : '今年的場次都已結束。'}
         {group.key === '演唱會' && '流行演唱會之外也列了音樂會與樂團演出。'}
@@ -73,56 +80,52 @@ const monthName = (ym) => `${+ym.slice(5)} 月`;
 
 
     {upcoming.length > 0 && (
-      <section class="grp">
+      <section class="isec">
         <h2 class="sec-h">還沒結束</h2>
-        <div class="tw">
-          <table>
+                  <table class="yt">
             <thead><tr><th scope="col">日期</th><th scope="col">名稱</th><th scope="col">場地</th><th scope="col">城市</th><th scope="col">票價</th></tr></thead>
             <tbody>
               {upcoming.map((e) => (
                 <tr>
-                  <td class="tabular nw">{spanText(e, year)}</td>
-                  <td><a href={`/event/${encodeURIComponent(e.slug)}`}>{e.title}</a>{e.n > 1 && <span class="n"> 共 {e.n} 場</span>}</td>
-                  <td>{e.venue}</td>
-                  <td class="nw">{e.cities.map(cityShort).join('、')}</td>
-                  <td class={`nw ${e.isFree === true ? 'free' : ''}`}>{priceText(e)}</td>
+                  <td class="d">{spanText(e, year)}</td>
+                  <td class="t"><a href={`/event/${e.slug}`}>{e.title}{photoOf.get(e.slug) && <span class="ev-img" set:html={photoHtml(photoOf.get(e.slug))} />}</a>{e.n > 1 && <span class="n"> 共 {e.n} 場</span>}</td>
+                  <td class="v">{e.venue}</td>
+                  <td class="c">{e.cities.map(cityShort).join('、')}</td>
+                  <td class={e.isFree === true ? 'p free' : 'p'}>{priceText(e)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
       </section>
     )}
 
     {cityPages.length > 0 && (
-      <section class="grp">
+      <section class="isec">
         <h2 class="sec-h">依縣市看</h2>
         <p class="pills">{cityPages.map((p) => <a href={`/year/${year}/${group.key}/${p.city}`}>{cityShort(p.city)}</a>)}</p>
       </section>
     )}
 
     {past.length > 0 && (
-      <section class="grp">
+      <section class="isec">
         <h2 class="sec-h">已結束</h2>
         {past.map(([ym, rows]) => (
-          <details>
-            <summary>{monthName(ym)}<span class="tabular n">{rows.length} 個</span></summary>
-            <div class="tw">
-              <table>
+          <details class="vfold">
+            <summary>{monthName(ym)}<b>{rows.length} 個</b></summary>
+                          <table class="yt">
                 <thead><tr><th scope="col">日期</th><th scope="col">名稱</th><th scope="col">場地</th><th scope="col">城市</th><th scope="col">票價</th></tr></thead>
                 <tbody>
                   {rows.map((e) => (
                     <tr>
-                      <td class="tabular nw">{spanText(e, year)}</td>
-                      <td><a href={`/event/${encodeURIComponent(e.slug)}`}>{e.title}</a></td>
-                      <td>{e.venue}</td>
-                      <td class="nw">{e.cities.map(cityShort).join('、')}</td>
-                      <td class="nw">{priceText(e)}</td>
+                      <td class="d">{spanText(e, year)}</td>
+                      <td class="t"><a href={`/event/${e.slug}`}>{e.title}</a></td>
+                      <td class="v">{e.venue}</td>
+                      <td class="c">{e.cities.map(cityShort).join('、')}</td>
+                      <td class="p">{priceText(e)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
           </details>
         ))}
       </section>
@@ -136,25 +139,6 @@ const monthName = (ym) => `${+ym.slice(5)} 月`;
       {city && <a href={`/city/${city}`}>{city}近期活動</a>}
       {!city && <a href="/weekend">這週末</a>}
     </nav>
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .lead { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--text-secondary); max-width: var(--measure); }
-  .grp { margin-top: var(--space-7); }
-  .n { color: var(--text-muted); font-weight: 400; font-size: var(--text-xs); margin-left: 0.6rem; }
-  /* 表格比手機寬時只讓表格本身橫向捲動，整頁不跟著捲 */
-  .tw { overflow-x: auto; margin-top: var(--space-4); }
-  table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-  th { text-align: left; font-weight: 700; color: var(--text-secondary); padding: 0.6rem 1rem 0.6rem 0;
-       border-bottom: var(--hairline) solid var(--border-subtle); white-space: nowrap; }
-  td { padding: 0.7rem 1rem 0.7rem 0; border-bottom: var(--hairline) solid var(--border-subtle); vertical-align: baseline; }
-  td a { text-decoration: none; }
-  td a:hover { color: var(--color-link); }
-  .nw { white-space: nowrap; }
-  .free { color: var(--color-pass); }
-  details { border-top: var(--hairline) solid var(--border-subtle); }
-  details:last-of-type { border-bottom: var(--hairline) solid var(--border-subtle); }
-  summary { cursor: pointer; padding: 0.8rem 0; font-size: var(--text-sm); }
-  .also { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: var(--space-8) 0 var(--space-9);
-          padding-top: var(--space-5); border-top: var(--hairline) solid var(--border-subtle); font-size: var(--text-sm); }
-</style>

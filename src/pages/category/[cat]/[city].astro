@@ -2,11 +2,12 @@
 import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
 import PageHero from '../../../components/PageHero.astro';
-import { catIcon } from '../../../lib/icons.mjs';
+import EventList from '../../../components/EventList.astro';
+import PhotoCredit from '../../../components/PhotoCredit.astro';
+import { splitWall } from '../../../lib/event-rows.mjs';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { crumbTrail } from '../../../lib/jsonld/index.mjs';
-import { catVar } from '../../../lib/format.mjs';
-import { flatSessions, builtCatCities, builtHubs } from '../../../lib/build-data.mjs';
+import { flatSessions, builtCatCities, builtHubs, photoDb } from '../../../lib/build-data.mjs';
 import { upcomingSessions, pastSessions, leadText } from '../../../lib/day-lists.mjs';
 
 // 類型 × 縣市：「臺北市戲劇」「高雄市音樂會」這類搜尋要的是一個縣市裡同一種活動的清單。
@@ -42,43 +43,34 @@ const trail = crumbTrail([{ name: cat, href: `/category/${cat}` }, { name: city,
 // 同縣市同類型有年度時間表的話連過去（src/lib/hubs.mjs）
 const hubs = await builtHubs();
 const yearPage = hubs.year.find((p) => p.city === city && p.year === hubs.thisYear && p.group.cats.includes(cat));
+const db = await photoDb();
+const usedPh = new Set();
+const main = splitWall(rows.length ? rows.slice(0, 60) : past, db, usedPh);
 ---
 <Base title={title} description={description} breadcrumbs={trail}>
   <div class="shell">
     <Nav />
-    <PageHero kicker="依類型探索" icon={catIcon(cat)} tone="sage">
+    <PageHero kicker="依類型探索">
       <Breadcrumb slot="top" trail={trail} />
-      <Fragment slot="title"><span style={`color:var(${catVar(cat)})`}>{city}{cat}</span>{isPerform ? '節目表' : '活動'}</Fragment>
+      <Fragment slot="title">{city}{cat}{isPerform ? '節目表' : '活動'}</Fragment>
       
-      <p class="sub"><strong class="tabular">{rows.length}</strong> 場近期{isPerform ? '演出' : '活動'}{yearPage && <>　<a href={`/year/${yearPage.year}/${yearPage.group.key}/${city}`}>{yearPage.year} 全年時間表</a></>}</p>
+      {yearPage && <p class="pills"><a href={`/year/${yearPage.year}/${yearPage.group.key}/${city}`}>{yearPage.year} 全年時間表</a></p>}
+      <p class="ph-num" slot="num"><strong>{rows.length}</strong> 場近期{isPerform ? '演出' : '活動'}</p>
     </PageHero>
 
     {venues.length > 0 && (
       <p class="cityrow">{venues.map(([v, e]) => e.slug
-        ? <a href={`/venue/${e.slug}`}>{v}<b class="tabular">{e.n}</b></a>
-        : <span>{v}<b class="tabular">{e.n}</b></span>)}</p>
+        ? <a href={`/venue/${e.slug}`}>{v}<b>{e.n}</b></a>
+        : <span>{v}<b>{e.n}</b></span>)}</p>
     )}
 
     {(rows.length > 0 || past.length > 0) && (
-      <h2 class="sec-h">{rows.length ? '近期場次' : '最近結束的場次'}</h2>
+      <section class="isec">
+        <h2 class="sec-h">{rows.length ? '近期場次' : '最近結束的場次'}</h2>
+        <EventList split={main} lead={(d) => leadText(d, buildNow)} meta={(d) => [d.venue, d.district].filter(Boolean).join('　')} showCat={false} />
+        {rows.length > 60 && <p class="go-more">另有 {rows.length - 60} 場，<a href={`/category/${cat}`}>看全部{cat}</a>或<a href={`/city/${city}`}>{city}所有活動</a></p>}
+      </section>
     )}
-    <ol class="ev-list">
-      {(rows.length ? rows.slice(0, 60) : past).map((d) => (
-        <li><a href={`/event/${d.slug}`}>
-          <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-          <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
-            <span class="ev-m">{[d.venue, d.district].filter(Boolean).join('　')}</span></span>
-        </a></li>
-      ))}
-    </ol>
-    {rows.length > 60 && <p class="more">另有 {rows.length - 60} 場，<a href={`/category/${cat}`}>看全部{cat}</a>或<a href={`/city/${city}`}>{city}所有活動</a></p>}
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .lead { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--text-secondary); max-width: var(--measure); }
-  .cityrow { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: var(--space-5); max-width: none; }
-  .cityrow a, .cityrow span { display: inline-flex; gap: 0.5rem; text-decoration: none; font-size: var(--text-sm); }
-  .cityrow span { color: var(--text-secondary); }
-  .cityrow b { color: var(--text-muted); font-weight: 400; }
-  .more { margin-bottom: var(--space-9); font-size: var(--text-sm); color: var(--text-muted); }
-</style>

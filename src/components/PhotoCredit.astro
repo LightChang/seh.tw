@@ -1,0 +1,15 @@
+---
+// 這一頁實際用到的照片出處（政府資料開放授權條款要標提供機關，Wikimedia Commons 要標作者與授權）。
+// 首頁、/today 這種由前端換照片的頁用 PhotoCredits.astro（列全部來源）；其他頁兩萬多張，只列自己用到的。
+// used：pickPhoto 記下的照片 id（e:活動圖、p:場館照），要在頁面 frontmatter 就算好。
+import { photoCredits } from '../lib/build-data.mjs';
+interface Props { used: Set<string> }
+const { orgs, places } = await photoCredits(Astro.props.used);
+---
+{(orgs.length > 0 || places.length > 0) && (
+  <p class="ph-credit">
+    {orgs.length > 0 && <>活動圖：{orgs.map((o, i) => <>{i > 0 && '、'}<a href={o.url} rel="noopener">{o.org}「{o.dataset}」</a></>)}（<a href="https://data.gov.tw/license" rel="noopener">政府資料開放授權條款第 1 版</a>）。</>}
+    {places.length > 0 && <>場館照：{places.map((p, i) => <>{i > 0 && '、'}<a href={p.page} rel="noopener">{p.name}</a>（{p.author}，<a href={p.licenseUrl} rel="noopener">{p.license}</a>）</>)}。</>}
+    照片經縮圖。
+  </p>
+)}

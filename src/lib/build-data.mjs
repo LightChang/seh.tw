@@ -69,6 +69,17 @@ export async function photoDb() {
   return PHOTOS;
 }
 
+// 照片 id → 出處（PhotoCredit.astro）。每頁都會查，對照表只建一次。
+let CREDITS = null;
+export async function photoCredits(used) {
+  if (!CREDITS) {
+    const [ev, conf, place] = await Promise.all([readJson('data/event-photos.json'), readJson('overrides/event-photos.json'), readJson('overrides/place-photos.json')]);
+    CREDITS = { src: new Map(Object.entries(ev.photos ?? {}).map(([id, p]) => [`e:${id}`, conf.sources?.[p.s]])), place: new Map((place.photos ?? []).map((p) => [`p:${p.id}`, p])) };
+  }
+  const ids = [...used];
+  return { orgs: [...new Set(ids.map((id) => CREDITS.src.get(id)).filter(Boolean))], places: ids.map((id) => CREDITS.place.get(id)).filter(Boolean) };
+}
+
 const dataOf = (e) => e.data;
 
 export async function allEvents() {

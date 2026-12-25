@@ -4,8 +4,10 @@ import Nav from '../../components/Nav.astro';
 import PageHero from '../../components/PageHero.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { crumbTrail } from '../../lib/jsonld/index.mjs';
-import { catVar } from '../../lib/format.mjs';
-import { flatSessions, countBy, builtCategories, builtCatCities, newListings, builtHubs, cityMonthPages } from '../../lib/build-data.mjs';
+import EventList from '../../components/EventList.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { splitWall } from '../../lib/event-rows.mjs';
+import { flatSessions, countBy, builtCategories, builtCatCities, newListings, builtHubs, cityMonthPages, photoDb } from '../../lib/build-data.mjs';
 import { isEve } from '../../lib/season.mjs';
 import { upcomingSessions, leadText } from '../../lib/day-lists.mjs';
 
@@ -28,6 +30,7 @@ const catPages = await builtCategories();
 // 這個縣市新上架、還沒結束的活動（src/lib/new-listings.mjs），build 時寫進 HTML
 const fresh = await newListings({ city, limit: 6, now: buildNow });
 const catCities = await builtCatCities();
+const leadOf = (d) => leadText(d, buildNow);
 const cats = [...rows.reduce((m, d) => m.set(d.cat, (m.get(d.cat) ?? 0) + 1), new Map())]
   .sort((a, b) => b[1] - a[1]).slice(0, 8);
 const venues = [...rows.reduce((m, d) => {
@@ -64,81 +67,59 @@ const hubLinks = [
     .sort((a, b) => b.year - a.year)
     .map((p) => ({ href: `/year/${p.year}/${p.group.key}/${city}`, label: `${p.year} ${p.group.label}時間表` })),
 ];
+// 海報先貼成一排，其餘排時刻表（src/lib/event-rows.mjs）
+const db = await photoDb();
+const usedPh = new Set();
+const main = splitWall(rows.slice(0, 12), db, usedPh);
+const freshPh = splitWall(fresh, db, usedPh, { wall: false });
 ---
 <Base title={`${city}有什麼文化活動｜seh`} description={description} breadcrumbs={trail}>
   <div class="shell">
     <Nav current="city" />
-    <PageHero kicker="依縣市探索" icon={'map'} tone="forest">
+    <PageHero kicker="依縣市探索" big>
       <Breadcrumb slot="top" trail={trail} />
       <Fragment slot="title">{city}</Fragment>
       
-      <p class="sub"><strong class="tabular">{n}</strong> 個活動正在或即將發生</p>
-      <p class="pills hub-links">{hubLinks.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+      
+      <p class="pills">{hubLinks.map((l) => <a href={l.href}>{l.label}</a>)}</p>
       {newYearEve.map((d) => (
-        <p class="nye">{city}跨年夜：<a href={`/event/${encodeURIComponent(d.slug)}`}>{d.title}</a>
+        <p class="lead">{city}跨年夜：<a href={`/event/${encodeURIComponent(d.slug)}`}>{d.title}</a>
           {d.venue && `，${d.venue}`}，{leadText(d, buildNow)}。</p>
       ))}
+      <p class="ph-num" slot="num"><strong>{n}</strong> 個活動正在或即將發生</p>
     </PageHero>
 
-    <div class="cols">
+    <section class="isec">
+      <h2 class="sec-h">近期活動</h2>
+      <EventList split={main} lead={leadOf} meta={(d) => d.venue} />
+      {rows.length === 0 && <p class="empty-note">目前沒有收錄到{city}的活動。</p>}
+    </section>
+
+    <aside class="band dirs">
       <section>
-        <h2 class="sec-h">近期活動</h2>
-        <ol class="ev-list">
-          {rows.slice(0, 12).map((d) => (
-            <li><a href={`/event/${d.slug}`}>
-              <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-              <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span><span class="ev-m">{d.venue}</span></span>
-              <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat}</span>
-            </a></li>
-          ))}
-        </ol>
-        {rows.length === 0 && <p class="empty-note">目前沒有收錄到{city}的活動。</p>}
-
-        {fresh.length > 0 && <>
-          <h2 class="sec-h" style="margin-top:2rem">新上架</h2>
-          <ol class="ev-list">
-            {fresh.map((d) => (
-            <li><a href={`/event/${d.slug}`}>
-              <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-              <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span><span class="ev-m">{[ d.venue].filter(Boolean).join('・')}　{+d.listedAt.slice(5, 7)}/{+d.listedAt.slice(8)} 上架</span></span>
-              <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat}</span>
-            </a></li>
-          ))}
-          </ol>
-        </>}
-      </section>
-
-      <aside class="side">
         <h2 class="sec-h">類型</h2>
-        <ul class="tags">
+        <ul class="tags big">
           {cats.filter(([c]) => catPages.has(c)).map(([c, v]) => (
-            <li><a href={catCities.has(`${c}|${city}`) ? `/category/${c}/${city}` : `/category/${c}`} style={`color:var(${catVar(c)})`}>{c}<span class="tabular">{v}</span></a></li>
+            <li><a href={catCities.has(`${c}|${city}`) ? `/category/${c}/${city}` : `/category/${c}`}>{c}<span class="tabular">{v}</span></a></li>
           ))}
         </ul>
-        <h2 class="sec-h" style="margin-top:2rem">常見場地</h2>
+      </section>
+      <section>
+        <h2 class="sec-h">常見場地</h2>
         <ul class="tags">
           {venues.map((v) => (<li>{v.slug
-            ? <a href={`/venue/${v.slug}`} class="vn">{v.name}<span class="tabular">{v.n}</span></a>
-            : <span class="vn">{v.name}<span class="tabular">{v.n}</span></span>}</li>))}
+            ? <a href={`/venue/${v.slug}`}>{v.name}<span class="tabular">{v.n}</span></a>
+            : <span>{v.name}<span class="tabular">{v.n}</span></span>}</li>))}
         </ul>
-      </aside>
-    </div>
+      </section>
+    </aside>
+
+    {fresh.length > 0 && (
+      <section class="isec">
+        <h2 class="sec-h">新上架</h2>
+        <EventList split={freshPh} lead={leadOf} meta={(d) => `${d.venue ?? ''}　${+d.listedAt.slice(5, 7)}/${+d.listedAt.slice(8)} 上架`} />
+      </section>
+    )}
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-
-<style>
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 5%; padding-bottom: var(--space-9); }
-  .ev-list { margin-top: var(--space-4); }
-  .tags { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
-  .tags li { border-top: var(--hairline) solid var(--border-subtle); }
-  .tags a, .tags .vn {
-    display: flex; justify-content: space-between; gap: 1rem;
-    padding: 0.55rem 0; text-decoration: none; font-size: var(--text-sm);
-  }
-  .tags .tabular { color: var(--text-muted); }
-  .tags .vn { color: var(--text-secondary); }
-  .hub-links { margin-top: var(--space-4); }
-  .nye { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--text-secondary); }
-  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; gap: var(--space-7); } }
-</style>
-

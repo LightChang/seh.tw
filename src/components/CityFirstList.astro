@@ -3,30 +3,32 @@
 // 有 JS 就在原地篩，不用換頁。資料與文字都在 src/lib/city-first.mjs。
 import { leadText } from '../lib/day-lists.mjs';
 import { mdShort, twYear } from '../lib/format.mjs';
+import { photoHtml } from '../lib/inspire.mjs';
 import { cityShort } from '../lib/hubs.mjs';
 import { builtCategories } from '../lib/build-data.mjs';
 import { FIRST } from '../lib/city-first.mjs';
 const cats = await builtCategories();
-const { near, cat, catCities, yearPage, now } = Astro.props;
+const { near, cat, catCities, yearPage, now, photos } = Astro.props;
 const hrefOf = (c) => (catCities.has(`${cat}|${c}`) ? `/category/${cat}/${c}` : `/city/${c}`);
 // 清單會排到明年，跨年的場次要帶年份，不然 1/5 看不出是哪一年
 const lead = (d) => (twYear(d.ts) === twYear(now) ? '' : `${twYear(d.ts)}/`) + leadText(d, now);
 const meta = (d) => [d.city, d.venue, d.n > 1 && `共 ${d.n} 場`].filter(Boolean).join('　');
 ---
-<section class="pick" aria-labelledby="pick-h" data-noun={near.noun}>
+<section class="cpick" aria-labelledby="pick-h" data-noun={near.noun}>
   <h2 class="mini-h" id="pick-h">選縣市</h2>
   <p class="pills" data-pick>
-    <a href={`/category/${cat}`} class="all" data-city="" aria-current="true">全部<b class="tabular">{near.list.length + near.running.length}</b></a>
-    {near.cities.map(([c, n]) => <a href={hrefOf(c)} data-city={c} data-n={n}>{cityShort(c)}<b class="tabular">{n}</b></a>)}
+    <a href={`/category/${cat}`} class="all" data-city="" aria-current="true">全部<b>{near.list.length + near.running.length}</b></a>
+    {near.cities.map(([c, n]) => <a href={hrefOf(c)} data-city={c} data-n={n}>{cityShort(c)}<b>{n}</b></a>)}
   </p>
 
-  <h2 class="sec-h" aria-live="polite"><span data-pick-h>各縣市近期{near.noun}</span></h2>
-  <ol class="ev-list" data-pick-list>
+  <h2 class="sec-h pick-h" aria-live="polite"><span data-pick-h>各縣市近期{near.noun}</span></h2>
+  <ol class="ev-list has-img" data-pick-list>
     {near.rows.map((d) => (
       <li data-city={d.city} data-show={d.show ? '' : undefined} hidden={!d.show}><a href={`/event/${d.slug}`}>
         <time class="ev-lead tabular" datetime={d.at}>{lead(d)}</time>
         <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
           <span class="ev-m">{meta(d)}</span></span>
+        {photos.get(d) && <span class="ev-img" set:html={photoHtml(photos.get(d))} />}
       </a></li>
     ))}
     {near.running.map((d) => (
@@ -34,10 +36,11 @@ const meta = (d) => [d.city, d.venue, d.n > 1 && `共 ${d.n} 場`].filter(Boolea
         <time class="ev-lead tabular" datetime={d.at}>{d.tsEnd ? `到 ${mdShort(d.tsEnd, twYear(d.tsEnd) !== twYear(now))}` : '進行中'}</time>
         <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
           <span class="ev-m">{meta(d)}</span></span>
+        {photos.get(d) && <span class="ev-img" set:html={photoHtml(photos.get(d))} />}
       </a></li>
     ))}
   </ol>
-  <p class="more" data-pick-more>{near.list.length > FIRST && <>這裡先列最近 {FIRST} 個，選縣市可以看更後面的場次。</>}</p>
+  <p class="go-more" data-pick-more>{near.list.length > FIRST && <>這裡先列最近 {FIRST} 個，選縣市可以看更後面的場次。</>}</p>
 </section>
 
 <nav class="also" aria-label="相關頁面">
@@ -48,7 +51,7 @@ const meta = (d) => [d.city, d.venue, d.n > 1 && `共 ${d.n} 場`].filter(Boolea
 </nav>
 
 <script>
-  const root = document.querySelector<HTMLElement>('.pick');
+  const root = document.querySelector<HTMLElement>('.cpick');
   if (root) {
     const noun = root.dataset.noun;
     const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-pick] a')];
@@ -87,16 +90,3 @@ const meta = (d) => [d.city, d.venue, d.n > 1 && `共 ${d.n} 場`].filter(Boolea
     if (fromHash) pick(fromHash);
   }
 </script>
-<style>
-  .pills a[aria-current] { background: var(--seh-forest); border-color: var(--seh-forest); color: var(--seh-card); }
-  @media (max-width: 760px) {
-    /* 十幾個縣市都要一眼看到，一列放三個 */
-    .pills { gap: 0.4rem; }
-    .pills a { gap: 0.3rem; padding: 0 0.35rem 0 0.75rem; }
-    .pills b { min-width: 1.8em; padding-inline: 0.35em; }
-  }
-  .more { font-size: var(--text-sm); color: var(--text-muted); }
-  .pick .ev-list { margin-bottom: var(--space-5); }
-  .also { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: var(--space-7) 0 var(--space-9);
-          padding-top: var(--space-5); border-top: var(--hairline) solid var(--border-subtle); font-size: var(--text-sm); }
-</style>

@@ -6,17 +6,16 @@ import PageHero from '../components/PageHero.astro';
 <Base title="找不到這個頁面｜seh" noindex={true}>
   <div class="shell">
     <Nav />
-    <PageHero kicker="迷路了" icon={'compass'} tone="sun" art="找不到">
+    <PageHero kicker="迷路了" tone="sun" art="找不到">
       <Fragment slot="title">找不到這個頁面</Fragment>
       
       <p class="sub">活動可能已經結束，或網址有誤。</p>
-      <nav class="chips" style="margin-top:2rem">
-        <a class="chip" href="/today">看今天有什麼</a>
-        <a class="chip" href="/map">打開地圖</a>
-        <a class="chip" href="/search">搜尋</a>
-        <a class="chip" href="/">回首頁</a>
+      <nav class="pills">
+        <a href="/today">看今天有什麼</a>
+        <a href="/map">打開地圖</a>
+        <a href="/search">搜尋</a>
+        <a href="/">回首頁</a>
       </nav>
     </PageHero>
   </div>
 </Base>
-<style>.chip { text-decoration: none; }</style>

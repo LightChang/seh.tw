@@ -1,32 +1,15 @@
 ---
-// 活動頁的「同場地／同縣市近期活動」（資料由 src/lib/nearby-events.mjs 挑好）。
-import { catVar } from '../lib/format.mjs';
-import { iconSvg } from '../lib/icons.mjs';
+// 活動頁的「同場地／同縣市近期活動」（資料由 src/lib/nearby-events.mjs 挑好、splitWall 配好照片）。
+import EventList from './EventList.astro';
 import { leadText } from '../lib/day-lists.mjs';
-const { items, city, venueName, now } = Astro.props;
+const { items, split, city, venueName, now } = Astro.props;
 const onlyVenue = items.every((d) => d.near === 'venue');
 const heading = onlyVenue && venueName ? `${venueName}近期活動` : city ? `${city}近期活動` : '近期活動';
 ---
 {items.length > 0 && (
-  <section class="nearby">
-    <h2 class="sec-h h-near"><span class="sec-ico" set:html={iconSvg('compass')} />{heading}<span class="tabular badge">{items.length}</span></h2>
-    <ol class="ev-list">
-      {items.map((d) => (
-        <li><a href={`/event/${d.slug}`}>
-          <time class="ev-lead tabular" datetime={d.at}>{leadText(d, now)}</time>
-          <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
-            {d.venue && <span class="ev-m">{d.near === 'venue' ? d.venue : [d.district, d.venue].filter(Boolean).join('　')}</span>}</span>
-          <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat}</span>
-        </a></li>
-      ))}
-    </ol>
-    {city && <p class="more-near"><a href={`/city/${city}`}>{city}所有近期活動</a></p>}
+  <section class="isec">
+    <h2 class="sec-h">{heading}<span class="badge">{items.length}</span></h2>
+    <EventList split={split} lead={(d) => leadText(d, now)} meta={(d) => (d.venue ? (d.near === 'venue' ? d.venue : [d.district, d.venue].filter(Boolean).join('　')) : '')} />
+    {city && <p class="go-more"><a href={`/city/${city}`}>{city}所有近期活動</a></p>}
   </section>
 )}
-<style>
-  .nearby { margin-top: var(--space-8); }
-  .h-near { margin-top: 0; margin-bottom: var(--space-4); }
-  .nearby .ev-list { margin: 0; }
-  .more-near { margin-top: var(--space-4); font-size: var(--text-sm); }
-  .more-near a { color: var(--seh-forest); text-decoration: none; font-weight: 700; }
-</style>

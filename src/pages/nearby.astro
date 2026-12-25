@@ -2,22 +2,23 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import PageHero from '../components/PageHero.astro';
+import PhotoCredits from '../components/PhotoCredits.astro';
 import { iconSvg } from '../lib/icons.mjs';
 ---
 <Base title="附近｜seh" description="用你的位置找附近正在發生、7 天內看得到的文化活動。" noindex={true}>
   <div class="shell">
     <Nav current="nearby" />
-    <PageHero kicker="就在你附近" title="附近有什麼" icon="pin" tone="coral"
+    <PageHero kicker="就在你附近" title="附近有什麼" tone="coral"
       sub="需要你的位置才能算距離。位置只在瀏覽器裡使用，不會傳給任何人。" subId="sub"
       art="找附近" artId="art"
       stats={[
-        { icon: 'pin', n: '—', label: '個活動在範圍內', id: 'count', main: true },
-        { icon: 'compass', n: '—', label: '最近的一個', id: 'nearest' },
-        { icon: 'gift', n: '—', label: '免費', id: 'free' },
+        { n: '—', label: '個活動在範圍內', id: 'count', main: true },
+        { n: '—', label: '最近的一個', id: 'nearest' },
+        { n: '—', label: '免費', id: 'free' },
       ]}>
       <div class="ctl">
         <button type="button" id="ask" class="btn-go"><span class="bi" set:html={iconSvg('pin')} />用我的位置</button>
-        <div class="radii chips" id="radii" hidden style="margin-top:0">
+        <div class="chips" id="radii" hidden>
           <button type="button" class="chip on" data-r="1">1 公里</button>
           <button type="button" class="chip" data-r="3">3 公里</button>
           <button type="button" class="chip" data-r="5">5 公里</button>
@@ -25,25 +26,29 @@ import { iconSvg } from '../lib/icons.mjs';
         </div>
       </div>
     </PageHero>
-    <ol class="ev-list cols-4" id="list"></ol>
+    <ol class="ev-list has-img" id="list"></ol>
+    <PhotoCredits />
   </div>
 </Base>
 
 <script>
-  import { relTime, catVar, fmtNum, esc } from '../lib/format.mjs';
+  import { relTime, fmtNum } from '../lib/format.mjs';
   import { loadSessions } from '../lib/index-client.mjs';
   import { tsOf, tsEndOf } from '../lib/day-lists.mjs';
   import { distanceM } from '../lib/explore-nearby.mjs';
   import { distText } from '../lib/inspire.mjs';
-  import { quietLocation, askLocation } from '../lib/inspire-client.mjs';
-  import { cssVar, setStat } from '../lib/dom.mjs';
+  import { quietLocation, askLocation, loadPhotos } from '../lib/inspire-client.mjs';
+  import { pickPhoto } from '../lib/photos.mjs';
+  import { nightRow } from '../lib/day-view.mjs';
+  import { setStat } from '../lib/dom.mjs';
 
   const now = Date.now();
   const HORIZON = now + 7 * 86400000;
   // 「附近正在發生」：還沒結束（展期中的展覽也算），而且 7 天內看得到。一律當台灣時間，不看訪客時區。
   // 同一活動只留一列（最早還看得到的那一場）。
   const bySlug = new Map();
-  for (const d of await loadSessions()) {
+  const [sessions, db] = await Promise.all([loadSessions(), loadPhotos()]);
+  for (const d of sessions) {
     if (!d.lat || !d.lng) continue;
     const ts = tsOf(d), end = tsEndOf(d) ?? ts + 3 * 3600000;
     if (end < now || ts >= HORIZON) continue;
@@ -67,13 +72,8 @@ import { iconSvg } from '../lib/icons.mjs';
     sub.innerHTML = rows.length
       ? `${radius} 公里內有 <strong class="tabular">${rows.length}</strong> 個活動`
       : `${radius} 公里內沒有活動，試試更大的範圍`;
-    document.getElementById('list').innerHTML = rows.slice(0, 30).map((d) => `
-      <li><a href="/event/${encodeURIComponent(d.slug)}">
-        <span class="ev-lead tabular">${distText(d.m)}</span>
-        <span class="ev-body"><span class="ev-t">${esc(d.title)}${d.isFree ? '<span class="tag-free">免費</span>' : ''}</span><span class="ev-m">${esc([d.venue, d.city].filter(Boolean).join('　'))}</span></span>
-        <span class="ev-x">${lead(d)}</span>
-        <span class="ev-cat" data-cat="${esc(d.cat)}" style="color:${cssVar(catVar(d.cat))}">${esc(d.cat)}</span>
-      </a></li>`).join('');
+    const used = new Set();
+    document.getElementById('list').innerHTML = rows.slice(0, 30).map((d) => nightRow(d, distText(d.m), pickPhoto(d, db, used, ['event', 'place']), false, lead(d))).join('');
   }
 
   const use = (loc) => {
@@ -99,10 +99,3 @@ import { iconSvg } from '../lib/icons.mjs';
       draw();
     }));
 </script>
-
-<style>
-  .ctl { grid-column: 1 / -1; margin-top: var(--space-5); display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-  .ctl [hidden] { display: none; }
-  .radii { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-</style>
-

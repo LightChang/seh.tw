@@ -65,6 +65,14 @@ npm run links      # build 之後，站內連結不能有壞的
 （要停用某來源就刪那一行再跑一次）；場館照與作者授權逐張記在 `overrides/place-photos.json`。
 場館照、類型照不是活動現場，照片上一定要印「場館照」「示意：…」。同一頁同一張只用一次。測試在 `test/lib-photos.test.mjs`。
 
+分館、分院用 `photos.mjs` 的 `ELSEWHERE` 擋掉本館照片；加場館照時先確認規則不會配到別棟。
+
+**內頁** → 樣式全部在 `src/styles/inner.css`（全站一支、瀏覽器快取）。活動、場館、文資頁和它們用的元件**不寫 `<style>`**：
+兩萬多頁，小段樣式會被塞進每一頁（2026-12 搬出去後 dist 從 590MB 降到 460MB），測試在 `test/lib-event-rows.test.mjs`。
+活動清單一律用 `EventList.astro`：`splitWall()`（`src/lib/event-rows.mjs`）先挑有海報的貼成一排，其餘排時刻表，一個活動只出現一次；
+頁首用 `PageHero.astro`。頁面最後放 `<PhotoCredit used={usedPh} />` 標這頁用到的照片出處（前端換照片的頁用 `PhotoCredits`）。
+類別（class）是全域的，取名前先搜 `site.css`、`Nav.astro`、首頁有沒有同名（`.more`、`.sec`、`.empty` 都撞過）。
+
 **頁尾** → `src/components/SiteFooter.astro`，由 `Base.astro` 放在每一頁最後；樣式在 `src/styles/site.css`。
 改這支、`Nav.astro` 或 `site.css`／`brand.css`，全站兩萬多頁的 HTML 都會跟著變，動之前先查實驗占用（seo-ops `bin/impact.mjs --site seh.tw --check`）。
 

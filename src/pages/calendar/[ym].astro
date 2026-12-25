@@ -2,8 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import PageHero from '../../components/PageHero.astro';
-import { catVar } from '../../lib/format.mjs';
-import { flatSessions } from '../../lib/build-data.mjs';
+import { mdShort } from '../../lib/format.mjs';
+import { tsOf } from '../../lib/day-lists.mjs';
+import EventList from '../../components/EventList.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { splitWall } from '../../lib/event-rows.mjs';
+import { flatSessions, photoDb } from '../../lib/build-data.mjs';
 import { monthSeason } from '../../lib/season.mjs';
 import { cityShort } from '../../lib/hubs.mjs';
 import SeasonList from '../../components/SeasonList.astro';
@@ -48,24 +52,28 @@ const cityNames = season ? [...new Set(season.items.map((d) => d.city).filter(Bo
 const pageDesc = (season
   ? `${season.word}活動 ${season.items.length} 個，列出日期、地點與是否免費${cityNames.length ? `：${cityNames.slice(0, 8).join('、')}` : ''}。` : '')
   + `${y} 年 ${m} 月台灣的文化活動行事曆，共 ${rows.length} 場次。`;
+const db = await photoDb();
+const usedPh = new Set();
+const seasonPh = season && splitWall(season.items, db, usedPh, { thumbs: 0 });
 ---
 <Base title={pageTitle} description={pageDesc} noindex={old}>
   <div class="shell">
     <Nav current="calendar" />
-    <PageHero kicker="文化活動月曆" icon={'calendar'} tone="coral">
+    <PageHero kicker="文化活動月曆">
       <Fragment slot="title">{y} 年 {m} 月</Fragment>
       
-      <p class="sub"><strong class="tabular">{rows.length}</strong> 場次</p>
+      <p class="ph-num" slot="num"><strong>{rows.length}</strong> 場次</p>
     </PageHero>
 
     {season && (
-      <section class="nye" aria-label={season.heading}>
-        <h2>{season.heading}</h2>
-        <SeasonList items={season.items} entry="calendar_season" />
+      <section class="band" aria-label={season.heading}>
+        <h2 class="sec-h">{season.heading}</h2>
+        <EventList split={{ wall: seasonPh.wall, rest: [], img: false }} lead={(d) => mdShort(tsOf(d))} meta={(d) => [d.city, d.venue].filter(Boolean).join('・')} showCat={false} goal="calendar_season" />
+        <SeasonList items={seasonPh.rest.map((x) => x.d)} entry="calendar_season" />
       </section>
     )}
 
-    <div class="cal" role="table" aria-label={`${y} 年 ${m} 月行事曆`}>
+    <div class="cal-grid" role="table" aria-label={`${y} 年 ${m} 月行事曆`}>
       {WD.map((w) => <div class="wd" role="columnheader">{w}</div>)}
       {cells.map((d) => {
         if (!d) return <div class="cell empty" />;
@@ -74,43 +82,17 @@ const pageDesc = (season
         const level = list.length === 0 ? 0 : Math.ceil((list.length / maxN) * 3);
         return (
           <div class={`cell lv${level}`}>
-            <span class="dn tabular">{d}</span>
-            {list.length > 0 && <span class="cn tabular">{list.length}</span>}
+            <span class="dn">{d}</span>
+            {list.length > 0 && <span class="cn">{list.length}</span>}
             <ul class="mini">
               {list.slice(0, 2).map((e) => (
-                <li><a href={`/event/${e.slug}`} style={`color:var(${catVar(e.cat)})`}>{e.title.slice(0, 10)}</a></li>
+                <li><a href={`/event/${e.slug}`}>{e.title.slice(0, 10)}</a></li>
               ))}
             </ul>
           </div>
         );
       })}
     </div>
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .nye { margin: var(--space-5) 0 0; padding: var(--space-4) var(--space-5); background: var(--seh-card); border-radius: var(--seh-radius); box-shadow: var(--seh-shadow); }
-  .nye h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
-  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin: var(--space-5) 0 var(--space-9);
-         background: var(--border-subtle); border-radius: var(--seh-radius); overflow: hidden; box-shadow: var(--seh-shadow); }
-  .wd { background: var(--seh-forest); color: var(--seh-card); padding: 0.6rem; text-align: center; font-size: var(--text-xs); font-weight: 700; }
-  .wd:nth-child(6), .wd:nth-child(7) { background: var(--seh-coral); color: var(--seh-ink); }
-  /* min-width: 0 與 overflow: hidden：長標題不能把格子撐寬（原本會蓋到隔壁格、跑出月曆） */
-  .cell { position: relative; min-width: 0; min-height: 7.5rem; padding: 0.55rem 0.6rem; overflow: hidden; background: var(--seh-card); }
-  .cell.empty { background: var(--bg-surface); }
-  .cell.lv1 { background: var(--seh-card); }
-  .cell.lv2 { background: var(--seh-forest-weak); }
-  .cell.lv3 { background: var(--seh-sun-weak); }
-  .dn { font-size: var(--text-sm); font-weight: 800; color: var(--text-primary); }
-  .cn { position: absolute; top: 0.55rem; right: 0.6rem; padding: 0 0.5em; border-radius: 999px;
-        font-size: var(--text-xs); font-weight: 700; background: var(--seh-coral-weak); color: var(--seh-coral-deep); }
-  .mini { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
-  .mini li { min-width: 0; }
-  .mini a { display: block; font-size: var(--text-xs); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mini a:hover { text-decoration: underline; }
-  @media (max-width: 700px) {
-    .cell { min-height: 4.5rem; padding: 0.4rem; }
-    .mini { display: none; }
-    .cn { position: static; display: inline-block; margin-top: 0.3rem; }
-    .wd { padding: 0.4rem 0; }
-  }
-</style>

@@ -7,8 +7,11 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import VenueFacts from '../../components/VenueFacts.astro';
 import SaveShare from '../../components/SaveShare.astro';
 import { venueNode, crumbTrail } from '../../lib/jsonld/index.mjs';
-import { catVar } from '../../lib/format.mjs';
-import { allVenues, flatSessions, isIndexable, venueNames, verifiedState } from '../../lib/build-data.mjs';
+import EventList from '../../components/EventList.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { pickPhoto } from '../../lib/photos.mjs';
+import { splitWall } from '../../lib/event-rows.mjs';
+import { allVenues, flatSessions, isIndexable, venueNames, verifiedState, photoDb } from '../../lib/build-data.mjs';
 import { upcomingSessions, pastSessions, leadText } from '../../lib/day-lists.mjs';
 import { sourceLabel } from '../../lib/source-names.mjs';
 import { toSchemaSpec } from '../../lib/opening-hours.mjs';
@@ -263,11 +266,19 @@ const trail = crumbTrail([
 ], h1);
 const schedFirst = isPerform && rows.length > 0;
 const catId = (c) => `t-${encodeURIComponent(c).replace(/%/g, '')}`;
+// 照片：頁首放場館照；清單裡的活動海報先貼成一排
+const db = await photoDb();
+const usedPh = new Set();
+const photo = pickPhoto({ venue: v.name }, db, usedPh, ['place']);
+const one = grouped ? null : splitWall(listRows, db, usedPh);
+const groupsPh = grouped ? catGroups.map(([c, list]) => [c, list, splitWall(list, db, usedPh, { max: 4 })]) : [];
+const leadOf = (d) => leadText(d, buildNow);
+const metaOf = (d) => (halls.length > 0 && d.venue) || '';
 ---
 <Base title={title} noindex={!indexable} description={description} jsonld={ld} breadcrumbs={trail}>
   <div class="shell">
     <Nav current="venues" />
-    <PageHero kicker="場館" icon={'building'} tone="sage">
+    <PageHero kicker="場館" photo={photo}>
       <Breadcrumb slot="top" trail={trail} />
       <Fragment slot="title">{h1}</Fragment>
       
@@ -275,12 +286,12 @@ const catId = (c) => `t-${encodeURIComponent(c).replace(/%/g, '')}`;
       <p class="sub"><strong class="tabular">{rows.length}</strong> 個近期{isPerform ? '節目' : '活動'}<span class="orig">　收錄 {totalEvents} 個</span>
         <span class="orig">{v.origin === 'group' ? `　${halls.length} 個廳與場地` : v.origin === 'derived' ? '　場地資料由活動資料建立' : '　來自場館名錄'}</span></p>
       {parent && <p class="hall-nav">位於 <a href={`/venue/${parent.slug}`}>{parent.name}</a><span class="orig">（全館近期 {parentUpcoming} 場）</span>
-        {hallNav.length > 0 && <>　同館：{hallNav.map((h) => <><a href={`/venue/${h.slug}`}>{h.name}</a><span class="orig tabular"> {h.upcoming} 場</span>{' '}</>)}</>}</p>}
-      {!parent && halls.length > 0 && hallNav.length > 0 && <p class="hall-nav">各廳：{hallNav.map((h) => <><a href={`/venue/${h.slug}`}>{h.name}</a><span class="orig tabular"> {h.upcoming} 場</span>{' '}</>)}</p>}
+        {hallNav.length > 0 && <>　同館：{hallNav.map((h) => <><a href={`/venue/${h.slug}`}>{h.name}</a><span class="orig"> {h.upcoming} 場</span>{' '}</>)}</>}</p>}
+      {!parent && halls.length > 0 && hallNav.length > 0 && <p class="hall-nav">各廳：{hallNav.map((h) => <><a href={`/venue/${h.slug}`}>{h.name}</a><span class="orig"> {h.upcoming} 場</span>{' '}</>)}</p>}
       {(v.address || nextTwo.length > 0) && (
         <dl class="quick">
           {v.address && <div><dt>地址</dt><dd>{v.address}</dd></div>}
-          {nextTwo.length > 0 && <div><dt>接下來</dt><dd>{nextTwo.map((d, i) => <>{i > 0 && '、'}<a href={`/event/${d.slug}`}><time class="tabular" datetime={d.at}>{leadText(d, buildNow)}</time> {d.title}</a></>)}</dd></div>}
+          {nextTwo.length > 0 && <div><dt>接下來</dt><dd>{nextTwo.map((d, i) => <>{i > 0 && '、'}<a href={`/event/${d.slug}`}><time datetime={d.at}>{leadText(d, buildNow)}</time> {d.title}</a></>)}</dd></div>}
         </dl>
       )}
       <div class="save-row"><SaveShare kind="venue" slug={v.slug} title={h1} place={[v.city, v.district].filter(Boolean).join('')} url={`${Astro.site?.toString().replace(/\/$/, '') ?? ''}/venue/${encodeURIComponent(v.slug)}`} /></div>
@@ -289,84 +300,39 @@ const catId = (c) => `t-${encodeURIComponent(c).replace(/%/g, '')}`;
     {!schedFirst && <VenueFacts v={v} parent={parent} halls={hallList} hoursCheckedAt={hoursCheckedAt} hoursStale={hoursStale} />}
 
     {grouped ? (
-      <>
+      <section class="isec">
         <h2 class="sec-h">{isPerform ? '近期節目' : '近期活動'}（依類型）</h2>
-        <p class="catrow">{catGroups.map(([c, list]) => (
-          <a href={`#${catId(c)}`} style={`color:var(${catVar(c)})`}>{c}<b class="tabular">{list.length}</b></a>
-        ))}</p>
-        {catGroups.map(([c, list]) => (
-          <section class="catsec" id={catId(c)}>
-            <h3 class="h-cat" style={`color:var(${catVar(c)})`}>{c}</h3>
-            <ol class="ev-list">
-              {list.map((d) => (
-                <li><a href={`/event/${d.slug}`}>
-                  <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-                  <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
-                    {halls.length > 0 && d.venue && <span class="ev-m">{d.venue}</span>}</span>
-                </a></li>
-              ))}
-            </ol>
-          </section>
+        <p class="catrow">{catGroups.map(([c, list]) => <a href={`#${catId(c)}`}>{c}<b>{list.length}</b></a>)}</p>
+        {groupsPh.map(([c, , split]) => (
+          <>
+            <h3 class="h-cat" id={catId(c)}>{c}</h3>
+            <EventList split={split} lead={leadOf} meta={metaOf} showCat={false} />
+          </>
         ))}
-      </>
-    ) : (
-      <>
-        {rows.length > 0 && <h2 class="sec-h">{isPerform ? '近期節目' : '近期活動'}</h2>}
-        {rows.length > 0 && <ol class="ev-list">
-          {listRows.map((d) => (
-            <li><a href={`/event/${d.slug}`}>
-              <time class="ev-lead tabular" datetime={d.at}>{leadText(d, buildNow)}</time>
-              <span class="ev-body"><span class="ev-t">{d.title}{d.isFree === true && <span class="tag-free">免費</span>}</span>
-                {halls.length > 0 && d.venue && <span class="ev-m">{d.venue}</span>}</span>
-              <span class="ev-cat" data-cat={d.cat || ''} style={`color:var(${catVar(d.cat)})`}>{d.cat}</span>
-            </a></li>
-          ))}
-        </ol>}
-      </>
+      </section>
+    ) : rows.length > 0 && (
+      <section class="isec">
+        <h2 class="sec-h">{isPerform ? '近期節目' : '近期活動'}</h2>
+        <EventList split={one} lead={leadOf} meta={metaOf} />
+      </section>
     )}
     {rows.length === 0 && (
-      <section class="none">
+      <section class="isec split">
         <h2 class="sec-h">近期活動</h2>
-        <p class="empty-note">{lastMonth ? <>目前沒有近期活動，最近一次活動是 <time class="tabular" datetime={lastMonth}>{lastMonth}</time>。</> : '目前沒有收錄到這個場館的活動。'}</p>
-        {v.city && cityUpcoming > 0 && <p class="city-go"><a href={`/city/${v.city}`}>看{v.city}的近期活動</a><span class="orig tabular">　{cityUpcoming} 個</span></p>}
+        <p class="body">{lastMonth ? <>目前沒有近期活動，最近一次活動是 <time datetime={lastMonth}>{lastMonth}</time>。</> : '目前沒有收錄到這個場館的活動。'}</p>
+        {v.city && cityUpcoming > 0 && <p class="go-more"><a href={`/city/${v.city}`}>看{v.city}的近期活動</a><span class="orig">　{cityUpcoming} 個</span></p>}
       </section>
     )}
     {schedFirst && <VenueFacts v={v} parent={parent} halls={hallList} hoursCheckedAt={hoursCheckedAt} hoursStale={hoursStale} />}
     {peers.length > 0 && (
-      <nav class="peers" aria-label={`${v.city}其他場館`}>
+      <nav class="isec split" aria-label={`${v.city}其他場館`}>
         <h2 class="sec-h">{v.city}其他場館</h2>
-        <ul>{peers.map((x) => <li><a href={`/venue/${x.slug}`}>{x.name}</a><span class="orig tabular"> 近期 {x.upcoming} 場</span></li>)}</ul>
+        <ul class="lines">{peers.map((x) => <li><a href={`/venue/${x.slug}`}>{x.name}</a><span class="n"> 近期 {x.upcoming} 場</span></li>)}</ul>
       </nav>
     )}
     {derivedFrom && derivedFrom.names.length > 0 && (
-      <footer class="prov">場地資料由活動資料建立，來自{derivedFrom.names.join('、')}{derivedFrom.last && <>；最後更新 <time class="tabular" datetime={derivedFrom.last}>{derivedFrom.last}</time></>}。<a href="/about">資料怎麼來的</a>　<CorrectionLink /></footer>
+      <footer class="prov"><p>場地資料由活動資料建立，來自{derivedFrom.names.join('、')}{derivedFrom.last && <>；最後更新 <time datetime={derivedFrom.last}>{derivedFrom.last}</time></>}。<a href="/about">資料怎麼來的</a>　<CorrectionLink /></p></footer>
     )}
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .aka { margin-top: 0.5rem; color: var(--text-secondary); font-size: var(--text-sm); }
-  .orig { color: var(--text-muted); font-size: var(--text-sm); }
-  .hall-nav { margin-top: 0.8rem; font-size: var(--text-sm); color: var(--text-secondary); }
-  .hall-nav a { display: inline-flex; align-items: center; min-height: 40px; margin: 2px 0; padding: 0 0.9rem; border-radius: 999px;
-    background: var(--seh-card); border: var(--hairline) solid var(--border-subtle); font-weight: 700; text-decoration: none; color: var(--text-primary); }
-  .hall-nav a:hover { border-color: var(--seh-ink); }
-  .catrow { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: var(--space-4); max-width: none; }
-  .catrow a { display: inline-flex; gap: 0.5rem; text-decoration: none; font-size: var(--text-sm); }
-  .catrow b { color: var(--text-muted); font-weight: 400; }
-  .catsec { margin-top: var(--space-6); }
-  .h-cat { font-family: var(--font-body); font-weight: 700; font-size: var(--text-base); letter-spacing: 0; }
-  .catsec .ev-list { margin-top: var(--space-3); margin-bottom: 0; }
-  .save-row { margin-top: var(--space-4); }
-  .quick { margin-top: var(--space-3); display: grid; gap: 0.3rem; font-size: var(--text-sm); color: var(--text-secondary); }
-  .quick div { display: flex; gap: 0.75rem; }
-  .quick dt { flex: none; color: var(--text-muted); }
-  .quick dd { margin: 0; }
-  .peers { margin-top: var(--space-8); }
-  .peers ul { list-style: none; padding: 0; margin-top: var(--space-3); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  .peers a { font-weight: 700; }
-  .none .empty-note { padding-block: var(--space-3) 0; }
-  .city-go { margin-top: var(--space-3); }
-  .city-go a { font-weight: 700; }
-  .prov { margin-top: var(--space-8); padding-top: var(--space-5); border-top: var(--hairline) solid var(--border-subtle);
-          font-size: var(--text-sm); color: var(--text-muted); max-width: 46rem; }
-</style>

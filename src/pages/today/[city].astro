@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import PageHero from '../../components/PageHero.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import HubList from '../../components/HubList.astro';
+import EventList from '../../components/EventList.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { splitWall } from '../../lib/event-rows.mjs';
 import { crumbTrail, eventItemList } from '../../lib/jsonld/index.mjs';
-import { catVar, fmtNum, WD, hhmm, midnight } from '../../lib/format.mjs';
-import { flatSessions, builtHubs, indexableEvent } from '../../lib/build-data.mjs';
+import { fmtNum, WD, hhmm, midnight } from '../../lib/format.mjs';
+import { flatSessions, builtHubs, indexableEvent, photoDb } from '../../lib/build-data.mjs';
 import { eventsIn, groupByCat, titleWords, cityShort } from '../../lib/hubs.mjs';
 
 // 「板橋今天有什麼活動」「台北今天活動」：/today 是全台，/today/<縣市> 是單一縣市。
@@ -43,27 +45,31 @@ const description = `${ask}？${dayLabel} ${city}有 ${list.length} 個活動`
 const trail = crumbTrail([{ name: '今天', href: '/today' }], `${place}今天`);
 const shown = groups.flatMap(([, l]) => l.slice(0, CAP));
 const ld = eventItemList(shown.slice(0, 100), `${dayLabel} ${city}的文化活動`);
+const db = await photoDb();
+const usedPh = new Set();
+const groupsPh = groups.map(([c, l]) => [c, l, splitWall(l.slice(0, CAP), db, usedPh)]);
+const [dayN, dayW] = dayLabel.split(' ');
 ---
 <Base title={title} description={description} breadcrumbs={trail} jsonld={ld} noindex={thin}>
   <div class="shell">
     <Nav current="today" />
-    <PageHero kicker="今天想出門" icon={'sun'} tone="sun">
+    <PageHero kicker="今天想出門">
       <Breadcrumb slot="top" trail={trail} />
       <Fragment slot="title">{ask}</Fragment>
       
-      <p class="sub">{dayLabel}　<strong class="tabular">{fmtNum(list.length)}</strong> 個活動</p>
       <p class="lead">
         {list.length
           ? <>今天開始的有 {fresh} 個{list.length - fresh ? `，展期跨過今天、現在去都看得到的有 ${list.length - fresh} 個` : ''}{freeN ? `；來源標示免費的 ${freeN} 個` : ''}。清單每天凌晨重建，晚間的場次請以主辦單位公告為準。</>
           : <>{city}今天還沒有收錄到活動，可以看<a href={`/weekend/${city}`}>這週末</a>或<a href={`/city/${city}`}>接下來的活動</a>。</>}
       </p>
+      <p class="ph-num" slot="num"><strong>{dayN}</strong> {dayW}　{fmtNum(list.length)} 個活動</p>
     </PageHero>
 
-    {groups.map(([c, l]) => (
-      <section class="grp">
-        <h2 class="sec-h"><span style={`color:var(${catVar(c)})`}>{c}</span> <span class="tabular n">{l.length}</span></h2>
-        <HubList rows={l.slice(0, CAP)} lead={lead} showCity={false} showCat={false} />
-        {l.length > CAP && <p class="more">另有 {l.length - CAP} 個，<a href={`/city/${city}`}>看{city}全部活動</a></p>}
+    {groupsPh.map(([c, l, split]) => (
+      <section class="isec">
+        <h2 class="sec-h">{c} <span class="badge">{l.length}</span></h2>
+        <EventList split={split} lead={lead} meta={(d) => [d.venue, d.district].filter(Boolean).join('　')} showCat={false} fold />
+        {l.length > CAP && <p class="go-more">另有 {l.length - CAP} 個，<a href={`/city/${city}`}>看{city}全部活動</a></p>}
       </section>
     ))}
 
@@ -73,13 +79,6 @@ const ld = eventItemList(shown.slice(0, 100), `${dayLabel} ${city}的文化活�
       {hubs.free.has(city) && <a href={`/free/${city}`}>{place}免費活動</a>}
       <a href="/today">全台今天</a>
     </nav>
+    <PhotoCredit used={usedPh} />
   </div>
 </Base>
-<style>
-  .lead { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--text-secondary); max-width: var(--measure); }
-  .grp { margin-top: var(--space-7); }
-  .n { color: var(--text-muted); font-weight: 400; }
-  .more { font-size: var(--text-sm); color: var(--text-muted); }
-  .also { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: var(--space-8) 0 var(--space-9);
-          padding-top: var(--space-5); border-top: var(--hairline) solid var(--border-subtle); font-size: var(--text-sm); }
-</style>
