@@ -455,24 +455,25 @@
     "interval": "1h",
     "min": "1h",
     "max": "12h",
-    "lastFetchedAt": "2026-12-25T04:10:03+08:00",
-    "lastChangedAt": "2026-12-22T12:51:44+08:00",
-    "nextDueAt": "2026-12-25T05:10:03+08:00",
+    "lastFetchedAt": "2026-12-25T06:46:46+08:00",
+    "lastChangedAt": "2026-12-25T06:46:46+08:00",
+    "nextDueAt": "2026-12-25T07:46:46+08:00",
     "unchangedRuns": 0,
-    "contentHash": "9c7078e18109449f16f8e75c9f35d9a28a8d2784af708135800826e4ed8da704",
+    "contentHash": "48d4f1146da19643e5da6b2baec762a4452887ad89dc7e1074f45bd66b73a59d",
     "etag": null,
     "lastModified": null,
     "condSupported": null,
-    "consecutiveFailures": 3,
-    "lastError": "筆數異常縮水 1081 → 441，未覆蓋 raw",
-    "recordCount": 1081,
+    "consecutiveFailures": 0,
+    "lastError": "來源只回 441 筆，沿用 634 筆還沒結束的舊資料",
+    "recordCount": 1075,
     "shrink": {
       "since": "2026-12-23",
       "prev": 1081,
       "count": 441,
       "prevOngoing": 1047,
       "missingOngoing": 634,
-      "guess": "還沒結束的也少了，多半是這次沒抓完整，或來源改版"
+      "guess": "還沒結束的也少了，多半是這次沒抓完整，或來源改版",
+      "carried": 634
     }
   },
   "moc-perform-place": {
