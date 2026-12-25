@@ -43,6 +43,28 @@ export function endedBefore(o, day) {
   return ends.sort().at(-1) < String(day).slice(0, 10);
 }
 
+// 同名的新版接手（2026-12-26）：識別碼用內容算的來源（新竹縣文化局沒有活動編號），來源改一個字
+// 就是「舊的消失＋新的出現」。同一檔活動改了三次說明，被算成消失 3 筆，剩 2 筆就低於五成被隔離，
+// 可是對方網站上本來就只有這 2 檔。舊的消失那天（或之後）同來源有同名的新記錄出現，算被取代，不算縮水。
+const titleOf = (o) => String(o.payload?.title ?? o.payload?.name ?? '').trim();
+/** 同一來源裡，每個名稱各自有哪些記錄（id 與首次觀測日）。 */
+export function firstSeenByTitle(records) {
+  const m = new Map();
+  for (const o of records) {
+    const t = titleOf(o);
+    if (!t) continue;
+    if (!m.has(t)) m.set(t, []);
+    m.get(t).push({ id: o.id, first: String(o.firstObservedAt ?? '').slice(0, 10) });
+  }
+  return m;
+}
+/** 這筆消失的記錄，有沒有同名的另一筆在它消失當天或之後才出現。 */
+export function supersededBy(o, firstSeen) {
+  const gone = String(o.disappearedAt ?? '').slice(0, 10);
+  if (!gone) return false;
+  return (firstSeen.get(titleOf(o)) ?? []).some((x) => x.id !== o.id && x.first >= gone);
+}
+
 // 滾動清單型來源（meta.rollingWindow）：來源只保留最新的 N 則，舊的會被擠掉，
 // 累積下來的「消失比例」必然一直往下掉，不代表壞了。這類改看單輪：scheduler 記在
 // data/schedule-state.json 的這次抓回筆數（正規化過濾之前）掉到 window 一半以下才算異常。只有真的是滾動清單的來源才標，
@@ -59,18 +81,19 @@ try { fetched = JSON.parse(await readFile(path.join(ROOT, 'data', 'schedule-stat
 const rows = [];
 for (const f of (await readdir(OBS_DIR)).filter((x) => x.endsWith('.ndjson')).sort()) {
   const id = f.slice(0, -7);
-  let live = 0, gone = 0, ended = 0, newest = '', oldestFirst = '';
-  for (const line of (await readFile(path.join(OBS_DIR, f), 'utf-8')).split('\n')) {
-    if (!line.trim()) continue;
-    const o = JSON.parse(line);
+  let live = 0, gone = 0, ended = 0, replaced = 0, newest = '', oldestFirst = '';
+  const all = (await readFile(path.join(OBS_DIR, f), 'utf-8')).split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+  const firstSeen = firstSeenByTitle(all);
+  for (const o of all) {
     // 活動結束後被來源下架是正常的，不算縮水——只算「還沒結束就消失」的。
     // 滾動清單型的來源（taipei-gov-hot-events 只留當下 50 筆）不這樣算，每天都會被誤擋。
     if (o.disappearedAt && endedBefore(o, o.disappearedAt)) ended += 1;
+    else if (o.disappearedAt && supersededBy(o, firstSeen)) replaced += 1;
     else if (o.disappearedAt) gone += 1; else live += 1;
     if (o.lastChangedAt > newest) newest = o.lastChangedAt;
     if (!oldestFirst || o.firstObservedAt < oldestFirst) oldestFirst = o.firstObservedAt;
   }
-  rows.push({ id, live, gone, ended, total: live + gone, newest, oldestFirst });
+  rows.push({ id, live, gone, ended, replaced, total: live + gone, newest, oldestFirst });
 }
 
 const problems = [];
@@ -102,7 +125,8 @@ const fails = problems.filter((p) => p[0] === 'fail');
 const warns = problems.filter((p) => p[0] === 'warn');
 console.log(`檢查 ${rows.length} 支來源，活著 ${rows.reduce((a, r) => a + r.live, 0).toLocaleString('en-US')} 筆、`
   + `未結束就消失 ${rows.reduce((a, r) => a + r.gone, 0).toLocaleString('en-US')} 筆、`
-  + `活動結束後下架 ${rows.reduce((a, r) => a + r.ended, 0).toLocaleString('en-US')} 筆（不算縮水）`);
+  + `活動結束後下架 ${rows.reduce((a, r) => a + r.ended, 0).toLocaleString('en-US')} 筆、`
+  + `被同名新版取代 ${rows.reduce((a, r) => a + r.replaced, 0).toLocaleString('en-US')} 筆（後兩種不算縮水）`);
 for (const [, id, msg] of warns) console.log(`  ⚠ ${id}　${msg}`);
 for (const [, id, msg] of fails) console.log(`  ✗ ${id}　${msg}`);
 if (!problems.length) console.log('  沒有異常。');

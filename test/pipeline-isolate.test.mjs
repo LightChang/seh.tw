@@ -81,3 +81,29 @@ test('縮水沿用：這次的照收，上次有這次沒有且還沒結束的�
   assert.equal(m.rows[0].endDate, '2027-03-05');
   assert.equal(carryOverOngoing(prev, [], '2026-12-25'), null);
 });
+
+test('內容當識別碼的小來源：同名新版接手的舊記錄不算消失；沒有新版接手的照樣隔離', async () => {
+  // 新竹縣文化局 2026-12-24：對方只有 2 檔活動，其中一檔改過 3 次說明，舊版 3 筆被算成消失 → 2/5 被隔離
+  const ev = (key, title, extra = {}) => { const o = obs(event('small', key)); return { ...o, ...extra, payload: { ...o.payload, title } }; };
+  const versions = [
+    ev('v1', '藝術季', { firstObservedAt: dayOffset(-90), disappearedAt: dayOffset(-60) }),
+    ev('v2', '藝術季', { firstObservedAt: dayOffset(-60), disappearedAt: dayOffset(-30) }),
+    ev('v3', '藝術季', { firstObservedAt: dayOffset(-30), disappearedAt: dayOffset(-10) }),
+    ev('v4', '藝術季', { firstObservedAt: dayOffset(-10) }),
+    ev('p', '常設展', { firstObservedAt: dayOffset(-90) }),
+  ];
+  let root = await makeRoot({ small: versions, ok: src('ok', 30) });
+  const prev = await prevDir({ small: versions, ok: src('ok', 30) });
+  let r = await runStage(root, 'check-health.mjs', ['--isolate', prev]);
+  assert.equal(r.code, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /被同名新版取代 3 筆/);
+  assert.deepEqual(await readJson(root, 'data/source-quarantine.json'), {});
+  await cleanup(root);
+  // 三筆不同名的活動沒結束就不見、也沒有新版：照舊隔離
+  const lost = [...['a', 'b', 'c'].map((k) => ev(k, `活動${k}`, { firstObservedAt: dayOffset(-90), disappearedAt: dayOffset(-1) })), ev('p', '常設展'), ev('q', '美展')];
+  root = await makeRoot({ small: lost, ok: src('ok', 30) });
+  r = await runStage(root, 'check-health.mjs', ['--isolate', prev]);
+  assert.equal(r.code, 0, r.stdout + r.stderr);
+  assert.ok((await readJson(root, 'data/source-quarantine.json')).small, '真的少掉的要隔離');
+  await cleanup(root);
+});
