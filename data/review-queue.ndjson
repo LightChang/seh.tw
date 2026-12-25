@@ -79,10 +79,10 @@
 {"id":"rq_bld_bld_25.0175_121.5332","kind":"building-unnamed","payload":{"buildingId":"bld_25.0175_121.5332","halls":["New Acropolis Taiwan 新衛城台灣","台北書林書店＋Google Meet"],"lat":25.0175,"lng":121.53317},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0403_121.5389","kind":"building-unnamed","payload":{"buildingId":"bld_25.0403_121.5389","halls":["C-LAB 臺灣聲響實驗室","PLAY HUB 玩・劇 創意基地"],"lat":25.0402706,"lng":121.5389182},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0427_121.5073","kind":"building-unnamed","payload":{"buildingId":"bld_25.0427_121.5073","halls":["全台首輪上映戲院/光點華山電影館、真善美戲院、台北信義威秀影城、南港 LaLaport 威秀影城、喜樂時代影城南港店、 新店裕隆城威秀影城 、桃園統領威秀影城、台中 iFG 遠雄威秀影城、台中王牌映画影城  台南大遠百威秀影城等","全台首輪上映戲院/台北真善美等","全台首輪上映戲院/真善美劇院、台北信義威秀影城、南港LaLaport威秀影城、新店裕隆城威秀影城、台南大遠百威秀影城、高雄大遠百威秀影城（陸續增加中）等","西門紅樓2樓"],"lat":25.04269,"lng":121.50734},"suggested":"name","status":"open","decidedAt":null}
+{"id":"rq_bld_bld_25.0445_121.5168","kind":"building-unnamed","payload":{"buildingId":"bld_25.0445_121.5168","halls":["崇友文教基金會","齊文藝室- 共享工作吧"],"lat":25.04445,"lng":121.51684},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0417_121.5525","kind":"building-unnamed","payload":{"buildingId":"bld_25.0417_121.5525","halls":["聯邦藝術中心","阿波羅畫廊"],"lat":25.04168,"lng":121.55249},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0335_121.5227","kind":"building-unnamed","payload":{"buildingId":"bld_25.0335_121.5227","halls":["中正紀念堂 三樓 多媒體人權展區","若木藝廊"],"lat":25.03349,"lng":121.52268},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0302_121.5169","kind":"building-unnamed","payload":{"buildingId":"bld_25.0302_121.5169","halls":["新藝向玩藝所（台北市中正區寧波西街72號）","牯嶺街書香創意市集"],"lat":25.03019,"lng":121.51685},"suggested":"name","status":"open","decidedAt":null}
-{"id":"rq_bld_bld_25.0445_121.5168","kind":"building-unnamed","payload":{"buildingId":"bld_25.0445_121.5168","halls":["崇友文教基金會","齊文藝室- 共享工作吧"],"lat":25.04445,"lng":121.51684},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0441_121.5609","kind":"building-unnamed","payload":{"buildingId":"bld_25.0441_121.5609","halls":["松山文創園區 2、3、4 號倉庫","松山文創園區 5號倉庫","誠品書店松菸3F FORUM","誠品松菸表演廳B1"],"lat":25.04409,"lng":121.5609},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0095_121.5394","kind":"building-unnamed","payload":{"buildingId":"bld_25.0095_121.5394","halls":["周末主題活動｜蟾蜍山煥民新村","蟾蜍山大客廳（週一固定休館）","蟾蜍山煥民新村"],"lat":25.00946,"lng":121.53936},"suggested":"name","status":"open","decidedAt":null}
 {"id":"rq_bld_bld_25.0429_121.5196","kind":"building-unnamed","payload":{"buildingId":"bld_25.0429_121.5196","halls":["台大校友會館4樓","苗栗陶瓷農創園區"],"lat":25.04293,"lng":121.51958},"suggested":"name","status":"open","decidedAt":null}
@@ -95,9 +95,9 @@
 {"id":"rq_cat_5","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"技職永續破風者－職業試探與適性發展共育計畫","events":20},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_6","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"臺灣科學節活動","events":16},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_7","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"116年展廳科教活動","events":12},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_8","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、圖書館利用教育","events":10},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_9","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"116年假日科學饗宴-春季班","events":8},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_10","kind":"category-unmapped","payload":{"source":"ntmofa-events","raw":"活動－一般大眾、活動－家庭親子、活動－學生","events":8},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_8","kind":"category-unmapped","payload":{"source":"ntmofa-events","raw":"活動－一般大眾、活動－家庭親子、活動－學生","events":10},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_9","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、圖書館利用教育","events":10},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_10","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"116年假日科學饗宴-春季班","events":8},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_11","kind":"category-unmapped","payload":{"source":"tainan-culture-events","raw":"講座","events":8},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_12","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"科工創藝生活學堂(37)","events":6},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_13","kind":"category-unmapped","payload":{"source":"npm-events","raw":"#繪畫","events":4},"suggested":"map","status":"open","decidedAt":null}
@@ -109,14 +109,15 @@
 {"id":"rq_cat_19","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"春季班","events":2},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_20","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"(重複計算)2026第七屆臺灣科學節","events":2},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_21","kind":"category-unmapped","payload":{"source":"ntmofa-events","raw":"活動－家庭親子","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_22","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、研習班","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_23","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、留學活動","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_24","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、教育、文化、主題活動、講座、展覽、影片欣賞、親子同樂","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_25","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、藝術文化、活動訊息、綜合、教育、主題活動、成長學習、親子同樂","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_26","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"藝術文化、教育、文化、講座、研習班、終身學習","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_27","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、藝術文化、活動訊息、綜合、教育、主題活動、講座、展覽、影片欣賞、兒童活動、終身學習、成長學習、文化展覽","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_28","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、電影、文化、影片欣賞","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_29","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"藝術文化、教育、講座、研習班、展覽","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_30","kind":"category-unmapped","payload":{"source":"twtourism-events","raw":"2,206","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_31","kind":"category-unmapped","payload":{"source":"twtourism-events","raw":"1,2,3,105,108,204,206,210","events":2},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_32","kind":"category-unmapped","payload":{"source":"twtourism-events","raw":"4,109,210","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_22","kind":"category-unmapped","payload":{"source":"ntmofa-events","raw":"活動－一般大眾、活動－教師資源","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_23","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、研習班","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_24","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、留學活動","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_25","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、教育、文化、主題活動、講座、展覽、影片欣賞、親子同樂","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_26","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、藝術文化、活動訊息、綜合、教育、主題活動、成長學習、親子同樂","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_27","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"藝術文化、教育、文化、講座、研習班、終身學習","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_28","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、藝術文化、活動訊息、綜合、教育、主題活動、講座、展覽、影片欣賞、兒童活動、終身學習、成長學習、文化展覽","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_29","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"綜合資訊、電影、文化、影片欣賞","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_30","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"藝術文化、教育、講座、研習班、展覽","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_31","kind":"category-unmapped","payload":{"source":"twtourism-events","raw":"2,206","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_32","kind":"category-unmapped","payload":{"source":"twtourism-events","raw":"1,2,3,105,108,204,206,210","events":2},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_33","kind":"category-unmapped","payload":{"source":"twtourism-events","raw":"4,109,210","events":2},"suggested":"map","status":"open","decidedAt":null}

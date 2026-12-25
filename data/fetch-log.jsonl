@@ -252,3 +252,35 @@
 {"at":"2026-12-25T04:10:03+08:00","id":"ysnp-activities","outcome":"unchanged","via":"fetch","count":31,"ms":4970}
 {"at":"2026-12-25T04:10:03+08:00","id":"boch-heritage","outcome":"failed","error":"This operation was aborted","ms":323343}
 {"at":"2026-12-25T06:46:46+08:00","id":"moc-events","outcome":"changed","via":"fetch","count":1075,"ms":2150}
+{"at":"2026-12-26T02:00:57+08:00","id":"moc-community","outcome":"changed","via":"taiwan-intake","count":8010,"bytes":24185861}
+{"at":"2026-12-26T02:00:46+08:00","id":"nstm-activities","outcome":"changed","via":"taiwan-intake","count":140,"bytes":46198}
+{"at":"2026-12-26T06:38:29+08:00","id":"hsinchu-county-culture-events","outcome":"unchanged","via":"fetch","count":8,"ms":632}
+{"at":"2026-12-26T06:38:29+08:00","id":"arte-events","outcome":"unchanged","via":"fetch","count":26,"ms":2169}
+{"at":"2026-12-26T06:38:29+08:00","id":"boch-heritage-arts-crafts","outcome":"unchanged","via":"fetch","count":358,"ms":2648}
+{"at":"2026-12-26T06:38:29+08:00","id":"kmfa-events","outcome":"changed","via":"fetch","count":35,"ms":3619}
+{"at":"2026-12-26T06:38:29+08:00","id":"moca-taipei-events","outcome":"unchanged","via":"fetch","count":7,"ms":1794}
+{"at":"2026-12-26T06:38:29+08:00","id":"nantou-arts-events","outcome":"unchanged","via":"fetch","count":132,"ms":2710}
+{"at":"2026-12-26T06:38:29+08:00","id":"ncfta-activities","outcome":"changed","via":"fetch","count":27,"ms":711}
+{"at":"2026-12-26T06:38:29+08:00","id":"boch-heritage-folklore","outcome":"unchanged","via":"fetch","count":292,"ms":3034}
+{"at":"2026-12-26T06:38:29+08:00","id":"ncl-events","outcome":"unchanged","via":"fetch","count":4,"ms":748}
+{"at":"2026-12-26T06:38:29+08:00","id":"moc-emap-poi","outcome":"changed","via":"fetch","count":14373,"ms":8099}
+{"at":"2026-12-26T06:38:29+08:00","id":"nmns-exhibitions","outcome":"unchanged","via":"fetch","count":8,"ms":1438}
+{"at":"2026-12-26T06:38:29+08:00","id":"national-public-libraries","outcome":"unchanged","via":"fetch","count":22,"ms":6406}
+{"at":"2026-12-26T06:38:29+08:00","id":"ntch-programs","outcome":"unchanged","via":"fetch","count":22,"ms":329}
+{"at":"2026-12-26T06:38:29+08:00","id":"npm-events","outcome":"failed","error":"HTTP 403","ms":1736}
+{"at":"2026-12-26T06:38:29+08:00","id":"moc-events","outcome":"changed","via":"fetch","count":1059,"ms":1739}
+{"at":"2026-12-26T06:38:29+08:00","id":"ntpc-culture-events","outcome":"changed","via":"fetch","count":51,"ms":767}
+{"at":"2026-12-26T06:38:29+08:00","id":"ntt-programs","outcome":"unchanged","via":"fetch","count":54,"ms":550}
+{"at":"2026-12-26T06:38:29+08:00","id":"ntmofa-events","outcome":"changed","via":"fetch","count":43,"ms":6232}
+{"at":"2026-12-26T06:38:29+08:00","id":"taipei-gov-hot-events","outcome":"changed","via":"fetch","count":50,"ms":284}
+{"at":"2026-12-26T06:38:29+08:00","id":"taoyuan-tourism-events","outcome":"changed","via":"fetch","count":84,"ms":728}
+{"at":"2026-12-26T06:38:29+08:00","id":"taipei-culture-events","outcome":"changed","via":"fetch","count":263,"ms":4422}
+{"at":"2026-12-26T06:38:29+08:00","id":"tnam-events","outcome":"unchanged","via":"fetch","count":12,"ms":2711}
+{"at":"2026-12-26T06:38:29+08:00","id":"tfam-exhibitions","outcome":"unchanged","via":"fetch","count":584,"ms":3343}
+{"at":"2026-12-26T06:38:29+08:00","id":"boch-heritage-preservers","outcome":"unchanged","via":"fetch","count":1061,"ms":12424}
+{"at":"2026-12-26T06:38:29+08:00","id":"tpac-programs","outcome":"changed","via":"fetch","count":17,"ms":1380}
+{"at":"2026-12-26T06:38:29+08:00","id":"twtourism-events","outcome":"unchanged","via":"fetch","count":1346,"ms":1358}
+{"at":"2026-12-26T06:38:29+08:00","id":"ntm-activities","outcome":"changed","via":"fetch","count":26,"ms":12422}
+{"at":"2026-12-26T06:38:29+08:00","id":"weiwuying-programs","outcome":"changed","via":"fetch","count":130,"ms":823}
+{"at":"2026-12-26T06:38:29+08:00","id":"ysnp-activities","outcome":"unchanged","via":"fetch","count":31,"ms":3436}
+{"at":"2026-12-26T06:38:29+08:00","id":"boch-heritage","outcome":"changed","via":"fetch","count":6445,"ms":40565}

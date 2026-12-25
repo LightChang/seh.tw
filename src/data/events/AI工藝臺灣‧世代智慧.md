@@ -5,7 +5,7 @@ title: "AI工藝臺灣‧世代智慧"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 81
+popularity: 94
 performers: 
   - nameRaw: "王清霜"
     country: "中華民國"

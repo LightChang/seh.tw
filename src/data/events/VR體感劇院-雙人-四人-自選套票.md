@@ -5,7 +5,7 @@ title: "VR體感劇院｜雙人＆四人 自選套票"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 6
+popularity: 10
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JGYISE"
 sessions: 
   - startAt: "2026-12-18T13:00:00+08:00"

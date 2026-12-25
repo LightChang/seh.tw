@@ -5,7 +5,7 @@ title: "潮間湧動 2026 Free Open Day徵件展"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 30
+popularity: 38
 sessions: 
   - startAt: "2026-12-03T12:00:00+08:00"
     granularity: "datetime"

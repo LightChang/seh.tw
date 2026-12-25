@@ -5,7 +5,7 @@ title: "穹頂計畫Ⅱ 潘神之子"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 38
+popularity: 46
 priceText: "費用:3-6人 $1980"
 performers: 
   - nameRaw: "奇美博物館"

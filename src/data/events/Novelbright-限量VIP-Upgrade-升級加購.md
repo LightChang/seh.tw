@@ -5,7 +5,7 @@ title: "Novelbright 限量VIP Upgrade 升級加購"
 category: "演唱會"
 categoryRaw: "17"
 status: "scheduled"
-popularity: 106
+popularity: 114
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P19XNXK1"
 sessions: 
   - startAt: "2027-02-13T18:00:00+08:00"

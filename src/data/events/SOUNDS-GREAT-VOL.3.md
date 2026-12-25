@@ -5,7 +5,7 @@ title: "SOUNDS GREAT VOL.3"
 category: "舞蹈"
 categoryRaw: "3"
 status: "scheduled"
-popularity: 66
+popularity: 76
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1H6Z2B3"
 sessions: 
   - startAt: "2026-12-26T14:30:00+08:00"

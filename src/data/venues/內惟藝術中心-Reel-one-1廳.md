@@ -10,7 +10,7 @@ addressPrecision: "street"
 lat: 22.6572033
 lng: 120.282306
 buildingId: "bld_22.6579_120.2828"
-eventCount: 87
+eventCount: 95
 eventClusterIds: 
   - "evt_moc-events_6a83722826b32427d060440b"
   - "evt_moc-events_6a83722826b32427d060440e"
@@ -75,12 +75,10 @@ eventClusterIds:
   - "evt_moc-events_6afeb30b26b3245efc753830"
   - "evt_moc-events_6afeb30b26b3245efc753831"
   - "evt_moc-events_6b053ff826b3245efc75386a"
-  - "evt_moc-events_6b06a61326b3245efc753885"
   - "evt_moc-events_6b06a61326b3245efc753888"
   - "evt_moc-events_6b0804be26b3245efc75388e"
   - "evt_moc-events_6b0804be26b3245efc75388f"
   - "evt_moc-events_6b0804be26b3245efc753890"
-  - "evt_moc-events_6b0804be26b3245efc753891"
   - "evt_moc-events_6b0804be26b3245efc753892"
   - "evt_moc-events_6b09554d26b3245efc7538ab"
   - "evt_moc-events_6b09554d26b3245efc7538ac"
@@ -99,4 +97,14 @@ eventClusterIds:
   - "evt_moc-events_6b2a00f626b3246558cc518c"
   - "evt_moc-events_6b2a00f626b3246558cc518e"
   - "evt_moc-events_6b2a00f726b3246558cc5192"
+  - "evt_moc-events_6b2b5c7a26b3246558cc5197"
+  - "evt_moc-events_6b2b5c7a26b3246558cc5198"
+  - "evt_moc-events_6b2b5c7a26b3246558cc519c"
+  - "evt_moc-events_6b2b5c7a26b3246558cc519d"
+  - "evt_moc-events_6b2cc10c26b3246558cc51a8"
+  - "evt_moc-events_6b2cc10c26b3246558cc51ab"
+  - "evt_moc-events_6b2cc10c26b3246558cc51ac"
+  - "evt_moc-events_6b2cc10c26b3246558cc51ae"
+  - "evt_moc-events_6b2cc10c26b3246558cc51b1"
+  - "evt_moc-events_6b2cc10c26b3246558cc51b3"
 ---

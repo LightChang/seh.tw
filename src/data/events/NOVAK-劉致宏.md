@@ -5,7 +5,7 @@ title: "「NOVAK 」劉致宏"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 29
+popularity: 30
 images: 
   - url: "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-19/b6e1fff7-cb64-4564-ad14-214c6b59cd2f/FB活動頁_Liu.jpg"
 organizers: 

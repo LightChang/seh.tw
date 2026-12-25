@@ -15,17 +15,6 @@ organizers:
     role: "master"
 description: "韓國團體 COLOR CODE 於台北西門町 Jack's Studio 舉辦冬季Live演出，自2026年12月24日至2027年1月6日共21場。12月24日免費公演，12月25日至1月5日首次觀看者免費入場一次。預售NT$1,000、現場NT$1,100，詳見KKTIX。主辦KPOPSPACETAIWAN，IG @KPOPSPACETAIWAN"
 sessions: 
-  - startAt: "2026-12-25T13:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-25T22:00:00+08:00"
-    venueNameRaw: "杰克音樂 Jack's Studio"
-    city: "臺北市"
-    district: "萬華區"
-    addressPrecision: "district"
-    lat: 25.04578
-    lng: 121.50552
-    venueId: "ven_derived_杰克音樂-Jack-s-Studio"
-    venueSlug: "杰克音樂-Jack-s-Studio"
   - startAt: "2026-12-26T13:30:00+08:00"
     granularity: "datetime"
     endAt: "2026-12-26T22:00:00+08:00"
