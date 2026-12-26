@@ -5,7 +5,7 @@ title: "T-ARA ENCORE FAN-CON TOUR IN TAIPEI"
 category: "演唱會"
 categoryRaw: "17"
 status: "scheduled"
-popularity: 37
+popularity: 40
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1IWY82L"
 sessions: 
   - startAt: "2027-01-16T17:00:00+08:00"

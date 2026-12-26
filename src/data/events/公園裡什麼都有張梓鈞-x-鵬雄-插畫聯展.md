@@ -5,7 +5,7 @@ title: "〈公園裡什麼都有〉張梓鈞 x 鵬雄 插畫聯展"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 5
+popularity: 7
 images: 
   - url: "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-12-14/f7919ea1-9766-405f-83f1-0741a0eb8add/文化部全國藝文活動資訊網.jpg"
 performers: 

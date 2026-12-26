@@ -5,7 +5,7 @@ title: "【療癒停靠站】AI 時代裡的手感溫度"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 136
+popularity: 137
 images: 
   - url: "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-17/75ffef40-3af8-4866-b346-d2cb27566848/IMG_0068.JPG"
 performers: 

@@ -5,61 +5,9 @@ title: "VR體感劇院｜單元C《戀戀畫時光》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 21
+popularity: 22
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JH0F99"
 sessions: 
-  - startAt: "2026-12-26T11:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-26T13:20:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
-  - startAt: "2026-12-26T13:20:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-26T15:10:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
-  - startAt: "2026-12-26T15:10:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-26T17:00:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
-  - startAt: "2026-12-26T17:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-26T18:50:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
   - startAt: "2026-12-27T11:30:00+08:00"
     granularity: "datetime"
     endAt: "2026-12-27T13:20:00+08:00"

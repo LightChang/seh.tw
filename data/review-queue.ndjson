@@ -96,9 +96,9 @@
 {"id":"rq_cat_6","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"臺灣科學節活動","events":16},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_7","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"116年展廳科教活動","events":12},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_8","kind":"category-unmapped","payload":{"source":"ntmofa-events","raw":"活動－一般大眾、活動－家庭親子、活動－學生","events":10},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_9","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、圖書館利用教育","events":10},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_10","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"116年假日科學饗宴-春季班","events":8},"suggested":"map","status":"open","decidedAt":null}
-{"id":"rq_cat_11","kind":"category-unmapped","payload":{"source":"tainan-culture-events","raw":"講座","events":8},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_9","kind":"category-unmapped","payload":{"source":"tainan-culture-events","raw":"講座","events":10},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_10","kind":"category-unmapped","payload":{"source":"taipei-gov-hot-events","raw":"教育、文化、圖書館利用教育","events":10},"suggested":"map","status":"open","decidedAt":null}
+{"id":"rq_cat_11","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"116年假日科學饗宴-春季班","events":8},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_12","kind":"category-unmapped","payload":{"source":"nstm-activities","raw":"科工創藝生活學堂(37)","events":6},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_13","kind":"category-unmapped","payload":{"source":"npm-events","raw":"#繪畫","events":4},"suggested":"map","status":"open","decidedAt":null}
 {"id":"rq_cat_14","kind":"category-unmapped","payload":{"source":"ntmofa-events","raw":"展覽徵件","events":4},"suggested":"map","status":"open","decidedAt":null}

@@ -1,20 +1,17 @@
 {
-  "at": "2026-12-26T06:38:29+08:00",
-  "attempted": 30,
+  "at": "2026-12-27T04:10:03+08:00",
+  "attempted": 22,
   "changed": [
     "kmfa-events",
-    "ncfta-activities",
+    "moca-taipei-events",
+    "ncl-events",
     "moc-emap-poi",
     "moc-events",
-    "ntpc-culture-events",
-    "ntmofa-events",
+    "ntt-programs",
     "taipei-gov-hot-events",
     "taoyuan-tourism-events",
-    "taipei-culture-events",
-    "tpac-programs",
     "ntm-activities",
-    "weiwuying-programs",
-    "boch-heritage"
+    "weiwuying-programs"
   ],
   "failed": [
     "npm-events"

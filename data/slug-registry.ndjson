@@ -8425,6 +8425,15 @@
 {"clusterId":"evt_tainan-culture-events_25616","kind":"event","slug":"藝文聚場-偶戲說故事二","assignedAt":"2026-12-22"}
 {"clusterId":"evt_tainan-culture-events_25621","kind":"event","slug":"馳馬翫墨-中國書法學會台南市會員暨名家作品展","assignedAt":"2026-12-24"}
 {"clusterId":"evt_tainan-culture-events_25622","kind":"event","slug":"紅瓦鄉韻・藝羊迎春臺南市紅瓦厝藝術協會會員聯展","assignedAt":"2026-12-24"}
+{"clusterId":"evt_tainan-culture-events_25625","kind":"event","slug":"假日廣場冬吟春曲.美之聲音樂會","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25626","kind":"event","slug":"假日廣場-臺灣百年金曲演唱會","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25627","kind":"event","slug":"假日廣場日1-2.16六14-30-佛光山南台別院雲水書坊行動圖書館閱書活動","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25628","kind":"event","slug":"假日廣場日-佛光山南台別院雲水書坊行動圖書館閱書活動-4","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25629","kind":"event","slug":"假日廣場-丽鑫樂隊迎來團圓音樂饗宴","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25630","kind":"event","slug":"假日廣場2-21日15-30台南市謎學研究會金羊元宵猜謎趣","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25631","kind":"event","slug":"KCWO-四管音兒-Saxophone-Quartet","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25632","kind":"event","slug":"銅樂重奏團-TL-Ensemble","assignedAt":"2026-12-27"}
+{"clusterId":"evt_tainan-culture-events_25633","kind":"event","slug":"好好玩聚會所從大堂到巷仔內-漫漫藝術城市流","assignedAt":"2026-12-27"}
 {"clusterId":"evt_taipei-culture-events_00003dea84cb2e64","kind":"event","slug":"七海講堂改變雲門命運的四齣舞作","assignedAt":"2026-11-15"}
 {"clusterId":"evt_taipei-culture-events_0087ada576d2beff","kind":"event","slug":"中華民國筆會名家講座詩為人而作——我的寫作與翻譯","assignedAt":"2026-10-22"}
 {"clusterId":"evt_taipei-culture-events_00e58be2db484a2c","kind":"event","slug":"物.我-林宇軒個展-The-Self-in-Things-Lin-Yu-Shuan-Solo-Exhibition","assignedAt":"2026-10-12"}
@@ -9232,6 +9241,8 @@
 {"clusterId":"evt_taipei-gov-hot-events_9758621","kind":"event","slug":"秀山民眾閱覽室冬日暖呼呼季節書展","assignedAt":"2026-12-22"}
 {"clusterId":"evt_taipei-gov-hot-events_9758624","kind":"event","slug":"秀山民眾閱覽室閱讀新秀閱讀存摺點數贈獎活動","assignedAt":"2026-12-22"}
 {"clusterId":"evt_taipei-gov-hot-events_9758627","kind":"event","slug":"柳鄉兒童圖書館尋找柳鄉的生日密碼閱讀推廣活動","assignedAt":"2026-12-26"}
+{"clusterId":"evt_taipei-gov-hot-events_9758630","kind":"event","slug":"116年三民分館漁橋詩詞吟唱班讀書會-歡迎參加","assignedAt":"2026-12-27"}
+{"clusterId":"evt_taipei-gov-hot-events_9758647","kind":"event","slug":"永春分館1月假日電影院","assignedAt":"2026-12-27"}
 {"clusterId":"evt_taipei-gov-hot-events_9759407","kind":"event","slug":"景美分館1月Fun輕鬆電影院萌寵出擊","assignedAt":"2026-12-23"}
 {"clusterId":"evt_taipei-gov-hot-events_9761988","kind":"event","slug":"城中分館冬日暖心・歲末書香可外借主題書展","assignedAt":"2026-12-25"}
 {"clusterId":"evt_taipei-gov-hot-events_9761992","kind":"event","slug":"終身微學習資訊站第46期開心這件事-大有文章出刊囉-一起來閱讀吧","assignedAt":"2026-12-25"}

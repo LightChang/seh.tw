@@ -5,7 +5,7 @@ title: "穹頂計畫III 末日慶典"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 40
+popularity: 41
 priceText: "費用:3-6人 $1980"
 performers: 
   - nameRaw: "奇美博物館"

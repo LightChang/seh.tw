@@ -5,7 +5,7 @@ title: "SEVENTEEN 歌詞明信片組"
 category: "其他"
 categoryRaw: "15"
 status: "scheduled"
-popularity: 1
+popularity: 5
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1K3WXZ2"
 sessions: 
   - startAt: "2027-01-01T00:00:00+08:00"

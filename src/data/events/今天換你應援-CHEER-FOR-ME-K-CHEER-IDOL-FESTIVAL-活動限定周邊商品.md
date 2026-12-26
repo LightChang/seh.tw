@@ -5,7 +5,7 @@ title: "今天換你應援 CHEER FOR ME K-CHEER IDOL FESTIVAL 活動限定周邊
 category: "其他"
 categoryRaw: "15"
 status: "scheduled"
-popularity: 41
+popularity: 43
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1J0YDFD"
 sessions: 
   - startAt: "2027-01-17T11:00:00+08:00"

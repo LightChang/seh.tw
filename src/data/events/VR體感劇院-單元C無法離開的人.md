@@ -5,7 +5,7 @@ title: "VR體感劇院｜單元C《無法離開的人》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 15
+popularity: 16
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JH0F9G"
 sessions: 
   - startAt: "2027-02-19T14:10:00+08:00"
