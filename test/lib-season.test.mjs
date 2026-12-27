@@ -1,7 +1,7 @@
 // 檔期清單（src/lib/season.mjs）與主管機關活動頁網址（src/lib/official-page.mjs）
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newYearEvents, monthSeason, homeSeason } from '../src/lib/season.mjs';
+import { isLantern, lanternEvents, newYearEvents, monthSeason, homeSeason } from '../src/lib/season.mjs';
 import { officialPage } from '../src/lib/official-page.mjs';
 
 const at = (s) => Date.parse(`${s}+08:00`);
@@ -25,6 +25,11 @@ test('月曆：12、1 月是跨年，過了元旦檔期的 1 月換成春節；2
   assert.match(monthSeason(rows, 2027, 1, at('2027-01-10T12:00')).titleWord, /春節/);
   assert.equal(monthSeason(rows, 2027, 2, now).items.length, 3);
   assert.equal(monthSeason(rows, 2027, 5, now), null);
+});
+test('燈會頁互連：只收燈會、元宵，已結束的不列', () => {
+  assert.equal(isLantern(row('2026台南聖誕燈節', '2026-11-27T00:00')), false);
+  assert.deepEqual(lanternEvents(rows, 2027, at('2026-12-27T12:00')).map((d) => d.title), ['2027高雄燈會', '2027月津港燈節', '2027台灣燈會']);
+  assert.deepEqual(lanternEvents(rows, 2027, at('2027-02-20T12:00')).map((d) => d.title), ['2027月津港燈節', '2027台灣燈會']);
 });
 test('首頁：不到 3 個不出現，1/2 起換成燈會', () => {
   assert.equal(homeSeason(rows, at('2026-12-22T12:00')), null);

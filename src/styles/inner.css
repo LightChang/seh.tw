@@ -230,6 +230,13 @@ body { overflow-x: clip; }   /* 貼到視窗邊的照片用 100vw 算，捲軸�
 .ev-top h1 { margin-top: var(--space-2); font-size: clamp(2rem, 3.9vw, 3.5rem); line-height: 1.16; letter-spacing: -0.035em; }
 .ev-top h1.long { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.25; }
 .ev-hd .lead { margin-top: var(--space-4); font-size: var(--text-sm); line-height: 1.7; }
+/* 首屏先答：時間、地點、卡司、交通 */
+.ev-ans { margin-top: var(--space-4); }
+.ev-ans dl { display: grid; gap: var(--space-2); margin: 0; }
+.ev-ans dl > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-2); font-size: var(--text-xs); line-height: 1.6; }
+.ev-ans dt { font-weight: 800; }
+.ev-ans dd { margin: 0; }
+.ev-ans .src { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--text-secondary); }
 /* 海報原比例放；手機墊一條鼠尾草色，電腦直接貼在底色上 */
 .ev-poster { position: relative; margin: 0 calc(var(--edge) * -1); display: flex; justify-content: center; background: var(--bg-overlay); }
 .ev-poster img { width: auto; max-width: 100%; max-height: 25rem; }

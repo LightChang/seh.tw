@@ -9,6 +9,7 @@ import PhotoCredit from '../../components/PhotoCredit.astro';
 import { splitWall } from '../../lib/event-rows.mjs';
 import { flatSessions, countBy, builtCategories, builtCatCities, newListings, builtHubs, cityMonthPages, photoDb } from '../../lib/build-data.mjs';
 import { isEve } from '../../lib/season.mjs';
+import titleAliases from '../../../overrides/event-title-aliases.json';
 import { upcomingSessions, leadText } from '../../lib/day-lists.mjs';
 
 export async function getStaticPaths() {
@@ -43,10 +44,12 @@ const venues = [...rows.reduce((m, d) => {
 }, new Map())].map(([, v]) => v).sort((a, b) => b.n - a.n).slice(0, 8);
 // 搜「<縣市>跨年」：只在收錄到真的跨年夜活動時才回答，不是每個縣市都有
 // （宜蘭、臺東各有兩場，全部列出）
-const newYearEve = [...new Map(rows.filter(isEve).map((d) => [d.slug, d])).values()];
+// 官方名稱沒寫「跨年」的（2027雄嗨趴），用登記過的別名認
+const eveAlias = (d) => titleAliases.aliases?.[d.slug]?.alias ?? '';
+const newYearEve = [...new Map(rows.filter((d) => isEve(d) || isEve({ ...d, title: eveAlias(d) })).map((d) => [d.slug, d])).values()];
 // 摘要帶上頁面列出的類型與場地，搜「某地＋音樂會」「某館 活動」的人看得出這頁有沒有
 const shownCats = cats.filter(([c]) => c && catPages.has(c)).slice(0, 3);
-const eveText = newYearEve.length ? `跨年：${newYearEve.map((d) => d.title).join('、')}。` : '';
+const eveText = newYearEve.length ? `跨年：${newYearEve.map((d) => (isEve(d) || !eveAlias(d) ? d.title : `${d.title}（${eveAlias(d)}）`)).join('、')}。` : '';
 const description = eveText + `${city}正在發生的文化活動、展覽與演出，共 ${n} 個活動。`
   + (shownCats.length ? `${shownCats.map(([c, k]) => `${c} ${k} 場`).join('、')}。` : '')
   + (venues.length ? `場地：${venues.slice(0, 3).map((v) => v.name).join('、')}。` : '');
@@ -83,7 +86,7 @@ const freshPh = splitWall(fresh, db, usedPh, { wall: false });
       
       <p class="pills">{hubLinks.map((l) => <a href={l.href}>{l.label}</a>)}</p>
       {newYearEve.map((d) => (
-        <p class="lead">{city}跨年夜：<a href={`/event/${encodeURIComponent(d.slug)}`}>{d.title}</a>
+        <p class="lead">{city}跨年夜：<a href={`/event/${encodeURIComponent(d.slug)}`}>{d.title}</a>{eveAlias(d) && !isEve(d) && `（${eveAlias(d)}）`}
           {d.venue && `，${d.venue}`}，{leadText(d, buildNow)}。</p>
       ))}
       <p class="ph-num" slot="num"><strong>{n}</strong> 個活動正在或即將發生</p>

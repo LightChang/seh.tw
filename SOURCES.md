@@ -2,9 +2,9 @@
 
 本檔由 `node scripts/gen-sources.mjs` 從各來源的 `meta` 產生，不要手改。
 
-共 **79** 支來源、**79,655** 筆原始記錄（event 33 支、venue 23 支、person 10 支、organization 9 支、heritage 4 支）。
+共 **80** 支來源、**79,705** 筆原始記錄（event 34 支、venue 23 支、person 10 支、organization 9 支、heritage 4 支）。
 
-授權分兩類：**65** 支查到政府資料開放授權條款第 1 版，**14** 支查不到
+授權分兩類：**65** 支查到政府資料開放授權條款第 1 版，**15** 支查不到
 機器可讀的授權宣告，標為 UNVERIFIED。UNVERIFIED 不代表禁止，是「我們沒查到」——
 不推測、不套用同機關其他資料集的授權。使用這部分資料前請自行向來源機關確認。
 
@@ -84,7 +84,7 @@
 
 ---
 
-## 授權未查證（14 支）
+## 授權未查證（15 支）
 
 | 來源 id | 名稱 | 機關 | 類型 | 筆數 | 更新頻率 | 授權 |
 |---|---|---|---|---|---|---|
@@ -98,6 +98,7 @@
 | `ntm-activities` | [國立臺灣博物館 活動資料](https://www.ntm.gov.tw/) | 國立臺灣博物館 | event | 25 | UNVERIFIED | UNVERIFIED |
 | `ntmofa-events` | [國立臺灣美術館 展覽與活動](https://www.ntmofa.gov.tw/) | 國立臺灣美術館 | event | 42 | UNVERIFIED | UNVERIFIED |
 | `ntt-programs` | [臺中國家歌劇院 節目資料](https://www.npac-ntt.org/) | 國家表演藝術中心臺中國家歌劇院 | event | 109 | UNVERIFIED | UNVERIFIED |
+| `tainan-city-hot-events` | [臺南市政府 市府全球網熱門活動](https://www.tainan.gov.tw/News.aspx?n=13372&sms=9752) | 臺南市政府 | event | 50 | 不定期（熱門活動公告，實測每週約 1–2 則） | 臺南市政府網站資料開放宣告（https://www.tainan.gov.tw/cp.aspx?n=13612：無償、得再授權，須註明出處） |
 | `tfam-exhibitions` | [臺北市立美術館 展覽資料（當期／預告／歷年）](https://www.tfam.museum/) | 臺北市立美術館 | event | 584 | UNVERIFIED | UNVERIFIED |
 | `tnam-events` | [臺南市美術館 展覽與活動](https://www.tnam.museum/) | 臺南市美術館 | event | 17 | UNVERIFIED | UNVERIFIED |
 | `tpac-programs` | [臺北表演藝術中心 節目資料](https://tpac.org.taipei/) | 臺北表演藝術中心 | event | 31 | UNVERIFIED | UNVERIFIED |

@@ -3951,6 +3951,15 @@
   ]
  },
  {
+  "id": "bld_22.9917_120.1828",
+  "name": "永華市政中心西側廣場",
+  "lat": 22.99166,
+  "lng": 120.182808,
+  "venueIds": [
+   "ven_derived_永華市政中心西側廣場"
+  ]
+ },
+ {
   "id": "bld_23.1846_120.2683",
   "name": "總爺藝文中心https://tyart.tnc.gov.tw/index.php?inter=program&period=real&id=261",
   "lat": 23.184578,

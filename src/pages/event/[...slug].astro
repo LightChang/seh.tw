@@ -20,9 +20,11 @@ import { eventLd, crumbTrail } from '../../lib/jsonld/index.mjs';
 import { eventTitle, whenText, primarySession, placeLabel, eventLead, LEAD_SLUGS, snippetLead } from '../../lib/event-meta.mjs';
 import { ticketLink } from '../../lib/ticket.mjs';
 import { officialPage } from '../../lib/official-page.mjs';
+import { firstAnswer } from '../../lib/first-answers.mjs';
+import { isLantern, lanternEvents } from '../../lib/season.mjs';
 import titleAliases from '../../../overrides/event-title-aliases.json';
 import { hasClockTime } from '../../lib/session-time.mjs';
-import { allEvents, venueBySlug, isIndexable, builtCategories, verifiedState, eventSeries, nearbyEvents, cityMonthPages, heritageGrid, liveEventList, categoryMap, photoDb } from '../../lib/build-data.mjs';
+import { allEvents, flatSessions, venueBySlug, isIndexable, builtCategories, verifiedState, eventSeries, nearbyEvents, cityMonthPages, heritageGrid, liveEventList, categoryMap, photoDb } from '../../lib/build-data.mjs';
 import { categoryText } from '../../lib/event-category.mjs';
 
 export async function getStaticPaths() {
@@ -170,6 +172,8 @@ const editions = (await eventSeries()).get(e.slug) ?? [];
 // 進行中的放在頁尾之前。
 const nearby = await nearbyEvents();
 const ended = !nearby.live.has(e.slug);
+// 主辦機關官網查得到的時間、地點、卡司、交通，首屏先答（src/lib/first-answers.mjs）
+const answer = firstAnswer(e.slug, { ended: ended || isCancelled(e) });
 // 來源沒給網址時，用主管機關觀光網的活動頁（official-page.mjs）。已結束的不補：舊活動頁對方可能已下架
 // 這兩頁的實驗 2026-12-27 判定，隔天起才補，不動到實驗中的頁
 const OFFICIAL_FROM = { '2026大鵬灣暖冬派對': '2026-12-28', 'Mundo-Pixar-Experience皮克斯世界巡迴展-台灣站': '2026-12-28' };
@@ -209,7 +213,11 @@ const mapLinks = mapQuery && {
 // 附近的文化資產（場館本身就在某處文資裡的，那處另外列在場館資訊，不重複）
 const nearHer = nearestPlaces(await heritageGrid(), lat, lng, { radiusM: 2000, limit: 4, exclude: new Set(venue?.heritage ? [venue.heritage.slug] : []) });
 // 你可能也會喜歡：同類型，排除頁面上已經列出的
-const listed = new Set([e.slug, ...near.map((x) => x.slug), ...editions.map((x) => x.slug)]);
+// 燈會頁互相連：看燈會的人常在幾個縣市之間挑，同一個春節檔期還沒結束的都列出來
+const lanterns = !ended && isLantern(e) && evEnd !== null
+  ? lanternEvents(await flatSessions(), new Date(evEnd + 8 * 3600e3).getUTCFullYear(), buildNow).filter((d) => d.slug !== e.slug)
+  : [];
+const listed = new Set([e.slug, ...near.map((x) => x.slug), ...editions.map((x) => x.slug), ...lanterns.map((x) => x.slug)]);
 const similar = similarEvents(await liveEventList(buildNow), { cat: e.category, city: loc.city, exclude: listed, limit: 4 });
 // at／end 帶時區（ISO 的 Z）：不帶的話 hhmm() 會用 build 主機的時區（UTC）解讀，時間錯 8 小時
 const similarRows = similar.map((x) => ({ slug: x.slug, title: x.title, cat: x.cat, isFree: x.isFree, venue: x.venue, city: x.city,
@@ -227,6 +235,7 @@ const poster = pickPhoto(self, db, usedPh, ['event', 'place']);
 const placePh = poster?.kind === 'event' ? pickPhoto(self, db, usedPh, ['place']) : null;
 const wide = poster && poster.w / poster.h > 1.2;
 const nearSplit = splitWall(near, db, usedPh, { max: 4 });
+const lanternSplit = splitWall(lanterns, db, usedPh, { wall: false });
 const simSplit = splitWall(similarRows, db, usedPh, { max: 4 });
 
 // 麵包屑：畫面與 BreadcrumbList 同一份
@@ -264,6 +273,12 @@ const trail = crumbTrail([
       {ticketChannelLead && !ended && <p class="lead">{e.title}展出中，購票除奇美博物館官網售票平台，
         也可經 Klook、KKday、ibon、Trip.com 等通路購買；現場售票機僅售當日票，官網另提供「快速入場預約」服務。
         詳見{srcUrl && <a href={srcUrl} target="_blank" rel="noopener">官網購票說明</a>}。</p>}
+      {answer && (
+        <div class="ev-ans">
+          <dl>{answer.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="src">出處：{answer.sources.map(([label, url], i) => <>{i > 0 && '、'}<a href={url} target="_blank" rel="noopener">{label}</a></>)}（{answer.checked} 查證），異動以官方公告為準。</p>
+        </div>
+      )}
       </header>
       {poster && <figure class={`ev-poster ${poster.kind}${wide ? ' wide' : ''}`} set:html={photoHtml(poster, { lead: true })} />}
 
@@ -399,6 +414,13 @@ const trail = crumbTrail([
       )}
 
       {!ended && <NearbyEvents {...nearProps} split={nearSplit} />}
+
+      {lanterns.length > 0 && (
+        <section class="isec">
+          <h2 class="sec-h">同檔期的燈會、元宵活動</h2>
+          <EventList split={lanternSplit} lead={(d) => leadText(d, buildNow)} meta={(d) => [d.venue, d.city].filter(Boolean).join('　')} goal="event_lantern" />
+        </section>
+      )}
 
       {similarRows.length > 0 && (
         <section class="isec">

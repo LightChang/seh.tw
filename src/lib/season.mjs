@@ -34,6 +34,10 @@ export function springEvents(rows, y, now) {
     .sort((a, b) => a.at.localeCompare(b.at) || a.title.localeCompare(b.title));
 }
 
+/** 燈會、元宵活動頁彼此互連用：名稱帶燈會、燈節、元宵、蜂炮的 */
+export const isLantern = (d) => /燈會|燈節|元宵|蜂炮/.test(d.title) && !/聖誕|耶誕/.test(d.title);
+export const lanternEvents = (rows, y, now) => springEvents(rows, y, now).filter(isLantern);
+
 /** 月曆頁上方那一塊：12、1 月是跨年元旦，2 月是春節燈會；沒有活動回 null */
 export function monthSeason(rows, y, m, now) {
   const ny = m === 12 ? y + 1 : m === 1 ? y : 0;
