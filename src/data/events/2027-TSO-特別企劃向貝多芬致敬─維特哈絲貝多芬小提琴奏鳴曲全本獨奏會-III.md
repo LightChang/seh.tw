@@ -5,7 +5,7 @@ title: "【2027 TSO 特別企劃】向貝多芬致敬─維特哈絲貝多芬小
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 3
 ticketUrl: "https://www.opentix.life/program/2127964758872408065"
 sessions: 
   - startAt: "2027-09-03T19:30:00+08:00"

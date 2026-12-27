@@ -67,18 +67,16 @@ sources:
     provides: 
       - "title"
       - "categoryRaw"
+      - "popularity"
       - "ticketUrl"
       - "sessions"
       - "sourceUrl"
-    rejected: 
-      popularity: 0
   - id: "moc-events"
     recordId: "6b2a31ee647a7a6fb5be8559"
     sourceName: "財團法人高雄市愛樂文化藝術基金會"
     url: "https://www.opentix.life/event/2128009918010650625"
     provides: 
       - "description"
-      - "popularity"
       - "performers"
       - "organizers"
       - "priceText"

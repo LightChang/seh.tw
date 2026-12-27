@@ -5,7 +5,7 @@ title: "KSAF《當是貝多芬III：晴光之境》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 0
+popularity: 1
 ticketUrl: "https://www.opentix.life/program/2127730866382942209"
 sessions: 
   - startAt: "2027-03-21T14:30:00+08:00"

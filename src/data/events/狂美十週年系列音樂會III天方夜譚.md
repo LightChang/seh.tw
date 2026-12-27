@@ -5,7 +5,7 @@ title: "狂美十週年系列音樂會III《天方夜譚》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 3
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2109856957153705984"
 sessions: 
   - startAt: "2027-05-09T14:30:00+08:00"

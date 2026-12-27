@@ -5,7 +5,7 @@ title: "早午餐兄弟BRUNCH CAFÉ 放空所"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 223
+popularity: 235
 organizers: 
   - nameRaw: "我適文創股份有限公司"
     role: "master"

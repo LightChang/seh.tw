@@ -5,7 +5,7 @@ title: "跨樂鋼琴三重奏 跨樂知音II"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 7
+popularity: 9
 ticketUrl: "https://www.opentix.life/program/2122208767293202433"
 sessions: 
   - startAt: "2027-01-23T14:30:00+08:00"

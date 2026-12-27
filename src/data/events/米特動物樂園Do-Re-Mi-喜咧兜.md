@@ -5,7 +5,7 @@ title: "米特動物樂園《Do Re Mi 喜咧兜？》"
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 16
+popularity: 19
 priceText: "NT$ 600、900、1200、1600、2000"
 ticketUrl: "https://www.opentix.life/program/2083124898860347393"
 images: 
@@ -67,32 +67,6 @@ description: |-
   
   台語指導顧問｜李江却台語文教基金會 陳豐惠
 sessions: 
-  - startAt: "2026-12-27T10:30:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-27T11:30:00+08:00"
-    onSales: true
-    venueNameRaw: "宜蘭演藝廳"
-    city: "宜蘭縣"
-    district: "宜蘭市"
-    address: "宜蘭縣宜蘭市中山路二段482號"
-    addressPrecision: "street"
-    lat: 24.7533504
-    lng: 121.7527402
-    venueId: "ent_moc-perform-place_627"
-    venueSlug: "宜蘭演藝廳戶外舞台暨週邊廣場"
-  - startAt: "2026-12-27T15:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-27T16:00:00+08:00"
-    onSales: true
-    venueNameRaw: "宜蘭演藝廳"
-    city: "宜蘭縣"
-    district: "宜蘭市"
-    address: "宜蘭縣宜蘭市中山路二段482號"
-    addressPrecision: "street"
-    lat: 24.7533504
-    lng: 121.7527402
-    venueId: "ent_moc-perform-place_627"
-    venueSlug: "宜蘭演藝廳戶外舞台暨週邊廣場"
   - startAt: "2027-01-08T19:30:00+08:00"
     granularity: "datetime"
     endAt: "2027-01-08T20:30:00+08:00"

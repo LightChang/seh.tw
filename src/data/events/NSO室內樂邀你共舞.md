@@ -5,7 +5,7 @@ title: "NSO室內樂《邀你共舞》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 7
+popularity: 9
 ticketUrl: "https://www.opentix.life/program/2122264830827491329"
 sessions: 
   - startAt: "2027-06-20T14:30:00+08:00"

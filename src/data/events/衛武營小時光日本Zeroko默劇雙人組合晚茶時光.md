@@ -5,7 +5,7 @@ title: "【2027衛武營小時光】日本Zeroko默劇雙人組合《晚茶時�
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 1
+popularity: 2
 priceText: "NT$ 300、600"
 ticketUrl: "https://www.opentix.life/program/2117518212990480385"
 description: |-

@@ -5,7 +5,7 @@ title: "義聲璀璨II - 女高音羅心汝及男中音李仁傑歌劇選粹音�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 14
+popularity: 16
 isFree: false
 priceText: "NT$800、1000 (OPENTIX)"
 ticketUrl: "https://www.opentix.life/event/2115683243310223361"
@@ -52,7 +52,7 @@ sources:
       - "categoryRaw"
       - "sessions"
     rejected: 
-      popularity: 6
+      popularity: 7
       ticketUrl: "https://www.opentix.life/program/2115683243310223361"
       sourceUrl: "https://www.opentix.life/program/2115683243310223361"
   - id: "moc-events"

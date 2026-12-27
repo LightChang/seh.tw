@@ -5,7 +5,7 @@ title: "【2027 TSO 大師系列】殷巴爾、曾宇謙與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2126133816421351425"
 sessions: 
   - startAt: "2027-11-19T19:30:00+08:00"

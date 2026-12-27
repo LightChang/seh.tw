@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 愛爾蘭跨界藝術家路克．墨菲《焦土之�
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 2
+popularity: 4
 isFree: false
 priceText: "600/900/1300/1500"
 ticketUrl: "https://www.opentix.life/program/2119987265943801857"

@@ -5,7 +5,7 @@ title: "【2027 TSO 名家系列】金善昱與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 3
 ticketUrl: "https://www.opentix.life/program/2123607825917612032"
 sessions: 
   - startAt: "2027-09-24T19:30:00+08:00"

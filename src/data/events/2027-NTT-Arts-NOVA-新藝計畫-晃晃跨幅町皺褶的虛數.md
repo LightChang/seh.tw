@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 新藝計畫 晃晃跨幅町《皺褶的虛數》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 1
+popularity: 2
 isFree: false
 priceText: "$800"
 ticketUrl: "https://www.opentix.life/program/2118596951134978049"

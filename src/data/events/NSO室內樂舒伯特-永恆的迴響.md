@@ -5,7 +5,7 @@ title: "NSO室內樂《舒伯特：永恆的迴響》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 6
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2122176205308985345"
 sessions: 
   - startAt: "2027-05-09T14:30:00+08:00"

@@ -5,7 +5,7 @@ title: "娛人時代《放鳥未來人》EnKram手機殼冠名製作"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 6
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2105134764212035585"
 sessions: 
   - startAt: "2027-03-05T19:30:00+08:00"
