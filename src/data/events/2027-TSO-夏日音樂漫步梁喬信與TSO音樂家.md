@@ -5,7 +5,7 @@ title: "【2027 TSO 夏日音樂漫步】梁喬信與TSO音樂家"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 4
+popularity: 5
 ticketUrl: "https://www.opentix.life/program/2125870844685082625"
 sessions: 
   - startAt: "2027-08-13T19:30:00+08:00"

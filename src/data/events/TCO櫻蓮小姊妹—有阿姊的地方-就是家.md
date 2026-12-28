@@ -5,7 +5,7 @@ title: "【TCO】櫻蓮小姊妹—有阿姊的地方，就是家"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 2
+popularity: 5
 ticketUrl: "https://www.opentix.life/program/2117511890340880385"
 sessions: 
   - startAt: "2027-04-10T19:30:00+08:00"

@@ -5,7 +5,7 @@ title: "史詩與交響—TCO學院國樂團音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 5
+popularity: 6
 ticketUrl: "https://www.opentix.life/program/2117196416535519232"
 sessions: 
   - startAt: "2027-03-27T19:30:00+08:00"

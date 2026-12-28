@@ -5,7 +5,7 @@ title: "C MUSICAL韓國授權音樂劇《黑黑的宅邸裡究竟住著誰？》
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 8
+popularity: 17
 isFree: false
 priceText: "全長約120分鐘，無中場休息"
 ticketUrl: "https://www.opentix.life/program/2128405884502786049"

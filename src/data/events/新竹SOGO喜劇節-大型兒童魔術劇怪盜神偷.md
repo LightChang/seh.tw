@@ -5,7 +5,7 @@ title: "新竹SOGO喜劇節-大型兒童魔術劇《怪盜神偷》"
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 5
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2129817192099614720"
 sessions: 
   - startAt: "2027-01-16T13:30:00+08:00"

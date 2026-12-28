@@ -5,7 +5,7 @@ title: "2027TIFA《北境琴語》道斯加德、范特捷與NSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 3
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2120099576753033217"
 minimumAge: 7
 images: 

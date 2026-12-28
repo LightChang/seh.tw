@@ -5,7 +5,7 @@ title: "2027TIFA 互動VR劇場《EOL. 亡者方舟》"
 category: "獨立音樂"
 categoryRaw: "5"
 status: "scheduled"
-popularity: 14
+popularity: 32
 ticketUrl: "https://www.opentix.life/program/2102714000624623617"
 images: 
   - url: "https://vfms.npac-ntch.org/vfms-files/6a0f50c05399819bb3749ef8c85bcbdf152de791.jpeg"

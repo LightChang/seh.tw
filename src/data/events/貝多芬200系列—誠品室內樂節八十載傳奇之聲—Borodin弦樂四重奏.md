@@ -5,7 +5,7 @@ title: "【貝多芬200系列—誠品室內樂節】《八十載傳奇之聲—
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 3
 ticketUrl: "https://www.opentix.life/program/2130141601702916097"
 sessions: 
   - startAt: "2027-05-25T19:45:00+08:00"

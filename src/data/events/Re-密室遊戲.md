@@ -5,7 +5,7 @@ title: "Re:密室遊戲"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 9
+popularity: 15
 ticketUrl: "https://www.opentix.life/program/2101959359186153473"
 sessions: 
   - startAt: "2027-01-08T19:30:00+08:00"

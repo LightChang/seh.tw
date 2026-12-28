@@ -5,7 +5,7 @@ title: "KSAF《山河．長歌》柯容軒&高雄市國樂團"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 3
 priceText: "NT$ 300、500、700、900、1200、1500"
 ticketUrl: "https://www.opentix.life/program/2127737790930202624"
 description: |-

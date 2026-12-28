@@ -5,7 +5,7 @@ title: "PINA"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 3
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2127342850433638401"
 sessions: 
   - startAt: "2026-12-31T15:10:00+08:00"

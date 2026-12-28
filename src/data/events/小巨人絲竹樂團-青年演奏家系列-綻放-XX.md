@@ -5,7 +5,7 @@ title: "小巨人絲竹樂團-青年演奏家系列【 綻放 XX 】"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 1
+popularity: 3
 ticketUrl: "https://www.opentix.life/program/2121596134416351233"
 performers: 
   - nameRaw: "文化部"

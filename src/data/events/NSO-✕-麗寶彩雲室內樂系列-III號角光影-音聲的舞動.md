@@ -5,7 +5,7 @@ title: "NSO ✕ 麗寶彩雲室內樂系列 III《號角光影：音聲的舞動
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 9
+popularity: 11
 ticketUrl: "https://www.opentix.life/program/2122181410750668800"
 sessions: 
   - startAt: "2027-05-15T14:30:00+08:00"

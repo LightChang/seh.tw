@@ -5,7 +5,7 @@ title: "《聲動漫:ACG音樂祭》"
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 0
+popularity: 1
 ticketUrl: "https://www.opentix.life/program/2120346747393937409"
 sessions: 
   - startAt: "2027-01-30T19:30:00+08:00"

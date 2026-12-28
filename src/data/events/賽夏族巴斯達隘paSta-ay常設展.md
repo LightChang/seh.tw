@@ -5,7 +5,7 @@ title: "賽夏族巴斯達隘paSta'ay常設展"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 110
+popularity: 111
 performers: 
   - nameRaw: "新竹縣五峰鄉公所"
     country: "中華民國"

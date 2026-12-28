@@ -5,7 +5,7 @@ title: "憶起巴洛克V：笛聲悠悠的浪漫"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 11
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2115708065185161216"
 sessions: 
   - startAt: "2027-01-24T14:30:00+08:00"

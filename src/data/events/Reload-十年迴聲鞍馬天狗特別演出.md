@@ -5,7 +5,7 @@ title: "奇巧劇團Reload：十年迴聲《鞍馬天狗》特別演出"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 3
+popularity: 4
 priceText: "NT$ 900、1200、1500、1800、2500"
 ticketUrl: "https://www.opentix.life/program/2123221098614030337"
 description: |-
