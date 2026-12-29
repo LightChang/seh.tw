@@ -5,7 +5,7 @@ title: "VR體感劇院｜單元C《戀戀畫時光》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 26
+popularity: 33
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JH0F99"
 sessions: 
   - startAt: "2026-12-30T13:20:00+08:00"

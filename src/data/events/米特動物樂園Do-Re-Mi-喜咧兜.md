@@ -5,7 +5,7 @@ title: "米特動物樂園《Do Re Mi 喜咧兜？》"
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 22
+popularity: 26
 priceText: "NT$ 600、900、1200、1600、2000"
 ticketUrl: "https://www.opentix.life/program/2083124898860347393"
 images: 

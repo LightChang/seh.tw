@@ -5,7 +5,7 @@ title: "2026屏東野馬戲 - FOCASA馬戲團《魔幻森林》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 10
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2112852375396478976"
 sessions: 
   - startAt: "2026-12-30T19:00:00+08:00"

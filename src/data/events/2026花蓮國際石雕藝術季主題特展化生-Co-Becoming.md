@@ -5,7 +5,7 @@ title: "2026花蓮國際石雕藝術季主題特展《化生 Co-Becoming》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 384
+popularity: 397
 sessions: 
   - startAt: "2026-10-31T00:00:00+08:00"
     granularity: "datetime"

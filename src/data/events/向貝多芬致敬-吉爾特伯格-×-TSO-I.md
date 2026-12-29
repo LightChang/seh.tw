@@ -5,7 +5,7 @@ title: "向貝多芬致敬｜吉爾特伯格 × TSO I"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 10
+popularity: 12
 isFree: false
 priceText: "NT$ 800 、1,200 、1,800 、2,400 、3,000 、3,800"
 ticketUrl: "https://www.opentix.life/event/2089260297614872577"

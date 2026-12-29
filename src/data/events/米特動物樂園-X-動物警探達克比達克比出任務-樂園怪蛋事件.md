@@ -5,7 +5,7 @@ title: "米特動物樂園 X 動物警探達克比《達克比出任務：樂園
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 17
+popularity: 20
 ticketUrl: "https://www.opentix.life/program/2092172422094131201"
 sessions: 
   - startAt: "2027-01-16T10:30:00+08:00"

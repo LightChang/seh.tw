@@ -5,7 +5,7 @@ title: "【2027 TSO 首席指揮】里柏瑞契與TSO之曼修靈安魂曲臺灣
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 3
+popularity: 5
 ticketUrl: "https://www.opentix.life/program/2125498826546151425"
 sessions: 
   - startAt: "2027-05-28T19:30:00+08:00"

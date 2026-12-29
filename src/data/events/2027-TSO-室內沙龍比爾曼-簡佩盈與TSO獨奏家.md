@@ -5,7 +5,7 @@ title: "【2027 TSO 室內沙龍】比爾曼、簡佩盈與TSO獨奏家"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 7
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2125850803377823745"
 sessions: 
   - startAt: "2027-04-17T19:30:00+08:00"

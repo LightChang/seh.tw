@@ -5,7 +5,7 @@ title: "It’s Musical Time"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 4
+popularity: 6
 ticketUrl: "https://www.opentix.life/program/2113186316375109633"
 sessions: 
   - startAt: "2027-01-03T15:00:00+08:00"

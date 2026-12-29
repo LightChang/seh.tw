@@ -5,7 +5,7 @@ title: "TCO【傳藝舞繽紛系列】壹－一場關於生命流轉的原創舞
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 4
+popularity: 7
 isFree: false
 priceText: "$600、800、1200、1500"
 ticketUrl: "https://www.opentix.life/program/2117454441791905793"

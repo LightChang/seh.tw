@@ -5,7 +5,7 @@ title: "四十週年系列《呂紹嘉、葛里戈里恩與NSO》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 13
+popularity: 14
 ticketUrl: "https://www.opentix.life/program/2104837761928712193"
 sessions: 
   - startAt: "2027-06-05T14:30:00+08:00"

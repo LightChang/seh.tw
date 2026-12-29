@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 趙亭婷《KINGDOM：記憶的數位荒原》"
 category: "舞蹈"
 categoryRaw: "3"
 status: "scheduled"
-popularity: 3
+popularity: 5
 isFree: false
 priceText: "600"
 ticketUrl: "https://www.opentix.life/program/2122270367786106881"

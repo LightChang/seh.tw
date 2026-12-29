@@ -10,7 +10,7 @@ addressPrecision: "street"
 lat: 22.6572033
 lng: 120.282306
 buildingId: "bld_22.6579_120.2828"
-eventCount: 93
+eventCount: 91
 eventClusterIds: 
   - "evt_moc-events_6a83722826b32427d060440b"
   - "evt_moc-events_6a83722826b32427d060440e"
@@ -69,7 +69,6 @@ eventClusterIds:
   - "evt_moc-events_6aaacecc26b324165c32e4c3"
   - "evt_moc-events_6aaacecc26b324165c32e4c7"
   - "evt_moc-events_6aaacecd26b324165c32e4e7"
-  - "evt_moc-events_6afeb30b26b3245efc75382e"
   - "evt_moc-events_6afeb30b26b3245efc75382f"
   - "evt_moc-events_6afeb30b26b3245efc753830"
   - "evt_moc-events_6afeb30b26b3245efc753831"
@@ -78,7 +77,6 @@ eventClusterIds:
   - "evt_moc-events_6b0804be26b3245efc75388e"
   - "evt_moc-events_6b0804be26b3245efc75388f"
   - "evt_moc-events_6b0804be26b3245efc753892"
-  - "evt_moc-events_6b09554d26b3245efc7538ab"
   - "evt_moc-events_6b09554d26b3245efc7538ac"
   - "evt_moc-events_6b24b79626b3246558cc516a"
   - "evt_moc-events_6b24b79626b3246558cc516b"

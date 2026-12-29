@@ -5,7 +5,7 @@ title: "VR體感劇院｜《蒙娜麗莎失竊案》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 20
+popularity: 23
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JGYISL"
 sessions: 
   - startAt: "2026-12-30T13:10:00+08:00"

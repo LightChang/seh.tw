@@ -1,7 +1,7 @@
 ---
 clusterId: "evt_kmfa-events_5aca55ebf6659a6d"
 slug: "展覽預告-正白-FFFFFF"
-title: "展覽預告｜正白#FFFFFF"
+title: "正白#FFFFFF"
 category: "展覽"
 categoryRaw: "展覽資訊"
 status: "scheduled"

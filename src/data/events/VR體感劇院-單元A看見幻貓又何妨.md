@@ -5,7 +5,7 @@ title: "VR體感劇院｜單元A《看見幻貓又何妨》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 46
+popularity: 54
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JH0F8V"
 sessions: 
   - startAt: "2026-12-30T14:10:00+08:00"

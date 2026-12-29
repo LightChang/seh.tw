@@ -5,7 +5,7 @@ title: "VR體感劇院｜《漫長的告別》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 19
+popularity: 21
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JH0F8O"
 sessions: 
   - startAt: "2026-12-30T13:00:00+08:00"

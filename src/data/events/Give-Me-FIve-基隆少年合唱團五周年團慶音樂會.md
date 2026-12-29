@@ -5,7 +5,7 @@ title: "Give Me FIve - 基隆少年合唱團五周年團慶音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 6
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2121121356337750017"
 sessions: 
   - startAt: "2027-01-03T14:30:00+08:00"

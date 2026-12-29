@@ -5,7 +5,7 @@ title: "《新境》Dr. Blue 口琴音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 11
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2117090876064763905"
 sessions: 
   - startAt: "2027-01-13T19:00:00+08:00"

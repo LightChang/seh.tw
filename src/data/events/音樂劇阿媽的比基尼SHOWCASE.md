@@ -5,7 +5,7 @@ title: "音樂劇《阿媽的比基尼》SHOWCASE"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 4
+popularity: 6
 ticketUrl: "https://www.opentix.life/program/2127310693560922113"
 sessions: 
   - startAt: "2027-02-14T14:30:00+08:00"

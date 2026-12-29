@@ -5,7 +5,7 @@ title: "NSO室內樂《舞花八門》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 9
+popularity: 11
 ticketUrl: "https://www.opentix.life/program/2122151903568650241"
 sessions: 
   - startAt: "2027-04-25T14:30:00+08:00"

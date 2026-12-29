@@ -5,7 +5,7 @@ title: "娛人時代 X 暴羅WALK《人在江湖，不在家》重出江湖"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 2
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2116116924302659584"
 sessions: 
   - startAt: "2027-02-14T15:00:00+08:00"

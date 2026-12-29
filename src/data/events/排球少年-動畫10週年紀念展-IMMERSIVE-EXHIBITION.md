@@ -5,7 +5,7 @@ title: "排球少年!!動畫10週年紀念展 IMMERSIVE EXHIBITION"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 20
+popularity: 22
 ticketUrl: "https://www.opentix.life/program/2114976362824007681"
 sessions: 
   - startAt: "2026-12-25T10:00:00+08:00"

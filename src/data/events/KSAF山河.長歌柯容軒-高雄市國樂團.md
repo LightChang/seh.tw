@@ -5,7 +5,7 @@ title: "KSAF《山河．長歌》柯容軒&高雄市國樂團"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 3
+popularity: 4
 priceText: "NT$ 300、500、700、900、1200、1500"
 ticketUrl: "https://www.opentix.life/program/2127737790930202624"
 description: |-
@@ -69,13 +69,18 @@ sources:
     recordId: "6b04f3aa80a8cc223ec2beaa"
     sourceName: "衛武營國家藝術文化中心 節目資料"
     url: "https://www.npac-weiwuying.org/programs/6b04f3aa80a8cc223ec2beaa"
+    provides: []
+  - id: "weiwuying-programs"
+    recordId: "6b04f3aa80a8cc223ec2beaa~2"
+    sourceName: "衛武營國家藝術文化中心 節目資料"
+    url: "https://www.npac-weiwuying.org/programs/6b04f3aa80a8cc223ec2beaa"
     provides: 
       - "description"
       - "priceText"
       - "sourceUrl"
       - "sourceUpdatedAt"
     rejected: 
-      title: "《從秦俑到夢境》"
+      title: "《山河．長歌》柯容軒 × 高雄市國樂團"
       ticketUrl: "https://www.opentix.life/event/2127737790930202624"
       sessions: 
         - startAt: "2027-03-28T14:30:00+08:00"

@@ -10,7 +10,7 @@ addressPrecision: "street"
 lat: 25.072415
 lng: 121.524808
 buildingId: "bld_25.0724_121.5248"
-eventCount: 9
+eventCount: 10
 eventClusterIds: 
   - "evt_tfam-exhibitions_519"
   - "evt_tfam-exhibitions_530"
@@ -21,4 +21,5 @@ eventClusterIds:
   - "evt_tfam-exhibitions_696"
   - "evt_tfam-exhibitions_717"
   - "evt_tfam-exhibitions_724"
+  - "evt_tfam-exhibitions_821"
 ---

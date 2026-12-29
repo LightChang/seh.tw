@@ -1,20 +1,22 @@
 {
-  "at": "2026-12-29T04:10:02+08:00",
-  "attempted": 21,
+  "at": "2026-12-30T04:10:03+08:00",
+  "attempted": 30,
   "changed": [
+    "moca-taipei-events",
     "kmfa-events",
+    "national-public-libraries",
+    "ntch-programs",
     "moc-emap-poi",
-    "boch-heritage-arts-crafts",
     "moc-events",
     "ntpc-culture-events",
+    "ntt-programs",
     "taipei-gov-hot-events",
     "taoyuan-tourism-events",
-    "tnam-events",
-    "tpac-programs",
+    "taipei-culture-events",
+    "tfam-exhibitions",
     "weiwuying-programs",
-    "ntmofa-events",
     "ntm-activities",
-    "boch-heritage-preservers"
+    "boch-heritage"
   ],
   "failed": [
     "npm-events"

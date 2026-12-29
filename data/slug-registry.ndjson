@@ -5751,6 +5751,7 @@
 {"clusterId":"evt_moca-taipei-events_0ca73edc2bb4a7a5","kind":"event","slug":"美術館之後","assignedAt":"2026-09-13"}
 {"clusterId":"evt_moca-taipei-events_1675cc855c55dbd4","kind":"event","slug":"當代館x維京國際地圖之外-一起展開屬於自己的旅程","assignedAt":"2026-09-15"}
 {"clusterId":"evt_moca-taipei-events_16843c86efb20289","kind":"event","slug":"當代館x聯經阿春和1000棵櫻花樹-種下最美的約定","assignedAt":"2026-09-15"}
+{"clusterId":"evt_moca-taipei-events_1bbcf92c1915c6d9","kind":"event","slug":"當代館-晚點見-2026.12.31全日系列活動","assignedAt":"2026-12-30"}
 {"clusterId":"evt_moca-taipei-events_1c9c1fced56b44cc","kind":"event","slug":"是誰躲起來了","assignedAt":"2026-09-13"}
 {"clusterId":"evt_moca-taipei-events_24a4e1631ab03809","kind":"event","slug":"打開創作的門-聽春子說故事-也聊聊創作點滴","assignedAt":"2026-11-03"}
 {"clusterId":"evt_moca-taipei-events_335f2e045c5ae61e","kind":"event","slug":"叢靈開始—黃怡嘉個展","assignedAt":"2026-09-13"}
@@ -7118,6 +7119,7 @@
 {"clusterId":"evt_ntch-programs_30313","kind":"event","slug":"2027TIFA-互動VR劇場EOL.-亡者方舟","assignedAt":"2026-11-28"}
 {"clusterId":"evt_ntch-programs_30314","kind":"event","slug":"2027TIFA-陳品蓉-╳-阿希.卡魯納哈蘭太陽依舊升起","assignedAt":"2026-11-28"}
 {"clusterId":"evt_ntch-programs_30375","kind":"event","slug":"ESO大師精選命運迴旋——梵志登與ESO","assignedAt":"2026-11-15"}
+{"clusterId":"evt_ntch-programs_30376","kind":"event","slug":"2027春夏樂季盛-梵志登-大衛.弗萊與ESO","assignedAt":"2026-12-30"}
 {"clusterId":"evt_ntch-programs_31818","kind":"event","slug":"2027TIFA-假聲男高音雅各.奧林斯基-LetsBaRock","assignedAt":"2026-11-28"}
 {"clusterId":"evt_ntch-programs_31819","kind":"event","slug":"力晶2027藝文饗宴-齊瑪曼鋼琴獨奏會","assignedAt":"2026-11-28"}
 {"clusterId":"evt_ntch-programs_31821","kind":"event","slug":"2027TIFA-科拉琴大師索娜.喬巴特音樂會","assignedAt":"2026-11-28"}
@@ -7444,6 +7446,7 @@
 {"clusterId":"evt_ntt-programs_c-Tvs7XR8IaGD","kind":"event","slug":"旅人之歌廖克紹吉他獨奏會","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ntt-programs_c-tx78NBwSh1P","kind":"event","slug":"孫名箴擊樂獨奏會聲境","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ntt-programs_c-tXIoJAsGlQ6","kind":"event","slug":"2026-NTT遇見巨人─當代傳奇劇場慾望城國","assignedAt":"2026-09-13"}
+{"clusterId":"evt_ntt-programs_c-TxjXmnDGyNf","kind":"event","slug":"四時序秦瑀謙個人畢業製作","assignedAt":"2026-12-30"}
 {"clusterId":"evt_ntt-programs_c-ubJaDxvw9Mf","kind":"event","slug":"2026-放肆夜-戶外電影媽媽咪呀-回來了","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ntt-programs_c-uLKIim904Tc","kind":"event","slug":"主題講座女人皆如此-莫札特的歌劇人生與人生歌劇","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ntt-programs_c-uSfoXA08V2R","kind":"event","slug":"2027安寧鋼琴獨奏會","assignedAt":"2026-11-17"}
@@ -8603,6 +8606,7 @@
 {"clusterId":"evt_taipei-culture-events_32bd7f831995e1f5","kind":"event","slug":"盧家宏12-27吉他演奏會-從原創到流行經典","assignedAt":"2026-11-05"}
 {"clusterId":"evt_taipei-culture-events_34203db1a125a6b0","kind":"event","slug":"給自己60分鐘-先靜心-再放鬆","assignedAt":"2026-11-07"}
 {"clusterId":"evt_taipei-culture-events_345526af6e793dc4","kind":"event","slug":"鳴石樂集樂壇新秀-致清晨-李昌勳聲樂獨唱會","assignedAt":"2026-09-13"}
+{"clusterId":"evt_taipei-culture-events_346761bb5ca2585f","kind":"event","slug":"鳥國痛了怎麼說-Onch-Upon-a-Time","assignedAt":"2026-12-30"}
 {"clusterId":"evt_taipei-culture-events_350c353f4f78273f","kind":"event","slug":"週日限定風景攝影特展-Sundays-Unseen-—-移工國際攝影獎-✕-2026-秋天藝術節","assignedAt":"2026-09-30"}
 {"clusterId":"evt_taipei-culture-events_359eaefae37ba099","kind":"event","slug":"鳴石樂集樂壇新秀-王宥紘鋼琴獨奏會","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_3626da562a46c0a1","kind":"event","slug":"茶布球小宇宙-2.0-揉合雜草的茶布球療癒手作","assignedAt":"2026-12-22"}
@@ -8720,6 +8724,7 @@
 {"clusterId":"evt_taipei-culture-events_6aa4e808f97fdcbc","kind":"event","slug":"2026曉韵秋冬號您所不知的古樂史-講題許願池-歐洲音樂與神祕學-評樂論美part2∣二選一","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_6c028781046dbef6","kind":"event","slug":"面孔遊行-Persona-Parade-韓國藝術家聯展","assignedAt":"2026-10-26"}
 {"clusterId":"evt_taipei-culture-events_6c58875433ccde8e","kind":"event","slug":"現代藝術百年-莫內到馬諦斯─托雷多美術館珍藏展-II","assignedAt":"2026-10-27"}
+{"clusterId":"evt_taipei-culture-events_6de7b3c8cc2190f4","kind":"event","slug":"農民郵曆-方寸農情特展","assignedAt":"2026-12-30"}
 {"clusterId":"evt_taipei-culture-events_6df235f0ca610897","kind":"event","slug":"慶祝佛光山傳燈六十-百年仰望紀念特展1967-2026","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_6f22247877bf0d92","kind":"event","slug":"鳴石樂集樂壇新秀-吟風弄弦-Whispering-Winds-Dancing-Strings-陳宣吟大提琴獨奏會","assignedAt":"2026-10-08"}
 {"clusterId":"evt_taipei-culture-events_6f2dea270131d315","kind":"event","slug":"2026王忠龍創作個展","assignedAt":"2026-11-19"}
@@ -8982,6 +8987,7 @@
 {"clusterId":"evt_taipei-culture-events_f11e1ad8eabcfdb8","kind":"event","slug":"微觀廟會-神轎美學與模型工藝","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_f203682540ae5bd4","kind":"event","slug":"我就是我的散文","assignedAt":"2026-12-25"}
 {"clusterId":"evt_taipei-culture-events_f23f00e2ba78c9b9","kind":"event","slug":"12月我們的文學夢-陳淑瑤","assignedAt":"2026-11-15"}
+{"clusterId":"evt_taipei-culture-events_f24de99af6ae8b87","kind":"event","slug":"六張犁肖像交換計畫成果紀念展","assignedAt":"2026-12-30"}
 {"clusterId":"evt_taipei-culture-events_f3352657e2ff91be","kind":"event","slug":"站在玉山-擁抱藝術藝文講座-從文物修復的角度看共生之華","assignedAt":"2026-11-15"}
 {"clusterId":"evt_taipei-culture-events_f3ab9b1b2d44d9fb","kind":"event","slug":"泰雅.烏來常設展","assignedAt":"2026-11-01"}
 {"clusterId":"evt_taipei-culture-events_f3c68cd60d19b065","kind":"event","slug":"借景林煒翔","assignedAt":"2026-12-25"}
@@ -9305,6 +9311,14 @@
 {"clusterId":"evt_taipei-gov-hot-events_9759407","kind":"event","slug":"景美分館1月Fun輕鬆電影院萌寵出擊","assignedAt":"2026-12-23"}
 {"clusterId":"evt_taipei-gov-hot-events_9761988","kind":"event","slug":"城中分館冬日暖心・歲末書香可外借主題書展","assignedAt":"2026-12-25"}
 {"clusterId":"evt_taipei-gov-hot-events_9761992","kind":"event","slug":"終身微學習資訊站第46期開心這件事-大有文章出刊囉-一起來閱讀吧","assignedAt":"2026-12-25"}
+{"clusterId":"evt_taipei-gov-hot-events_9762012","kind":"event","slug":"親子美育數位圖書館知書達禮小童生-兒童讀經讀書會-邀您在朗朗書聲中-定心定性好品德","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762035","kind":"event","slug":"親子美育數位圖書館電影欣賞-星期六電影同樂會-一起開心欣賞好電影","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762036","kind":"event","slug":"大直分館1月假日電影院","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762043","kind":"event","slug":"六合分館-書海徜羊主題書展1月美食烹飪","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762046","kind":"event","slug":"六合分館-英文讀書會","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762050","kind":"event","slug":"六合分館-書海相連.借閱十書換一書","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762054","kind":"event","slug":"天母分館1-3月心視界假日電影院-歡迎蒞臨觀賞","assignedAt":"2026-12-30"}
+{"clusterId":"evt_taipei-gov-hot-events_9762088","kind":"event","slug":"2027寒假閱讀節-邀請大小朋友一起閱讀捷力大挑戰","assignedAt":"2026-12-30"}
 {"clusterId":"evt_taipei-gov-hot-events_9762951","kind":"event","slug":"稻香分館稻香小戲院影片欣賞活動","assignedAt":"2026-12-29"}
 {"clusterId":"evt_taoyuan-tourism-events_5230","kind":"event","slug":"2026桃園-ON-AIR-跨年晚會","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taoyuan-tourism-events_6633","kind":"event","slug":"2026國際自由車環台賽-桃園市站","assignedAt":"2026-09-13"}
@@ -9947,6 +9961,7 @@
 {"clusterId":"evt_tfam-exhibitions_816","kind":"event","slug":"I-Spy-Love-發現愛","assignedAt":"2026-09-13"}
 {"clusterId":"evt_tfam-exhibitions_817","kind":"event","slug":"坂本龍一—觀音.聽時","assignedAt":"2026-10-01"}
 {"clusterId":"evt_tfam-exhibitions_818","kind":"event","slug":"2026臺北美術獎","assignedAt":"2026-10-01"}
+{"clusterId":"evt_tfam-exhibitions_821","kind":"event","slug":"散步─邱子晏個展","assignedAt":"2026-12-30"}
 {"clusterId":"evt_tfam-exhibitions_83","kind":"event","slug":"涅盤-洪東祿個展","assignedAt":"2026-09-13"}
 {"clusterId":"evt_tfam-exhibitions_84","kind":"event","slug":"演.譯.段落-張光琪個展","assignedAt":"2026-09-13"}
 {"clusterId":"evt_tfam-exhibitions_85","kind":"event","slug":"中美洲當代藝術展","assignedAt":"2026-09-13"}
@@ -11133,6 +11148,7 @@
 {"clusterId":"evt_twtourism-events_Event_A15010000H_081967","kind":"event","slug":"2027-澎湖國際海上花火節","assignedAt":"2026-12-22"}
 {"clusterId":"evt_twtourism-events_Event_A15010000H_081968","kind":"event","slug":"2027-鹿港慶端陽系列活動","assignedAt":"2026-12-22"}
 {"clusterId":"evt_twtourism-events_Event_A15010000H_081969","kind":"event","slug":"2027-東海岸大地藝術節暨月光・海音樂會","assignedAt":"2026-12-22"}
+{"clusterId":"evt_twtourism-events_Event_A15010000H_081970","kind":"event","slug":"2027-野柳石光-夜訪女王","assignedAt":"2026-12-30"}
 {"clusterId":"evt_twtourism-events_Event_A15010000H_081971","kind":"event","slug":"2027-宜蘭國際童玩藝術節","assignedAt":"2026-12-22"}
 {"clusterId":"evt_twtourism-events_Event_A15010000H_081972","kind":"event","slug":"2027-臺灣國際熱氣球嘉年華","assignedAt":"2026-12-22"}
 {"clusterId":"evt_twtourism-events_Event_A15010000H_081973","kind":"event","slug":"2027-太平洋南島聯合豐年節","assignedAt":"2026-12-22"}
@@ -11529,10 +11545,12 @@
 {"clusterId":"evt_weiwuying-programs_6b23c15e5280d1e198964824","kind":"event","slug":"2027-衛武營新春系列咩夢成真-紅包抽抽樂","assignedAt":"2026-12-22"}
 {"clusterId":"evt_weiwuying-programs_6b23c21a5280d1665d965318","kind":"event","slug":"2027-衛武營新春系列好運籤詩所","assignedAt":"2026-12-22"}
 {"clusterId":"evt_weiwuying-programs_6b287f9c7f758b322b30a8f8","kind":"event","slug":"祝飲—政大百年傳聲音樂會","assignedAt":"2026-12-25"}
+{"clusterId":"evt_weiwuying-programs_6b2881fe5280d17846a26aec","kind":"event","slug":"弦響南北—-夢想航道第七站","assignedAt":"2026-12-30"}
 {"clusterId":"evt_weiwuying-programs_6b2887407f758b21673150bd","kind":"event","slug":"李怡璇小提琴獨奏會","assignedAt":"2026-12-23"}
 {"clusterId":"evt_weiwuying-programs_6b2889cc5280d1be8ca42be2","kind":"event","slug":"KSO-交響玩具劇場-雞-蛇-怪","assignedAt":"2026-12-25"}
 {"clusterId":"evt_weiwuying-programs_6b28907c5280d1bdc7a4f2c2","kind":"event","slug":"風城之音經典德法","assignedAt":"2026-12-23"}
 {"clusterId":"evt_weiwuying-programs_6b28c8ff3229ee2dae60098f","kind":"event","slug":"莓好聲活節元旦新年市集","assignedAt":"2026-12-22"}
+{"clusterId":"evt_weiwuying-programs_6b322b543ace55aad6d859d9","kind":"event","slug":"被遺忘的女性旋律","assignedAt":"2026-12-30"}
 {"clusterId":"evt_ysnp-activities_09f69da7b210d8c2","kind":"event","slug":"113年發現玉山線上系列講座第3場從過往山域事故中學習","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ysnp-activities_16782b65b17638c1","kind":"event","slug":"2025玉山原舞曲-瑪舒霍爾春節布農文化展演","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ysnp-activities_17b6c985a47e674f","kind":"event","slug":"有熊森林-布農-古道-2026玉山Youth-Camp拉庫拉庫蕨之旅開始報名","assignedAt":"2026-09-13"}

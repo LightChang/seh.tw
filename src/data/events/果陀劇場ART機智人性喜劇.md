@@ -5,7 +5,7 @@ title: "果陀劇場《ART》機智人性喜劇"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 7
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2133028159650979841"
 sessions: 
   - startAt: "2027-03-12T19:30:00+08:00"
