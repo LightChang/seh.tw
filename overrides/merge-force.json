@@ -351,6 +351,10 @@
     "nstm-activities:9e4c20145a82adf0 | nstm-activities:e41b638d6d5d0a16": {
       "decidedAt": "2026-11-15",
       "note": "科工館（nstm-activities）同一場次在名稱尾巴加「(人數不足取消)」後被當成新的一筆、另開一頁。站主 2026-11-15 決定合併，舊網址轉到保留頁。"
+    },
+    "twtourism-events:Event_382000000A_003863 | twtourism-events:Event_A15011000H_000287": {
+      "decidedAt": "2026-12-29",
+      "note": "2026 野柳石光夜訪女王，同一活動由兩個機關各上架一筆。後者的結束日是佔位值 2126 年，拿掉後日期不再重疊，規則會把它們拆成兩頁。"
     }
   }
 }

@@ -37,6 +37,10 @@ function sessionTimes(r) {
     end = end ? shift8h(end) : end;
   }
   if (!start) return null;
+  // 2026-12-29 實測 3 筆（不同機關上架的活動）結束日同為 2126-02-26，最長的離開始日 101 年，
+  // 其中「2026野柳石光-夜訪女王」主辦單位已公告落幕。這是沒填結束日的佔位值，照收會永遠「展期中」。
+  // 常設展填到 2040、2053 年的是真的，所以門檻放在 50 年。
+  if (end && Number(end.slice(0, 4)) - Number(start.slice(0, 4)) >= 50) end = undefined;
   const st = start.slice(11, 19);
   const et = end ? end.slice(11, 19) : '';
   const allDay = (st === '00:00:00' && !et) || isSentinelTimeRange(st, et);

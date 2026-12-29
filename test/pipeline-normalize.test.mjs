@@ -176,3 +176,29 @@ test('moc-buskers：刪掉幾筆、打亂順序，其餘藝人的 ID 不變；�
   const after = ids([all[3], all[1], all[0]]);   // 刪掉一筆重複、順序打亂
   assert.deepEqual(after, [before[3], before[1], before[0]]);
 });
+
+test('觀光署：離開始日 50 年以上的結束日當成沒填，2053 年的常設展照留', async () => {
+  const root = await makeRoot({});
+  const rec = (EventID, StartDateTime, EndDateTime) => ({
+    EventID, EventName: EventID, StartDateTime, EndDateTime, PostalAddress: { City: '新北市', Town: '萬里區' },
+  });
+  await seedRaw(root, 'twtourism-events', {
+    body: JSON.stringify([
+      rec('Event_A15011000H_1', '2026-02-26T00:00:00+08:00', '2126-02-26T23:59:59+08:00'),
+      rec('Event_A15011000H_2', '2025-05-08T09:00:00+08:00', '2126-02-26T17:00:00+08:00'),
+      rec('Event_A15011000H_3', '2023-01-01T00:00:00+08:00', '2053-12-31T23:59:59+08:00'),
+    ]),
+    mtime: new Date(),
+    state: { contentHash: 'f'.repeat(64), lastFetchedAt: '2026-09-01T11:00:00+08:00' },
+  });
+  const r = await runStage(root, 'normalize/run-all.mjs', ['twtourism-events']);
+  assert.equal(r.code, 0, r.stderr);
+  const rows = await readNd(root, 'data/observation/twtourism-events.ndjson');
+  const s = Object.fromEntries(rows.map((o) => [o.sourceRecordId.slice(-1), o.payload.sessions[0]]));
+  assert.equal(s[1].startAt, '2026-02-26');
+  assert.equal(s[1].endAt, undefined);
+  assert.equal(s[2].startAt, '2025-05-08T09:00:00+08:00');
+  assert.equal(s[2].endAt, undefined);
+  assert.equal(s[3].endAt, '2053-12-31');
+  await cleanup(root);
+});
