@@ -5,7 +5,7 @@ title: "英國Emma Rice劇團《崔斯坦與伊索德》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 5
+popularity: 6
 priceText: "NT$ 800、1200、1800、2400、3000"
 ticketUrl: "https://www.opentix.life/program/2120010986401112065"
 description: |-

@@ -5,7 +5,7 @@ title: "【2027 TSO 特別企劃】向貝多芬致敬─維特哈絲與TSO獨奏
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 6
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2126241827139964929"
 sessions: 
   - startAt: "2027-08-26T19:30:00+08:00"

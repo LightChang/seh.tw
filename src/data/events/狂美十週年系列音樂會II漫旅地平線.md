@@ -5,7 +5,7 @@ title: "狂美十週年系列音樂會II《漫旅地平線》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 4
+popularity: 6
 isFree: false
 priceText: "600/800/1000/1200/1500/1800/2200/2600"
 ticketUrl: "https://www.opentix.life/program/2109585753516732417"

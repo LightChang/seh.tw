@@ -5,7 +5,7 @@ title: "《爵醒》Alex Wang 第一屆爵士舞展-聯合呈現"
 category: "舞蹈"
 categoryRaw: "3"
 status: "scheduled"
-popularity: 13
+popularity: 17
 ticketUrl: "https://www.opentix.life/program/2107294881361121281"
 sessions: 
   - startAt: "2027-01-09T15:00:00+08:00"

@@ -5,7 +5,7 @@ title: "2027臺灣戲曲藝術節：烏貓戲出《霞咪FLASH》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 11
+popularity: 14
 ticketUrl: "https://www.opentix.life/program/2131239593257529345"
 sessions: 
   - startAt: "2027-06-12T14:30:00+08:00"

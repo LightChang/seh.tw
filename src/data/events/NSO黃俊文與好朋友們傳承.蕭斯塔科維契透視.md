@@ -5,7 +5,7 @@ title: "力晶2027藝文饗宴－NSO黃俊文與好朋友們《傳承．蕭斯�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 10
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2074384200694501377"
 sessions: 
   - startAt: "2027-01-09T19:30:00+08:00"

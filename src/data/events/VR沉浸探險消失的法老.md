@@ -5,7 +5,7 @@ title: "VR沉浸探險【消失的法老】"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 35
+popularity: 36
 priceText: |-
   特展及門票優惠詳洽官網。
   

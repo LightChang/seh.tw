@@ -5,7 +5,7 @@ title: "廖昶智2027短笛獨奏會《Piccolo Connections》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 10
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2120412865517821953"
 sessions: 
   - startAt: "2027-01-17T14:30:00+08:00"

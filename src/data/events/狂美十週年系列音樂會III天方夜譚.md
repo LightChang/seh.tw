@@ -5,7 +5,7 @@ title: "狂美十週年系列音樂會III《天方夜譚》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 6
+popularity: 8
 priceText: "NT$ 600、800、1000、1200、1500、1800、2200、2600"
 ticketUrl: "https://www.opentix.life/program/2109856957153705984"
 description: |-

@@ -5,7 +5,7 @@ title: "國樂尋音－TCO市民國樂團音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 12
+popularity: 16
 ticketUrl: "https://www.opentix.life/program/2087113618239275009"
 sessions: 
   - startAt: "2027-01-30T19:30:00+08:00"

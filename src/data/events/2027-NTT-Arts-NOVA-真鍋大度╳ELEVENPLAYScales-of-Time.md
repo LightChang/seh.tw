@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 真鍋大度╳ELEVENPLAY《Scales of Time》"
 category: "舞蹈"
 categoryRaw: "3"
 status: "scheduled"
-popularity: 2
+popularity: 3
 isFree: false
 priceText: "600/900/1200/1500/1800/2000"
 ticketUrl: "https://www.opentix.life/program/2122585826415538177"

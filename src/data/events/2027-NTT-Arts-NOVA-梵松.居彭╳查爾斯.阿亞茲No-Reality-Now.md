@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 梵松．居彭╳查爾斯．阿亞茲《No Reality 
 category: "舞蹈"
 categoryRaw: "3"
 status: "scheduled"
-popularity: 2
+popularity: 3
 isFree: false
 priceText: "$1200"
 ticketUrl: "https://www.opentix.life/program/2122543687995654144"

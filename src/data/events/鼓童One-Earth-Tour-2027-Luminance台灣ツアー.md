@@ -5,7 +5,7 @@ title: "鼓童One Earth Tour 2027：Luminance台灣ツアー"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 8
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2131319581344448513"
 sessions: 
   - startAt: "2027-02-24T19:30:00+08:00"

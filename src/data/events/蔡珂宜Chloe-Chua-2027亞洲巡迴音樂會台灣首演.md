@@ -5,7 +5,7 @@ title: "蔡珂宜Chloe Chua－2027亞洲巡迴音樂會台灣首演"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 27
+popularity: 38
 ticketUrl: "https://www.opentix.life/program/2108010089152028673"
 sessions: 
   - startAt: "2027-01-02T19:30:00+08:00"

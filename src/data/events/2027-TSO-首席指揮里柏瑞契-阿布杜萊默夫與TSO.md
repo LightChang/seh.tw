@@ -5,7 +5,7 @@ title: "【2027 TSO 首席指揮】里柏瑞契、阿布杜萊默夫與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 5
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2122620797158326272"
 sessions: 
   - startAt: "2027-03-19T19:30:00+08:00"

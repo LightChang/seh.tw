@@ -52,7 +52,7 @@ sources:
       - "categoryRaw"
       - "sessions"
     rejected: 
-      popularity: 10
+      popularity: 13
       ticketUrl: "https://www.opentix.life/program/2115683243310223361"
       sourceUrl: "https://www.opentix.life/program/2115683243310223361"
   - id: "moc-events"

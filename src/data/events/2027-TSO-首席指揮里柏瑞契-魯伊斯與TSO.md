@@ -5,7 +5,7 @@ title: "【2027 TSO 首席指揮】里柏瑞契、魯伊斯與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 6
+popularity: 8
 ticketUrl: "https://www.opentix.life/program/2125504174219431937"
 sessions: 
   - startAt: "2027-12-19T19:30:00+08:00"

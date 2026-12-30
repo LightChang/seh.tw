@@ -5,7 +5,7 @@ title: "四十週年系列《呂紹嘉、葛里戈里恩與NSO》（高雄場）
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 8
+popularity: 9
 priceText: "NT$ 500、1200、1600、2000、2800、3500、4200、4800"
 ticketUrl: "https://www.opentix.life/program/2105220410034397185"
 description: |-

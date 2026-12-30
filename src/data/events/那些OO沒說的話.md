@@ -5,7 +5,7 @@ title: "《那些ＯＯ沒說的話》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 1
+popularity: 3
 ticketUrl: "https://www.opentix.life/program/2122865922053967873"
 sessions: 
   - startAt: "2027-03-07T14:30:00+08:00"

@@ -5,7 +5,7 @@ title: "NSO黃俊文與好朋友們《浪漫迴廊》 (雲林場)"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 5
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2116094886586388481"
 sessions: 
   - startAt: "2027-01-08T15:30:00+08:00"

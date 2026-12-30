@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA Max Cooper 3D/AV 沉浸音像《Feeling Is Structure�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 4
+popularity: 5
 isFree: false
 priceText: "800/1000/1400/1800/2300/2500"
 ticketUrl: "https://www.opentix.life/program/2114991814943182849"

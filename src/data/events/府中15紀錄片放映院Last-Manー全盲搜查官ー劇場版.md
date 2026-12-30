@@ -5,7 +5,7 @@ title: "【府中15】紀錄片放映院《Last Manー全盲搜查官ー劇場�
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 10
+popularity: 14
 ticketUrl: "https://www.opentix.life/program/2132364137988055041"
 sessions: 
   - startAt: "2027-02-08T16:10:00+08:00"

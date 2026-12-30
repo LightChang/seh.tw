@@ -5,7 +5,7 @@ title: "第53屆Yamaha 兒童創作曲全國發表會"
 category: "親子"
 categoryRaw: "4"
 status: "scheduled"
-popularity: 11
+popularity: 14
 ticketUrl: "https://www.opentix.life/program/2124097829039013889"
 sessions: 
   - startAt: "2027-01-30T19:00:00+08:00"

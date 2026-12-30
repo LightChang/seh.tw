@@ -5,7 +5,7 @@ title: "TCO【傳藝舞繽紛系列】跨域新聲－加拿大龍吟滄海樂團
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 9
+popularity: 12
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2117514677959204865"

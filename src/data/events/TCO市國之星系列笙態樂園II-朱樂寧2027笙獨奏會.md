@@ -5,7 +5,7 @@ title: "TCO【市國之星系列】笙態樂園II－朱樂寧2027笙獨奏會"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 6
+popularity: 10
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2117510159648002049"

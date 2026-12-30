@@ -5,7 +5,7 @@ title: "《Entre nous》未完之序"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 3
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2126200085372665857"
 sessions: 
   - startAt: "2027-03-28T14:30:00+08:00"
