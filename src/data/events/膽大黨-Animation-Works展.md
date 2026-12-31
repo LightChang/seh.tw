@@ -5,7 +5,7 @@ title: "膽大黨 Animation Works展"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 34
+popularity: 36
 ticketUrl: "https://www.opentix.life/program/2117081547899428865"
 sessions: 
   - startAt: "2026-12-25T10:00:00+08:00"

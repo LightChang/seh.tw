@@ -5,35 +5,9 @@ title: "2026屏東野馬戲 - FOCASA馬戲團《魔幻森林》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 19
+popularity: 22
 ticketUrl: "https://www.opentix.life/program/2112852375396478976"
 sessions: 
-  - startAt: "2026-12-31T15:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-31T15:50:00+08:00"
-    onSales: true
-    venueNameRaw: "屏東縣民公園大草原區"
-    city: "屏東縣"
-    district: "屏東市"
-    address: "屏東縣屏東市工業六路 (近屏東工業區，對應園區3號出入口與共融遊戲場區域)"
-    addressPrecision: "street"
-    lat: 22.6577328
-    lng: 120.495615
-    venueId: "ven_derived_屏東縣民公園大草原區"
-    venueSlug: "屏東縣民公園大草原區"
-  - startAt: "2026-12-31T19:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2026-12-31T19:50:00+08:00"
-    onSales: true
-    venueNameRaw: "屏東縣民公園大草原區"
-    city: "屏東縣"
-    district: "屏東市"
-    address: "屏東縣屏東市工業六路 (近屏東工業區，對應園區3號出入口與共融遊戲場區域)"
-    addressPrecision: "street"
-    lat: 22.6577328
-    lng: 120.495615
-    venueId: "ven_derived_屏東縣民公園大草原區"
-    venueSlug: "屏東縣民公園大草原區"
   - startAt: "2027-01-01T15:00:00+08:00"
     granularity: "datetime"
     endAt: "2027-01-01T15:50:00+08:00"

@@ -3,6 +3,8 @@ clusterId: "evt_weiwuying-programs_6b2889cc5280d1be8ca42be2"
 slug: "KSO-交響玩具劇場-雞-蛇-怪"
 title: "KSO 交響玩具劇場 《雞？蛇？怪！》"
 status: "scheduled"
+priceText: "NT$ 300、500、700、900、1200、1500"
+ticketUrl: "https://www.opentix.life/event/2135711360952410112"
 description: |-
   雞？蛇？還是神祕的怪物？一場充滿想像與驚奇的奇幻冒險，即將展開！高雄市交響樂團攜手台灣當代偶戲指標團隊─無獨有偶劇團，同時邀請波蘭原創作曲家暨指揮家皮奧特・薩拉貝爾（Piotr Salaber）親自來台指揮，以量身打造的原創交響樂，結合生動偶戲與即時影像，讓音樂、戲劇與視覺交織成一場充滿魔法的舞台奇遇。邀請大小朋友一起打開想像力，在音樂與故事中探索未知，感受交響樂無限的魅力！
   
@@ -37,6 +39,8 @@ sources:
     provides: 
       - "title"
       - "description"
+      - "priceText"
+      - "ticketUrl"
       - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"

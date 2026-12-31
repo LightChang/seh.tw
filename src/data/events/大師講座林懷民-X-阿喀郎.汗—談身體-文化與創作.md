@@ -5,7 +5,7 @@ title: "【大師講座】林懷民 X 阿喀郎．汗—談身體、文化與創
 category: "講座"
 categoryRaw: "7"
 status: "scheduled"
-popularity: 8
+popularity: 9
 isFree: true
 ticketUrl: "https://www.opentix.life/program/2100194148093235200"
 description: |-

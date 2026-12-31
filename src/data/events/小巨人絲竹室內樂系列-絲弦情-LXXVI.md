@@ -5,7 +5,7 @@ title: "小巨人絲竹室內樂系列【 絲弦情 LXXVI 】"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 8
+popularity: 9
 ticketUrl: "https://www.opentix.life/program/2121577100754407424"
 sessions: 
   - startAt: "2027-03-17T19:30:00+08:00"

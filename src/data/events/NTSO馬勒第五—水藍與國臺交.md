@@ -5,7 +5,9 @@ title: "NTSO馬勒第五—水藍與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 40
+popularity: 41
+isFree: false
+priceText: "100/300/500/800/1000/1500/2000"
 ticketUrl: "https://www.opentix.life/program/2079146935256879105"
 sessions: 
   - startAt: "2027-06-26T14:30:00+08:00"
@@ -45,5 +47,26 @@ sources:
       - "popularity"
       - "ticketUrl"
       - "sessions"
+    rejected: 
+      sourceUrl: "https://www.opentix.life/program/2079146935256879105"
+  - id: "ntt-programs"
+    recordId: "c-CYXJbNu3a28"
+    sourceName: "臺中國家歌劇院 節目資料"
+    url: "https://www.npac-ntt.org/program/events/c-CYXJbNu3a28"
+    provides: 
+      - "isFree"
+      - "priceText"
       - "sourceUrl"
+    rejected: 
+      sessions: 
+        - startAt: "2027-06-27"
+          granularity: "date"
+          endAt: "2027-06-27"
+          venueNameRaw: "臺中國家歌劇院大劇院"
+          lat: 24.162649
+          lng: 120.640302
+          city: "臺中市"
+          district: "西屯區"
+          address: "臺中市西屯區惠來路二段101號"
+          addressPrecision: "street"
 ---

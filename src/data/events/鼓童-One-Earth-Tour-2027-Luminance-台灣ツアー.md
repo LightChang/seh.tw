@@ -3,6 +3,8 @@ clusterId: "evt_weiwuying-programs_6b1a1f515280d1ad5c960337"
 slug: "鼓童-One-Earth-Tour-2027-Luminance-台灣ツアー"
 title: "《鼓童 One Earth Tour 2027：Luminance 台灣ツアー》"
 status: "scheduled"
+priceText: "NT$ 600、1200、1800、2300、2800、3200、3500、3800"
+ticketUrl: "https://ticket.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JO3L8Q#"
 description: |-
   有一種聲音，不需要語言，就能讓全世界聽懂。從日本佐渡島出發，走過全球50多個國家與地區、累積超過7,500場演出，日本享譽國際的太鼓藝術團體「鼓童」（Kodo），將於2027年攜全球巡演鉅作《LUMINANCE》來臺！2月24日至3月6日，陸續於臺北國家音樂廳、臺灣戲曲中心、臺中市中山堂及高雄衛武營國家藝術文化中心展開五場演出。這場凝聚四十餘年世界巡演經驗的製作，將以震撼人心的太鼓演奏、經典與當代交織的舞臺美學，邀請臺灣觀眾感受跨越語言與文化的藝術力量。
   
@@ -70,6 +72,8 @@ sources:
     provides: 
       - "title"
       - "description"
+      - "priceText"
+      - "ticketUrl"
       - "sessions"
       - "sourceUrl"
       - "sourceUpdatedAt"

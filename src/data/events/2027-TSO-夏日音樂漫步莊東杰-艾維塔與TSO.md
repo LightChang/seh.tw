@@ -5,7 +5,7 @@ title: "【2027 TSO 夏日音樂漫步】莊東杰、艾維塔與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 6
+popularity: 7
 ticketUrl: "https://www.opentix.life/program/2125875296908431361"
 sessions: 
   - startAt: "2027-08-21T14:30:00+08:00"

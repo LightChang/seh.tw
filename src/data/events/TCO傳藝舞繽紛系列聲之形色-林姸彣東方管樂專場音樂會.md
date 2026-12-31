@@ -5,7 +5,7 @@ title: "TCO【傳藝舞繽紛系列】聲之形色－林姸彣東方管樂專場
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 8
+popularity: 9
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2117503266061529088"

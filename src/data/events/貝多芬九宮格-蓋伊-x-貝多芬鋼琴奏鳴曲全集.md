@@ -5,7 +5,7 @@ title: "貝多芬九宮格－蓋伊 x 貝多芬鋼琴奏鳴曲全集"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 46
+popularity: 57
 ticketUrl: "https://www.opentix.life/program/2114652169105383425"
 sessions: 
   - startAt: "2027-05-05T19:30:00+08:00"

@@ -5,7 +5,7 @@ title: "【2027 TSO 大師系列】殷巴爾與TSO之馬勒第三號"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 8
+popularity: 9
 ticketUrl: "https://www.opentix.life/program/2125443920689467393"
 sessions: 
   - startAt: "2027-05-07T19:30:00+08:00"

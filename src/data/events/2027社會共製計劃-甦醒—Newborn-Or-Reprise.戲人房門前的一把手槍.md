@@ -5,7 +5,7 @@ title: "2027社會共製計劃-《甦醒—Newborn, Or Reprise.》《戲人》�
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 21
+popularity: 27
 ticketUrl: "https://www.opentix.life/program/2110220502802857985"
 sessions: 
   - startAt: "2027-01-15T19:00:00+08:00"

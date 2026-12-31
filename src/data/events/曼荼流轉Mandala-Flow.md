@@ -5,7 +5,7 @@ title: "曼荼流轉Mandala Flow"
 category: "展覽"
 categoryRaw: "6"
 status: "scheduled"
-popularity: 10
+popularity: 15
 performers: 
   - nameRaw: "余紫詠"
 organizers: 

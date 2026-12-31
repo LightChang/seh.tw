@@ -1,30 +1,29 @@
 {
-  "at": "2026-12-31T04:10:03+08:00",
-  "attempted": 31,
+  "at": "2027-01-01T04:10:03+08:00",
+  "attempted": 28,
   "changed": [
-    "hsinchu-county-culture-events",
-    "moca-taipei-events",
     "kmfa-events",
+    "nantou-arts-events",
+    "ncfta-activities",
     "moc-emap-poi",
     "moc-events",
-    "ntmofa-events",
     "ntpc-culture-events",
     "ntt-programs",
     "tainan-city-hot-events",
-    "taipei-culture-events",
+    "ntmofa-events",
     "taipei-gov-hot-events",
-    "taoyuan-tourism-events",
     "ntm-activities",
+    "taipei-culture-events",
+    "tfam-exhibitions",
     "tnam-events",
-    "tpac-programs",
     "weiwuying-programs",
-    "twtourism-events",
-    "boch-heritage-folklore",
-    "boch-heritage-preservers",
     "boch-heritage"
   ],
   "failed": [
-    "npm-events"
+    "moca-taipei-events",
+    "npm-events",
+    "taoyuan-tourism-events",
+    "ysnp-activities"
   ],
   "alerting": [
     "npm-events"

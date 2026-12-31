@@ -5,7 +5,7 @@ title: "【2027 TSO 首席指揮】里柏瑞契、佛絲特與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 9
+popularity: 15
 ticketUrl: "https://www.opentix.life/program/2123615906470760449"
 sessions: 
   - startAt: "2027-06-04T19:30:00+08:00"

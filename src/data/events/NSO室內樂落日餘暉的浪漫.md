@@ -5,7 +5,7 @@ title: "NSO室內樂《落日餘暉的浪漫》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 12
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2122259408183001089"
 sessions: 
   - startAt: "2027-06-06T14:30:00+08:00"

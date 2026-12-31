@@ -5,7 +5,7 @@ title: "VR《快樂的陰影》多人沈浸式互動體驗（三月場次）"
 category: "獨立音樂"
 categoryRaw: "5"
 status: "scheduled"
-popularity: 52
+popularity: 66
 ticketUrl: "https://www.opentix.life/program/2130491599501484032"
 sessions: 
   - startAt: "2027-03-19T11:00:00+08:00"

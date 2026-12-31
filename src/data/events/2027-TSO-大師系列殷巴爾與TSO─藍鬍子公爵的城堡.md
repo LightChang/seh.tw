@@ -5,7 +5,7 @@ title: "【2027 TSO 大師系列】殷巴爾與TSO─藍鬍子公爵的城堡"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 10
+popularity: 11
 ticketUrl: "https://www.opentix.life/program/2126155559865253889"
 sessions: 
   - startAt: "2027-12-10T19:30:00+08:00"

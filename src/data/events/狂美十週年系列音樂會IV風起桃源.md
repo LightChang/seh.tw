@@ -5,7 +5,7 @@ title: "狂美十週年系列音樂會IV《風起桃源》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 9
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2120440297752006657"
 sessions: 
   - startAt: "2027-09-01T19:30:00+08:00"
