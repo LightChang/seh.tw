@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 亞維儂藝術節╳提亞戈．羅提吉斯《心�
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 3
+popularity: 5
 isFree: false
 priceText: "600/900/1200/1500/1800"
 ticketUrl: "https://www.opentix.life/program/2120801974132592640"

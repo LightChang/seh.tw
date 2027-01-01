@@ -5,22 +5,9 @@ title: "【府中15】紀錄片放映院《NO GOOD！歐吉桑》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 17
+popularity: 23
 ticketUrl: "https://www.opentix.life/program/2131310311494725633"
 sessions: 
-  - startAt: "2027-01-01T14:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2027-01-01T15:50:00+08:00"
-    onSales: true
-    venueNameRaw: "府中15"
-    city: "新北市"
-    district: "板橋區"
-    address: "新北市板橋區府中路15號B1"
-    addressPrecision: "street"
-    lat: 25.0093775
-    lng: 121.4596226
-    venueId: "ent_ntpc-museum-venues_33"
-    venueSlug: "府中15"
   - startAt: "2027-01-15T19:00:00+08:00"
     granularity: "datetime"
     endAt: "2027-01-15T20:50:00+08:00"

@@ -5,61 +5,9 @@ title: "VR體感劇院｜單元A《看見幻貓又何妨》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 60
+popularity: 62
 ticketUrl: "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JH0F8V"
 sessions: 
-  - startAt: "2027-01-01T12:20:00+08:00"
-    granularity: "datetime"
-    endAt: "2027-01-01T14:10:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
-  - startAt: "2027-01-01T14:10:00+08:00"
-    granularity: "datetime"
-    endAt: "2027-01-01T16:00:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
-  - startAt: "2027-01-01T16:00:00+08:00"
-    granularity: "datetime"
-    endAt: "2027-01-01T17:50:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
-  - startAt: "2027-01-01T17:50:00+08:00"
-    granularity: "datetime"
-    endAt: "2027-01-01T19:40:00+08:00"
-    onSales: true
-    venueNameRaw: "VR體感劇院 360影廳"
-    city: "高雄市"
-    district: "鹽埕區"
-    address: "高雄市鹽埕區大義街駁二大義區C9倉庫"
-    addressPrecision: "street"
-    lat: 22.6184054
-    lng: 120.2857021
-    venueId: "ven_derived_VR體感劇院-360影廳"
-    venueSlug: "VR體感劇院-360影廳"
   - startAt: "2027-01-02T12:20:00+08:00"
     granularity: "datetime"
     endAt: "2027-01-02T14:10:00+08:00"

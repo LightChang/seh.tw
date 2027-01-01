@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 電音狂想╳超維度╳江戶未來世《電電�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 5
+popularity: 6
 isFree: false
 priceText: "600/900/1200/1500/1800"
 ticketUrl: "https://www.opentix.life/program/2118235458161700865"

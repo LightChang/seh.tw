@@ -5,7 +5,7 @@ title: "動見体Ｘ紀蔚然《走入那良夜》"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 21
+popularity: 26
 ticketUrl: "https://www.opentix.life/program/2123336407426465793"
 sessions: 
   - startAt: "2027-04-16T19:30:00+08:00"

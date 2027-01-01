@@ -5,7 +5,7 @@ title: "力晶2027藝文饗宴－NSO黃俊文與好朋友們《舞韻世代》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 21
+popularity: 24
 ticketUrl: "https://www.opentix.life/program/2073781841937625089"
 sessions: 
   - startAt: "2027-01-07T19:30:00+08:00"

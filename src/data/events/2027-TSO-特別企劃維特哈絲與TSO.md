@@ -5,7 +5,7 @@ title: "【2027 TSO 特別企劃】維特哈絲與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 8
+popularity: 10
 ticketUrl: "https://www.opentix.life/program/2127967493285613568"
 sessions: 
   - startAt: "2027-09-04T19:30:00+08:00"

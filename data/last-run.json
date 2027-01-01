@@ -1,29 +1,21 @@
 {
-  "at": "2027-01-01T04:10:03+08:00",
-  "attempted": 28,
+  "at": "2027-01-02T04:10:02+08:00",
+  "attempted": 26,
   "changed": [
     "kmfa-events",
-    "nantou-arts-events",
-    "ncfta-activities",
+    "national-public-libraries",
     "moc-emap-poi",
     "moc-events",
-    "ntpc-culture-events",
-    "ntt-programs",
-    "tainan-city-hot-events",
-    "ntmofa-events",
-    "taipei-gov-hot-events",
     "ntm-activities",
-    "taipei-culture-events",
-    "tfam-exhibitions",
-    "tnam-events",
-    "weiwuying-programs",
-    "boch-heritage"
+    "ntpc-culture-events",
+    "taipei-gov-hot-events",
+    "weiwuying-programs"
   ],
   "failed": [
     "moca-taipei-events",
     "npm-events",
     "taoyuan-tourism-events",
-    "ysnp-activities"
+    "twtourism-events"
   ],
   "alerting": [
     "npm-events"

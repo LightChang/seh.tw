@@ -5,7 +5,7 @@ title: "四十週年系列《林望傑、希斯金與NSO》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 11
+popularity: 14
 ticketUrl: "https://www.opentix.life/program/2122143497472122880"
 sessions: 
   - startAt: "2027-06-19T14:30:00+08:00"

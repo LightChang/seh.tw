@@ -5,7 +5,7 @@ title: "2027 NTT Arts NOVA 布拉瑞揚舞團《我．我們》第三部曲"
 category: "舞蹈"
 categoryRaw: "3"
 status: "scheduled"
-popularity: 4
+popularity: 6
 isFree: false
 priceText: "500/700/900/1200"
 ticketUrl: "https://www.opentix.life/program/2117873750163165184"

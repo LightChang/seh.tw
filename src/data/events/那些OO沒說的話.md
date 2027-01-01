@@ -5,7 +5,7 @@ title: "《那些ＯＯ沒說的話》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 3
+popularity: 4
 isFree: false
 priceText: "800"
 ticketUrl: "https://www.opentix.life/program/2122865922053967873"

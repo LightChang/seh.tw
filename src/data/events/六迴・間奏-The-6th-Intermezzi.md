@@ -5,7 +5,7 @@ title: "《六迴・間奏 The 6th Intermezzi》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 18
+popularity: 21
 ticketUrl: "https://www.opentix.life/program/2121161903505502208"
 sessions: 
   - startAt: "2027-01-31T14:00:00+08:00"

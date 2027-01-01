@@ -5,7 +5,7 @@ title: "【府中15】紀錄片放映院《OMG！阿媽有喜》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 10
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2132362745479127041"
 sessions: 
   - startAt: "2027-02-08T14:00:00+08:00"

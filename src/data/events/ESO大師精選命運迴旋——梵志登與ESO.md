@@ -5,7 +5,7 @@ title: "【ESO大師精選】命運迴旋——梵志登與ESO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 17
+popularity: 21
 ticketUrl: "https://www.opentix.life/program/2115013521218473985"
 minimumAge: 7
 images: 

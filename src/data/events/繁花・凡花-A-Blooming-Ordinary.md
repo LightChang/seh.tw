@@ -5,7 +5,7 @@ title: "《 繁花・凡花｜ 𝐴 𝐵𝑙𝑜𝑜𝑚𝑖𝑛𝑔 𝑂𝑟�
 category: "展覽"
 categoryRaw: "展覽"
 status: "scheduled"
-popularity: 0
+popularity: 6
 isFree: true
 images: 
   - url: "https://cultureexpress.taipei/UploadPlugin?file=%2fw6lriPeTD4Ry1335WB012t2hIvEWGzSm6JO5hdj7ntDHLsUUrFsIbPNZUhGq8ODodsvblDRNQ2XrlYSjKdA6qD6OQd4iXlgvhHUM1hA3iI%3d"

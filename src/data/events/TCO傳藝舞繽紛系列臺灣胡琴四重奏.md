@@ -5,7 +5,7 @@ title: "TCO【傳藝舞繽紛系列】臺灣胡琴四重奏"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 10
+popularity: 14
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2117505994830213120"

@@ -5,7 +5,7 @@ title: "KSAF《麻雀變公主》電影草地音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 2
+popularity: 4
 ticketUrl: "https://www.opentix.life/program/2128065636324192257"
 sessions: 
   - startAt: "2027-03-13T19:00:00+08:00"

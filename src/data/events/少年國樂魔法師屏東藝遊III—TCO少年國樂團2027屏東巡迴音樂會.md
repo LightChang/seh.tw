@@ -5,7 +5,7 @@ title: "少年國樂魔法師屏東藝遊Ⅲ—TCO少年國樂團2027屏東巡�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 10
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2128428174397390848"
 sessions: 
   - startAt: "2027-01-30T19:30:00+08:00"

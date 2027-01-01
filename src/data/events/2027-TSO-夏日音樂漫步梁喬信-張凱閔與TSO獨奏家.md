@@ -5,7 +5,7 @@ title: "【2027 TSO 夏日音樂漫步】梁喬信、張凱閔與TSO獨奏家"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 7
+popularity: 10
 ticketUrl: "https://www.opentix.life/program/2125859554350960640"
 sessions: 
   - startAt: "2027-08-12T19:30:00+08:00"

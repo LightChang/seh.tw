@@ -5,7 +5,7 @@ title: "人生七章—張宇安 & TCO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 11
+popularity: 13
 ticketUrl: "https://www.opentix.life/program/2117812721958088704"
 sessions: 
   - startAt: "2027-05-07T19:30:00+08:00"

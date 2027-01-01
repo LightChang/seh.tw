@@ -5,7 +5,7 @@ title: "心之所向Beyond the Compass──李承晏2027鋼琴獨奏會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 10
+popularity: 12
 ticketUrl: "https://www.opentix.life/program/2117101107033649153"
 sessions: 
   - startAt: "2027-01-16T19:30:00+08:00"

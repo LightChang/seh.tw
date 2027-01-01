@@ -5,7 +5,7 @@ title: "福爾摩沙指揮選粹系列II-脈動Pulse"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 16
+popularity: 20
 ticketUrl: "https://www.opentix.life/program/2110639893261393921"
 sessions: 
   - startAt: "2027-01-02T19:30:00+08:00"

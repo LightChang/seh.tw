@@ -5,7 +5,7 @@ title: "《人聲壯遊VII琥珀个歌》台北愛樂青年合唱團"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 22
+popularity: 25
 ticketUrl: "https://www.opentix.life/program/2117135115734577153"
 sessions: 
   - startAt: "2027-01-10T20:00:00+08:00"

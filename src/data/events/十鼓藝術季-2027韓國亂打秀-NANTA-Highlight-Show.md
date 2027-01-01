@@ -5,7 +5,7 @@ title: "十鼓藝術季-2027韓國亂打秀 NANTA Highlight Show"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 14
+popularity: 19
 ticketUrl: "https://www.opentix.life/program/2107747027374047233"
 sessions: 
   - startAt: "2027-02-06T13:00:00+08:00"

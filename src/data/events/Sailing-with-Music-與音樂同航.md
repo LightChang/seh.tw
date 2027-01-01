@@ -5,7 +5,7 @@ title: "Sailing with Music 與音樂同航"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 11
+popularity: 14
 ticketUrl: "https://www.opentix.life/program/2129792307380662273"
 sessions: 
   - startAt: "2027-01-23T14:00:00+08:00"
