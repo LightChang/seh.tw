@@ -98,7 +98,11 @@ const { ld, description: rawDesc, location: loc } = eventLd(e, { venue });
 // 2026-12-05 起全站：有來源說明的活動頁，description 開頭一律先放日期、場館、票價（snippetLead；票價沒資料就不放）。
 const todayTW = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const lead = e.description ? snippetLead(e, ticketLink(e.ticketUrl, e.isFree)) : '';
-const metaDesc = decodeEntities(lead ? `${lead}${rawDesc}` : rawDesc);
+// 衛武營黃昏市集—遇見冬日聖誕夢（曝光3500、點擊94、第4.2名）：摘要裡沒有「聖誕市集」四字
+// 連在一起，跟使用者搜尋字對不上。只在 description 前面補這個詞，標題、H1 不動。
+const SNIPPET_ALIAS_SLUGS = { '衛武營黃昏市集—遇見冬日聖誕夢': '衛武營聖誕市集' };
+const snippetAlias = SNIPPET_ALIAS_SLUGS[e.slug];
+const metaDesc = decodeEntities(`${snippetAlias ? `${snippetAlias}。` : ''}${lead ? `${lead}${rawDesc}` : rawDesc}`);
 // ld 為 null：資料裡沒有實體地點或地址，這頁不輸出 Event（理由見 eventLd）
 if (ld) ld.description = metaDesc;
 // 沒有場館名時，比縣市更具體的地址也算地點（「臺東縣成功鎮海濱公園」）
