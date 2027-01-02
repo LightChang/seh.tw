@@ -7467,6 +7467,9 @@
 {"clusterId":"evt_ntpc-culture-events_0Q331621450571606728","kind":"event","slug":"市定古蹟新店安康接待室修復及再利用工程施工前說明會","assignedAt":"2026-11-28"}
 {"clusterId":"evt_ntpc-culture-events_0Q341453706172799113","kind":"event","slug":"公告本局藝文展覽-藝文表演-圖書禮券等查核結果","assignedAt":"2026-12-22"}
 {"clusterId":"evt_ntpc-culture-events_0Q342497886200207059","kind":"event","slug":"116年全國美術展","assignedAt":"2026-12-22"}
+{"clusterId":"evt_ntpc-culture-events_0Q349305478632727798","kind":"event","slug":"臺灣藝術研究補助","assignedAt":"2027-01-03"}
+{"clusterId":"evt_ntpc-culture-events_0Q349739697443712050","kind":"event","slug":"無毒世代・舞所不在-REAL-BEAT舞蹈競賽","assignedAt":"2027-01-03"}
+{"clusterId":"evt_ntpc-culture-events_0Q349740001568375626","kind":"event","slug":"國立雲林科技大學第27屆山海觀文化資產學術研討會徵稿訊息","assignedAt":"2027-01-03"}
 {"clusterId":"evt_ntpc-culture-events_0Q349740286058092144","kind":"event","slug":"國立臺灣圖書館116年1月9日至12月18日間辦理視障者電影聽賞活動","assignedAt":"2026-12-22"}
 {"clusterId":"evt_ntpc-culture-events_0Q349740531950041188","kind":"event","slug":"國家人權博物館116年度研究徵件申請資訊","assignedAt":"2026-12-22"}
 {"clusterId":"evt_ntpc-culture-events_0Q349740826278192757","kind":"event","slug":"新北市政府教育局辦理新北市技職教育研究發展支持計畫115年度論文獎勵申請一案-申請時間自116年1月2日起至116年2月15日止","assignedAt":"2026-12-22"}
@@ -7480,6 +7483,9 @@
 {"clusterId":"evt_ntpc-culture-events_0Q359335279089056955","kind":"event","slug":"文化部文化資產局文化資產保存技術線上專題講座","assignedAt":"2026-12-26"}
 {"clusterId":"evt_ntpc-culture-events_0Q359337800434794446","kind":"event","slug":"文化部2027年第35屆台北國際書展活動-歡迎踴躍參加","assignedAt":"2026-12-26"}
 {"clusterId":"evt_ntpc-culture-events_0Q359370257303132265","kind":"event","slug":"115年度書道課第十一期課程","assignedAt":"2026-12-26"}
+{"clusterId":"evt_ntpc-culture-events_0R002429925402667238","kind":"event","slug":"國防部民國116年全民國防教育寒假戰鬥營實施計畫","assignedAt":"2027-01-03"}
+{"clusterId":"evt_ntpc-culture-events_0R002498138533229429","kind":"event","slug":"116年度新北市政府文化局青年參與社區營造行動獎勵計畫","assignedAt":"2027-01-03"}
+{"clusterId":"evt_ntpc-culture-events_0R002505315828914970","kind":"event","slug":"116年度新北市政府文化局社區營造點補助計畫","assignedAt":"2027-01-03"}
 {"clusterId":"evt_ntt-programs_c-0Bmp2Zncau5","kind":"event","slug":"2026臺灣國際大提琴藝術節—東西交響寶藏篇","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ntt-programs_c-0GD53CBlRZh","kind":"event","slug":"2026-放肆夜-戶外電影幸福綠皮書","assignedAt":"2026-09-13"}
 {"clusterId":"evt_ntt-programs_c-0Tb9wFWaMPC","kind":"event","slug":"陳必先2026鋼琴獨奏會—紀念曹永坤先生逝世20周年","assignedAt":"2026-09-13"}
@@ -8831,9 +8837,11 @@
 {"clusterId":"evt_taipei-culture-events_556f1b66dff8f119","kind":"event","slug":"北美館-臺北美術獎症候群-陳肇驊個展","assignedAt":"2026-10-15"}
 {"clusterId":"evt_taipei-culture-events_55e17d185221f83c","kind":"event","slug":"國史館專題演講島嶼辯證法-台灣在必然性與自主性之間","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_565e453cd4469fd5","kind":"event","slug":"閃爍的片刻黃品玲個展","assignedAt":"2026-10-04"}
+{"clusterId":"evt_taipei-culture-events_571eeb85ad2326b5","kind":"event","slug":"童里展覽大伐木-—-Adoor-Yeh-阿多漫畫原稿展","assignedAt":"2027-01-03"}
 {"clusterId":"evt_taipei-culture-events_591cb7e4e17f5dd6","kind":"event","slug":"TCO名家系列島嶼迴響-李英-TCO","assignedAt":"2026-10-21"}
 {"clusterId":"evt_taipei-culture-events_595f117b0f718a32","kind":"event","slug":"枝頭一點甜-陳秋華版畫個展","assignedAt":"2026-12-22"}
 {"clusterId":"evt_taipei-culture-events_59659698b8a15e0e","kind":"event","slug":"是誰躲起來了-2","assignedAt":"2026-10-15"}
+{"clusterId":"evt_taipei-culture-events_59c6047d364e7ac4","kind":"event","slug":"童里展覽你還能相信愛嗎-—-葛溫-GWEN-插畫展","assignedAt":"2027-01-03"}
 {"clusterId":"evt_taipei-culture-events_59ef067bacb9416d","kind":"event","slug":"拾木再生-蟾蜍山循環工藝市集","assignedAt":"2026-11-07"}
 {"clusterId":"evt_taipei-culture-events_5b52b14d75bed8c1","kind":"event","slug":"廟語心聲松山霞海文化小旅行-河港記憶-×-庶民生活-×-多元信仰","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_5c183145735d90ad","kind":"event","slug":"國史館專題演講台灣人群的基因組成及其起源與互動","assignedAt":"2026-09-27"}
@@ -8964,6 +8972,7 @@
 {"clusterId":"evt_taipei-culture-events_9a735c2f3694b579","kind":"event","slug":"響應世界河川日-🚣-2小時成為溪流守護者","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_9af30a50fed4d6b6","kind":"event","slug":"🎓The-University-of-Sydney-雪梨大學-Meet-Sydney-in-Taiwan-2026-台灣實體招生說明會台北🌏","assignedAt":"2026-11-07"}
 {"clusterId":"evt_taipei-culture-events_9b475b1799bba27b","kind":"event","slug":"免費親職講座SEL情緒力-陪孩子長出面對世界的能力","assignedAt":"2026-09-13"}
+{"clusterId":"evt_taipei-culture-events_9b8c1824ae4a86b4","kind":"event","slug":"童里講座2027.1.10-週日晚上-楊雨樵-╳-游博任-從鄉野奇譚到怪誕圖像-吞-食人妖民間譚集分享會","assignedAt":"2027-01-03"}
 {"clusterId":"evt_taipei-culture-events_9baeca2384b15308","kind":"event","slug":"江月花舞二胡琵琶聯合音樂會","assignedAt":"2026-10-08"}
 {"clusterId":"evt_taipei-culture-events_9bbf9d94aaa4e08e","kind":"event","slug":"AmbiO-2027-NEW-YEAR-LIVE-IN-TAIWAN","assignedAt":"2026-12-22"}
 {"clusterId":"evt_taipei-culture-events_9c3e31b4a9c0e633","kind":"event","slug":"童里11月展覽蘇維貓咪的123456件禮物新書手稿展","assignedAt":"2026-11-15"}
@@ -9057,11 +9066,13 @@
 {"clusterId":"evt_taipei-culture-events_c909a1fb930adc96","kind":"event","slug":"建築師藝廊2027年01月交流活動-歡迎參加","assignedAt":"2026-12-22"}
 {"clusterId":"evt_taipei-culture-events_c98b4da9f4a54146","kind":"event","slug":"尋找一點甜-插畫聯展","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_caea26fd77123a53","kind":"event","slug":"水花四濺4K修復版","assignedAt":"2026-10-21"}
+{"clusterId":"evt_taipei-culture-events_cb0fb1f371c4b55a","kind":"event","slug":"自然如是一王宏印油畫創作展","assignedAt":"2027-01-03"}
 {"clusterId":"evt_taipei-culture-events_cb2e762a1990652b","kind":"event","slug":"3-步驟成為自信溝通者-免費線上分享會","assignedAt":"2026-09-27"}
 {"clusterId":"evt_taipei-culture-events_cb4e02a9b7567ea6","kind":"event","slug":"臺北二二八人物志-生命史與時代記憶新書發表會","assignedAt":"2026-11-28"}
 {"clusterId":"evt_taipei-culture-events_cb734e6261c48e82","kind":"event","slug":"國史館專題演講從淡蘭百年山徑的常民生活中尋找歷史的痕跡","assignedAt":"2026-09-13"}
 {"clusterId":"evt_taipei-culture-events_cbbee0148d97baf7","kind":"event","slug":"照見・萬象心生—鄒佳哲創作個展","assignedAt":"2026-11-07"}
 {"clusterId":"evt_taipei-culture-events_cc2dcefc4c5f96ec","kind":"event","slug":"日午音樂會196從挪威森林到福爾摩沙","assignedAt":"2026-10-28"}
+{"clusterId":"evt_taipei-culture-events_cc35b0179c81f0ab","kind":"event","slug":"童里展覽OCEAN-DANCE-跳-舞-海-洋—-TINGFANG-新書展","assignedAt":"2027-01-03"}
 {"clusterId":"evt_taipei-culture-events_cceca46ff1b7ab73","kind":"event","slug":"台積電文學沙龍—星期五的月光曲-3","assignedAt":"2026-10-10"}
 {"clusterId":"evt_taipei-culture-events_cd8a75d96e2cbb11","kind":"event","slug":"TCO傳藝舞繽紛系列歌仔戲-華山救母","assignedAt":"2026-10-21"}
 {"clusterId":"evt_taipei-culture-events_ce1bc4d0700a3901","kind":"event","slug":"9-15-9-29週二晚上營養飲食講座","assignedAt":"2026-09-13"}
@@ -9500,6 +9511,8 @@
 {"clusterId":"evt_taipei-gov-hot-events_9763405","kind":"event","slug":"跨館聯合活動-今天-圖書館交給你-—館員模擬器-圖書館利用教育活動","assignedAt":"2027-01-02"}
 {"clusterId":"evt_taipei-gov-hot-events_9763407","kind":"event","slug":"民生分館民生慢讀誌—好書特派員-完成任務換好禮","assignedAt":"2027-01-02"}
 {"clusterId":"evt_taipei-gov-hot-events_9763409","kind":"event","slug":"總館新春閱好書・傘傘惹人愛—閱讀集點-好禮帶回家","assignedAt":"2027-01-02"}
+{"clusterId":"evt_taipei-gov-hot-events_9763412","kind":"event","slug":"三興分館週日電影日1月","assignedAt":"2027-01-03"}
+{"clusterId":"evt_taipei-gov-hot-events_9763416","kind":"event","slug":"萬華分館1至3月假日電影院-每週日下午帶您輕鬆看電影","assignedAt":"2027-01-03"}
 {"clusterId":"evt_taipei-gov-hot-events_9764368","kind":"event","slug":"景新分館閱享好食光-自助借書贈美食券活動","assignedAt":"2027-01-02"}
 {"clusterId":"evt_taipei-gov-hot-events_9764373","kind":"event","slug":"景新分館E起悅讀不設限2027年電子新書特展","assignedAt":"2027-01-02"}
 {"clusterId":"evt_taipei-gov-hot-events_9764968","kind":"event","slug":"清江分館英文讀書會-邀請對學習英語有興趣的朋友們一起來報名參加","assignedAt":"2027-01-02"}

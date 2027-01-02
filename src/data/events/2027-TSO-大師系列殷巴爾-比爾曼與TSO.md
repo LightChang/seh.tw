@@ -5,7 +5,7 @@ title: "【2027 TSO 大師系列】殷巴爾、比爾曼與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 13
+popularity: 15
 ticketUrl: "https://www.opentix.life/program/2125154613187727361"
 sessions: 
   - startAt: "2027-04-14T19:30:00+08:00"

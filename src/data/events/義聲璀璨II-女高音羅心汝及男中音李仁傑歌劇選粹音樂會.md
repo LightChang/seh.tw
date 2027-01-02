@@ -5,7 +5,7 @@ title: "義聲璀璨II - 女高音羅心汝及男中音李仁傑歌劇選粹音�
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 20
+popularity: 22
 isFree: false
 priceText: "NT$800、1000 (OPENTIX)"
 ticketUrl: "https://www.opentix.life/event/2115683243310223361"
@@ -71,6 +71,7 @@ sources:
         本次《義聲璀璨Ⅱ》延續系列
       images: 
         - url: "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-28/bbb30e8b-d11a-48f4-95c9-6ed998dd3c61/海報A4 950.jpg"
+      popularity: 20
       priceText: |-
         兩廳院之友、學生9折，團體10張(含以上)、縈弦之友85折，身障者及65歲長者享5折優惠。
         ※以上優惠限擇一折扣，恕不與其它折扣共同使用

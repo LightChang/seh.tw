@@ -5,7 +5,7 @@ title: "TCO【傳藝舞繽紛系列】Drumily Hotel 擊樂劇場"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 22
+popularity: 27
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2117513178364342273"

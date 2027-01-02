@@ -5,7 +5,7 @@ title: "TCO【傳藝舞繽紛系列】崑壇清音－崑曲小生名曲清唱會
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 13
+popularity: 16
 isFree: false
 priceText: "$500"
 ticketUrl: "https://www.opentix.life/program/2117506938838020097"

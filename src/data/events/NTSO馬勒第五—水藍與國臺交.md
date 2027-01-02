@@ -5,7 +5,7 @@ title: "NTSO馬勒第五—水藍與國臺交"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 45
+popularity: 46
 isFree: false
 priceText: "100/300/500/800/1000/1500/2000"
 ticketUrl: "https://www.opentix.life/program/2079146935256879105"

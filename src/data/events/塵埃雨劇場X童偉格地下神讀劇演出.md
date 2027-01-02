@@ -5,7 +5,7 @@ title: "塵埃雨劇場Ｘ童偉格《地下神》讀劇演出"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 43
+popularity: 48
 ticketUrl: "https://www.opentix.life/program/2110192309609922560"
 sessions: 
   - startAt: "2027-01-08T19:00:00+08:00"

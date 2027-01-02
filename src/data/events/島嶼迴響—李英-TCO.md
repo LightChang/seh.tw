@@ -5,7 +5,7 @@ title: "島嶼迴響—李英 & TCO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 13
+popularity: 15
 ticketUrl: "https://www.opentix.life/program/2117521477710884865"
 sessions: 
   - startAt: "2027-04-10T19:30:00+08:00"

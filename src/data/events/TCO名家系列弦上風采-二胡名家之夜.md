@@ -5,7 +5,7 @@ title: "TCO【名家系列】弦上風采－二胡名家之夜"
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 23
+popularity: 28
 isFree: false
 priceText: "$300、500、800、1000"
 ticketUrl: "https://www.opentix.life/program/2117811457124032513"

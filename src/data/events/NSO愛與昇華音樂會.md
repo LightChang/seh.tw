@@ -5,7 +5,7 @@ title: "NSO《愛與昇華》音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 28
+popularity: 34
 ticketUrl: "https://www.opentix.life/program/2104790804464218113"
 sessions: 
   - startAt: "2027-04-29T19:30:00+08:00"

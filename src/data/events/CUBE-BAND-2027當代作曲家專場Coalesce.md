@@ -5,7 +5,7 @@ title: "CUBE BAND 2027當代作曲家專場《Coalesce》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 35
+popularity: 43
 ticketUrl: "https://www.opentix.life/program/2117080588855042049"
 sessions: 
   - startAt: "2027-01-29T19:30:00+08:00"

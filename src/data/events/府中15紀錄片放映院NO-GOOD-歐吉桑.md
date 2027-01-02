@@ -5,7 +5,7 @@ title: "【府中15】紀錄片放映院《NO GOOD！歐吉桑》"
 category: "電影"
 categoryRaw: "8"
 status: "scheduled"
-popularity: 23
+popularity: 24
 ticketUrl: "https://www.opentix.life/program/2131310311494725633"
 sessions: 
   - startAt: "2027-01-15T19:00:00+08:00"

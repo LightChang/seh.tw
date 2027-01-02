@@ -5,7 +5,7 @@ title: "【2027 TSO 名家系列】艾爾茲、莫瑟與TSO"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 17
+popularity: 20
 ticketUrl: "https://www.opentix.life/program/2123354658994851840"
 sessions: 
   - startAt: "2027-03-13T14:30:00+08:00"

@@ -5,7 +5,7 @@ title: "KSAF 《馴龍高手2》電影草地音樂會"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 5
+popularity: 6
 priceText: "相關售票及折扣資訊詳見OPENTIX 售票系統"
 ticketUrl: "https://www.opentix.life/program/2128009918010650625"
 performers: 
@@ -82,6 +82,7 @@ sources:
       - "priceText"
       - "sourceUpdatedAt"
     rejected: 
+      popularity: 5
       ticketUrl: "https://www.opentix.life/event/2128009918010650625"
       sourceUrl: "https://www.opentix.life/event/2128009918010650625"
 ---

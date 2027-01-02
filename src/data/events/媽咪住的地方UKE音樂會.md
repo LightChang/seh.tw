@@ -5,7 +5,7 @@ title: "《媽咪住的地方UKE音樂會》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 14
+popularity: 15
 priceText: "NT$ 300、500、800"
 ticketUrl: "https://www.opentix.life/program/2112377334473117696"
 description: |-

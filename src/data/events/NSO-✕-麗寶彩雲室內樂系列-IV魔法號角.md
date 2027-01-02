@@ -5,7 +5,7 @@ title: "NSO ✕ 麗寶彩雲室內樂系列 IV《魔法號角》"
 category: "音樂"
 categoryRaw: "1"
 status: "scheduled"
-popularity: 17
+popularity: 19
 ticketUrl: "https://www.opentix.life/program/2122263619952898049"
 sessions: 
   - startAt: "2027-06-13T14:30:00+08:00"

@@ -5,7 +5,7 @@ title: "TCO【名家系列】風華初綻－2027臺北市傳統藝術季閉幕�
 category: "音樂"
 categoryRaw: "音樂現場"
 status: "scheduled"
-popularity: 19
+popularity: 21
 isFree: false
 priceText: "$300、500、800、1000"
 ticketUrl: "https://www.opentix.life/program/2117814566684037121"

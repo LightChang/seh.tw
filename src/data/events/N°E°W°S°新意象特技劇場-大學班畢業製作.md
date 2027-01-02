@@ -5,7 +5,7 @@ title: "《N°E°W°S°》新意象特技劇場－大學班畢業製作"
 category: "戲劇"
 categoryRaw: "2"
 status: "scheduled"
-popularity: 23
+popularity: 27
 ticketUrl: "https://www.opentix.life/program/2110287455468273664"
 sessions: 
   - startAt: "2027-01-15T19:00:00+08:00"

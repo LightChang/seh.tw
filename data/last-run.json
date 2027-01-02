@@ -1,24 +1,31 @@
 {
-  "at": "2027-01-02T04:10:02+08:00",
-  "attempted": 26,
+  "at": "2027-01-03T04:10:02+08:00",
+  "attempted": 29,
   "changed": [
     "kmfa-events",
-    "national-public-libraries",
     "moc-emap-poi",
     "moc-events",
-    "ntm-activities",
     "ntpc-culture-events",
+    "ntt-programs",
+    "ntmofa-events",
     "taipei-gov-hot-events",
-    "weiwuying-programs"
+    "ntm-activities",
+    "taipei-culture-events",
+    "weiwuying-programs",
+    "tcmb-culture"
   ],
   "failed": [
+    "hsinchu-county-culture-events",
     "moca-taipei-events",
     "npm-events",
     "taoyuan-tourism-events",
-    "twtourism-events"
+    "twtourism-events",
+    "ysnp-activities"
   ],
   "alerting": [
-    "npm-events"
+    "moca-taipei-events",
+    "npm-events",
+    "taoyuan-tourism-events"
   ],
   "skipped": []
 }
